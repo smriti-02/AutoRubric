@@ -1,0 +1,55 @@
+{
+  "dataset_name": "CSEE (Chinese Student English Essays)",
+  "domain": "English (ESL / EFL High School)",
+  "educational_level": "High School (Grades 10-12)",
+  "total_records_analyzed": 500,
+  "length_stats": {
+    "count": 500,
+    "mean": 135.65,
+    "median": 135.0,
+    "min": 35,
+    "max": 251,
+    "p25": 117.75,
+    "p75": 153.5,
+    "pct_below_20": 0.0,
+    "pct_20_to_100": 10.0,
+    "pct_100_to_250": 89.8,
+    "pct_above_250": 0.2
+  },
+  "score_stats": {
+    "overall_mean": 10.84,
+    "overall_max": 17.5,
+    "content_mean": 4.11,
+    "language_mean": 4.16,
+    "structure_mean": 2.58
+  },
+  "sample_records": [
+    {
+      "essay_id": "11292706",
+      "prompt": "Suppose you are Li Hua, a senior high school student at Hongxing High School. Recently, you received a letter from your British friend Jim, learning that his plan to go on a bike trip with friends for...",
+      "essay_sample": "Dear Jim,\nI'm sad to hear that your plan of traveling by bike for a week are not accept by your parents. I'm writing to comfort your feelings and give you some suggestion.\nFirst of all, don't be sad about it. It's commen that parents don't agree with your thoughts. I know you just want to have some ...",
+      "overall_score": "11.5",
+      "content_score": "4.5",
+      "language_score": "4.5",
+      "structure_score": "2.5"
+    },
+    {
+      "essay_id": "11129660",
+      "prompt": "Suppose you are Li Hua, a senior student at Hongxing High School. Your school is currently soliciting ideas for the senior graduation ceremony. You are interested in participating and have formed some...",
+      "essay_sample": "Dear Jim,\nOur school is collecting activity plans for the graduation ceremony. I'd like to share my plan with you.\nIn my plan, at the beginning of the ceremony, the headmaster will make a conclusion of years on behalf of all teachers. The headmaster will also show the expectations of the students. A...",
+      "overall_score": "12.5",
+      "content_score": "5",
+      "language_score": "4.5",
+      "structure_score": "3"
+    },
+    {
+      "essay_id": "11035433",
+      "prompt": "Suppose you are Li Hua, a senior student at Hongxing High School. Your school is currently soliciting ideas for the senior graduation ceremony. You are interested in participating and have formed some...",
+      "essay_sample": "Dear Jim,\nI am glad to write to you to listen to your opinion of my idea. I hope you can generously tell me about your suggestion of Graduation Program.\nFirst, all the students and their teachers is going to take a group photo in their gorgeous clothes. Then, they will exchange the graduation handbo...",
+      "overall_score": "12",
+      "content_score": "4.5",
+      "language_score": "4.5",
+      "structure_score": "3"
+    }
+  ]
+}

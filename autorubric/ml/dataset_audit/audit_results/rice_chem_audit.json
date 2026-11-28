@@ -1,0 +1,121 @@
+{
+  "dataset_name": "RiceChem",
+  "domain": "Chemistry (College-level General Chemistry)",
+  "educational_level": "Undergraduate",
+  "total_records": 1264,
+  "total_questions": 4,
+  "total_rubric_criteria": 35,
+  "criteria_list": [
+    "3rd and 4th electrons ionized feel same core charge",
+    "3rd and 4th electrons ionized from n=3 shell and have same radius",
+    "5th electron ionized from n=2 shell and feels higher core charge",
+    "5th electron ionized from n=2 shell and has smaller radius",
+    "Blank",
+    "Combine to form compounds",
+    "Core charge calculation error",
+    "Correct response",
+    "Correctly states that frequency is proportional to energy of light",
+    "Explaining sentence 1: FULLY explains energy/frequency absorbed must equal the difference in energy levels in an electron",
+    "Explaining sentence 1: PARTIALLY explains energy/frequency absorbed must equal the difference in energy levels in an electron",
+    "Explaining sentence 1: energy levels of an electron in an atom are quantized",
+    "Explaining sentence 2: a minimum amount of energy is needed to eject an electron",
+    "Explaining sentence 2: any additional energy becomes kinetic energy",
+    "Fixed mass of one element",
+    "Incorrect",
+    "Incorrect statement included",
+    "Incorrect/Blank response",
+    "Indivisible unit of mass = atom",
+    "Integer/whole number ratio",
+    "Mass data in LoMP",
+    "Sentence 1 is correct. Valence bond theory describes that atomic orbitals must be half-filled to participate in covalent bonding.",
+    "Sentence 2: Correct number of hybrid orbitals. In this molecule, carbon must form three hybrid orbitals to form three electron domains.",
+    "Sentence 2: Correct type of hybrid orbitals. Carbon must form sp2 hybrid orbitals (from using a 2s and two 2p orbitals)",
+    "Sentence 3: Correct description of hybrid orbital bonds in nitrogen. Two sp2 orbitals form two sigma bonds.",
+    "Sentence 3: Correct description of unhybridized orbital bonds in nitrogen. Unhybridized p orbital forms pi bond",
+    "Sentence 3: Correct type of hybridization. Nitrogen is sp2 hybridized to form 3 electron domains",
+    "Sentence 3: Correctly states that nitrogen is hybridized",
+    "Whole numbers mean indivisible/discrete",
+    "correctly cites decreased electron electron repulsion",
+    "correctly explains relationship of potential energy to ionization energy",
+    "incorrect/misleading statement",
+    "incorrect/missing answer",
+    "partially explains relationship between potential energy and ionization energy",
+    "relates decreased electron electron repulsion to decreased potential energy"
+  ],
+  "length_stats": {
+    "count": 1240,
+    "mean": 124.8,
+    "median": 115.0,
+    "min": 2,
+    "max": 386,
+    "p25": 79.0,
+    "p75": 160.0,
+    "pct_below_20": 1.21,
+    "pct_20_to_100": 40.32,
+    "pct_100_to_250": 54.68,
+    "pct_above_250": 3.79
+  },
+  "score_distribution": {
+    "mean_score": 4.92,
+    "min_score": 0.0,
+    "max_score": 9.0
+  },
+  "missing_answers": 24,
+  "missing_prompts": 0,
+  "sample_records": [
+    {
+      "question_id": "Q1",
+      "prompt": "416344: When studying the emission sources within the Milky Way, a satellite detected interplanetary clouds containing silicon atoms that have lost five electrons.\nb) The ionization energies correspon...",
+      "student_response": "Coulomb's Law ([LaTeX: V\\left(r\\right)=\\frac{q_1q_2}{r}] (/equation_images/V%255Cleft(r%255Cright)%253D%255Cfrac%257Bq_1q_2%257D%257Br%257D)) takes into consideration really three things: electron-electron repulsion, nuclear charge ([LaTeX: Z_{eff_{ }}] (/equation_images/Z_%257Beff_%257B%2520%257D%2...",
+      "score": "5",
+      "criteria_evaluations": {
+        "correctly cites decreased electron electron repulsion": "True",
+        "relates decreased electron electron repulsion to decreased potential energy": "True",
+        "3rd and 4th electrons ionized feel same core charge": "True",
+        "3rd and 4th electrons ionized from n=3 shell and have same radius": "True",
+        "5th electron ionized from n=2 shell and feels higher core charge": "False",
+        "5th electron ionized from n=2 shell and has smaller radius": "False",
+        "correctly explains relationship of potential energy to ionization energy": "False",
+        "Core charge calculation error": "False",
+        "partially explains relationship between potential energy and ionization energy": "True"
+      },
+      "comments": ""
+    },
+    {
+      "question_id": "Q1",
+      "prompt": "416344: When studying the emission sources within the Milky Way, a satellite detected interplanetary clouds containing silicon atoms that have lost five electrons.\nb) The ionization energies correspon...",
+      "student_response": "The removal of each additional electron requires more energy because as electrons are being taken away, the electrons in the valence shell are experiencing a\u00c2\u00a0 higher core charge. For example, the third and fourth electrons to be removed feel a core charge of 14-10=4 while the fifth experiences a co...",
+      "score": "6.5",
+      "criteria_evaluations": {
+        "correctly cites decreased electron electron repulsion": "True",
+        "relates decreased electron electron repulsion to decreased potential energy": "True",
+        "3rd and 4th electrons ionized feel same core charge": "True",
+        "3rd and 4th electrons ionized from n=3 shell and have same radius": "False",
+        "5th electron ionized from n=2 shell and feels higher core charge": "True",
+        "5th electron ionized from n=2 shell and has smaller radius": "True",
+        "correctly explains relationship of potential energy to ionization energy": "True",
+        "Core charge calculation error": "True",
+        "partially explains relationship between potential energy and ionization energy": "False"
+      },
+      "comments": ""
+    },
+    {
+      "question_id": "Q1",
+      "prompt": "416344: When studying the emission sources within the Milky Way, a satellite detected interplanetary clouds containing silicon atoms that have lost five electrons.\nb) The ionization energies correspon...",
+      "student_response": "The removal of each additional electron requires more energy than the removal of the previous electron due to a decrease in electron-electron repulsion. In Si, the electrons experience positive attraction to the nucleus and electron-repulsion from each other that can be modeled with Coulomb's Law (q...",
+      "score": "6",
+      "criteria_evaluations": {
+        "correctly cites decreased electron electron repulsion": "True",
+        "relates decreased electron electron repulsion to decreased potential energy": "True",
+        "3rd and 4th electrons ionized feel same core charge": "True",
+        "3rd and 4th electrons ionized from n=3 shell and have same radius": "True",
+        "5th electron ionized from n=2 shell and feels higher core charge": "True",
+        "5th electron ionized from n=2 shell and has smaller radius": "True",
+        "correctly explains relationship of potential energy to ionization energy": "False",
+        "Core charge calculation error": "False",
+        "partially explains relationship between potential energy and ionization energy": "False"
+      },
+      "comments": ""
+    }
+  ]
+}

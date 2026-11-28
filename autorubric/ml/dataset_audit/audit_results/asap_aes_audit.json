@@ -1,0 +1,60 @@
+{
+  "dataset_name": "ASAP-AES",
+  "domain": "English Essays (Hewlett Foundation)",
+  "educational_level": "Middle / High School (Grades 7-10)",
+  "total_records_analyzed": 9083,
+  "essay_set_counts": {
+    "8": 506,
+    "5": 1264,
+    "7": 1098,
+    "6": 1260,
+    "4": 1239,
+    "3": 1208,
+    "2": 1260,
+    "1": 1248
+  },
+  "length_stats": {
+    "count": 9083,
+    "mean": 225.88,
+    "median": 166.0,
+    "min": 4,
+    "max": 1069,
+    "p25": 100.0,
+    "p75": 311.0,
+    "pct_below_20": 0.65,
+    "pct_20_to_100": 24.49,
+    "pct_100_to_250": 43.7,
+    "pct_above_250": 31.17
+  },
+  "score_stats": {
+    "mean": 6.79,
+    "min": 0.0,
+    "max": 55.0
+  },
+  "sample_records": [
+    {
+      "essay_id": "21193",
+      "essay_set": "8",
+      "essay_sample": "For a year and two months I'd devoted my life to horses, school, and @CAPS1. We started off as friends in @CAPS2 grade, and it escalated to a relationship in @LOCATION1 grade. We ended up breaking up later on that year, but we continued to remain 'friends'. Obviously I still cared for @CAPS1, but I ...",
+      "domain1_score": "40",
+      "rater1_domain1": "15",
+      "rater2_domain1": "20"
+    },
+    {
+      "essay_id": "12541",
+      "essay_set": "5",
+      "essay_sample": "The author of this story created quite a mood in these few paragraphs. As I read this I could feel a warm welcoming from home. The mood would have to be greatful and happy. Feelings of which we are expected to feel on @CAPS1. The author talks about his kind parents and loving family. About how his p...",
+      "domain1_score": "2",
+      "rater1_domain1": "2",
+      "rater2_domain1": "2"
+    },
+    {
+      "essay_id": "19369",
+      "essay_set": "7",
+      "essay_sample": "Once I went to @CAPS1 world and we were waiting for about @NUM1 hours to get on this stupid rude. I was they because I had my @ORGANIZATION1 so I played that but on to an hour I got bored. I picked on my sisters and it was on watching them get mad. Then I got bored with that so I just sat down on th...",
+      "domain1_score": "15",
+      "rater1_domain1": "8",
+      "rater2_domain1": "7"
+    }
+  ]
+}

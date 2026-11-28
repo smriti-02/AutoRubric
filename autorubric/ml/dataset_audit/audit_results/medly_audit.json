@@ -1,0 +1,66 @@
+{
+  "dataset_name": "Medly Marking Benchmark",
+  "domain": "English Language & Mathematics",
+  "educational_level": "GCSE (Secondary / High School Grade 10)",
+  "total_records": 480,
+  "typed_english_essays": 240,
+  "handwritten_maths_canvases": 240,
+  "english_essay_length_stats": {
+    "count": 240,
+    "mean": 274.25,
+    "median": 224.5,
+    "min": 1,
+    "max": 1333,
+    "p25": 145.75,
+    "p75": 377.5,
+    "pct_below_20": 4.17,
+    "pct_20_to_100": 12.92,
+    "pct_100_to_250": 39.58,
+    "pct_above_250": 43.33
+  },
+  "inter_examiner_agreement": {
+    "mean_examiner_1": 6.46,
+    "mean_examiner_2": 6.68,
+    "mean_absolute_difference": 1.26,
+    "exact_agreement_pct": 50.62,
+    "within_1_mark_pct": 72.5
+  },
+  "sample_records": [
+    {
+      "answer_id": "eng_0001",
+      "question_id": "english_01",
+      "subject": "english",
+      "modality": "typed",
+      "markmax": "8",
+      "examiner_1_mark": "5",
+      "examiner_2_mark": "5",
+      "question_text": "Look in detail at this extract, from \"Dust drifted through the pale light\" to \"the reason you had come no longer mattered.\": How does the writer use language here to describe the atmosphere of the lib...",
+      "markscheme_sample": "========================================\nASSESSMENT OBJECTIVE\n========================================\nAO2: Explain, comment on and analyse how writers use language and structure to achieve effects and influence readers, using relevant subject termin...",
+      "student_answer_sample": "The writer describes the atmosphere of the library as an old magical place, almost like a labyrinth.\n\nThe writer uses a metaphor to compare the library to a labyrinth, \"the shelves stretched deeper\" and \"losing sense of direction\", \"wandering... no longer mattered\". These suggest the idea of a confu..."
+    },
+    {
+      "answer_id": "eng_0002",
+      "question_id": "english_01",
+      "subject": "english",
+      "modality": "typed",
+      "markmax": "8",
+      "examiner_1_mark": "7",
+      "examiner_2_mark": "7",
+      "question_text": "Look in detail at this extract, from \"Dust drifted through the pale light\" to \"the reason you had come no longer mattered.\": How does the writer use language here to describe the atmosphere of the lib...",
+      "markscheme_sample": "========================================\nASSESSMENT OBJECTIVE\n========================================\nAO2: Explain, comment on and analyse how writers use language and structure to achieve effects and influence readers, using relevant subject termin...",
+      "student_answer_sample": "The writer describes the atmosphere of the library as blissful. This is shown when the author writes that dust \"drifted through the pale light and settled slowly\". This removes motion, noise, and tension. It invites the reader to pause and observe, which mirrors the emotional state of contentment. F..."
+    },
+    {
+      "answer_id": "eng_0003",
+      "question_id": "english_01",
+      "subject": "english",
+      "modality": "typed",
+      "markmax": "8",
+      "examiner_1_mark": "4",
+      "examiner_2_mark": "7",
+      "question_text": "Look in detail at this extract, from \"Dust drifted through the pale light\" to \"the reason you had come no longer mattered.\": How does the writer use language here to describe the atmosphere of the lib...",
+      "markscheme_sample": "========================================\nASSESSMENT OBJECTIVE\n========================================\nAO2: Explain, comment on and analyse how writers use language and structure to achieve effects and influence readers, using relevant subject termin...",
+      "student_answer_sample": "The writer uses zoomorphism to portray the quiet in the library as temporary. This can be implied when it says, \"She slowed without consciously deciding to, careful not to disturb the quiet.\" The verb 'disturb' implies that the quiet is extremely fragile, showing that the peace in the library is har..."
+    }
+  ]
+}

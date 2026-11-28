@@ -1,0 +1,92 @@
+{
+  "dataset_name": "ASAP++",
+  "domain": "English Language Arts (Persuasive, Narrative, Expository Essays)",
+  "educational_level": "Middle / High School (Grades 7-10)",
+  "total_records_analyzed": 7480,
+  "length_stats": {
+    "count": 7479,
+    "mean": 206.96,
+    "median": 157.0,
+    "min": 2,
+    "max": 1033,
+    "p25": 94.0,
+    "p75": 292.0,
+    "pct_below_20": 0.86,
+    "pct_20_to_100": 26.7,
+    "pct_100_to_250": 43.47,
+    "pct_above_250": 28.97
+  },
+  "trait_score_summary": {
+    "Content": {
+      "mean": 2.23,
+      "min": 0.0,
+      "max": 6.0
+    },
+    "Organization": {
+      "mean": 3.36,
+      "min": 0.0,
+      "max": 6.0
+    },
+    "Word Choice": {
+      "mean": 3.38,
+      "min": 1.0,
+      "max": 6.0
+    },
+    "Sentence Fluency": {
+      "mean": 3.54,
+      "min": 1.0,
+      "max": 6.0
+    },
+    "Conventions": {
+      "mean": 3.42,
+      "min": 1.0,
+      "max": 6.0
+    },
+    "Prompt Adherence": {
+      "mean": 1.6,
+      "min": 0.0,
+      "max": 4.0
+    }
+  },
+  "sample_records": [
+    {
+      "essay_id": "4656",
+      "essay_set": "2",
+      "essay_sample": "I think there should be no books taken off the shelfs. Somethings might be offisive to some people but other people might need those books for a research, projects,etc. People need to read to understand why some people think that somethings are offensive toward other people. Every book should be on ...",
+      "traits": {
+        "Content": "3.0",
+        "Organization": "3.0",
+        "Word Choice": "3.0",
+        "Sentence Fluency": "3.0",
+        "Conventions": "3.0",
+        "Prompt Adherence": ""
+      }
+    },
+    {
+      "essay_id": "6029",
+      "essay_set": "3",
+      "essay_sample": "The features of the selling effect the cyclist a lot. One factor that would effect the cyclist would be the heat. Also, because of this factor, he\u0092s pobably suffering from lack of water. He\u0092s probably really hot seeing he\u0092s the only one cut in the middle of nowhere for what looks like miles. Another...",
+      "traits": {
+        "Content": "1.0",
+        "Organization": "",
+        "Word Choice": "",
+        "Sentence Fluency": "",
+        "Conventions": "",
+        "Prompt Adherence": "1.0"
+      }
+    },
+    {
+      "essay_id": "10576",
+      "essay_set": "4",
+      "essay_sample": "The author concludes the story with this paragraph to show @CAPS1 strength and encouragement. When she\u0092s willing and able she will take the test again with more confidence. Saeng says this to herself to help her get through until she can drive. She\u0092s saying by next spring she\u0092ll take her test. By ne...",
+      "traits": {
+        "Content": "2.0",
+        "Organization": "",
+        "Word Choice": "",
+        "Sentence Fluency": "",
+        "Conventions": "",
+        "Prompt Adherence": "2.0"
+      }
+    }
+  ]
+}

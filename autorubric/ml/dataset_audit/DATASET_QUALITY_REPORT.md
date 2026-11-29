@@ -92,7 +92,7 @@ To guarantee that evaluation scores reflect true generalization to **unseen ques
 ### 1. RiceChem: Leave-One-Question-Out (LOQO) Split
 - **Explicit Limitation:** RiceChem contains only **4 unique questions** (`Q1`, `Q2`, `Q3`, `Q4`). Random student splitting leads to prompt memorization.
 - **Split Design (LOQO Benchmark Split):**
-  - **Training Partition (Q1, Q2, Q3):** 964 student responses $\times$ 7.0 criteria avg = **6,848 criterion-level pairs**.
+  - **Training Partition (Q1, Q2, Q3):** 964 student responses $\times$ 7.34 criteria avg = **7,076 criterion-level pairs**.
   - **Evaluation Partition (Q4):** 300 student responses $\times$ 6 criteria = **1,800 criterion-level pairs**.
   - *Alternative 4-Fold Cross Validation:* Rotate holding out Q1, Q2, Q3, Q4 respectively.
 

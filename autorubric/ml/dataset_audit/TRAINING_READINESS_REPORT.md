@@ -166,7 +166,7 @@ The safest representation preserves the original raw labels alongside the mapped
 - **Stage 1 (Retrieval):** Extract atomic propositions from the student answer using AutoRubric’s existing `PropositionExtractor`. Use `all-MiniLM-L6-v2` to select the top-2 most relevant propositions for the target criterion.
 - **Stage 2 (Classification):** Concatenate `[CLS] Criterion + Reference [SEP] Top-2 Propositions [SEP]` (length: $\le 250$ tokens) into **`microsoft/deberta-v3-base`**.
 - **Objective:** Train a 4-class classification head (`FULL_CREDIT`, `PARTIAL_CREDIT`, `MISCONCEPTION`, `NO_CREDIT`) with Cross-Entropy Loss and label smoothing ($\alpha = 0.1$).
-- **Partition:** Train on RiceChem Q1, Q2, Q3 + DSA-RubricEval 9 questions (7,048 pairs); evaluate on RiceChem Q4 + DSA-RubricEval 3 questions (2,128 pairs).
+- **Partition:** Train on RiceChem Q1, Q2, Q3 + DSA-RubricEval 9 questions (7,301 pairs); evaluate on RiceChem Q4 + DSA-RubricEval 3 questions (1,875 pairs).
 - **Target Metrics:** Macro F1 $\ge 0.72$, Misconception Recall $\ge 0.70$.
 
 ---
@@ -216,7 +216,7 @@ To guarantee that evaluation scores reflect true generalization to **unseen ques
 ### 1. RiceChem: Leave-One-Question-Out (LOQO) Split
 - **Limitation:** RiceChem contains only **4 unique questions** (`Q1`, `Q2`, `Q3`, `Q4`). Random student splitting leads to prompt memorization.
 - **Split Design (LOQO Benchmark Split):**
-  - **Training Partition (Q1, Q2, Q3):** 964 student responses $\times$ 7.0 criteria avg = **6,848 criterion-level pairs**.
+  - **Training Partition (Q1, Q2, Q3):** 964 student responses $\times$ 7.34 criteria avg = **7,076 criterion-level pairs**.
   - **Evaluation Partition (Q4):** 300 student responses $\times$ 6 criteria = **1,800 criterion-level pairs**.
   - *Alternative 4-Fold Cross Validation:* Rotate holding out Q1, Q2, Q3, Q4 respectively.
 

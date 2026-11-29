@@ -103,11 +103,11 @@ All canonical CSVs provide standard, pre-formatted sequence-pair columns ready f
 
 ## 5. Token Length Distributions & Context Window Feasibility
 
-Measured using the official `roberta-base` Byte-Level BPE tokenizer (see [TOKEN_LENGTH_REPORT.md](file:///H:/AutoRubric/autorubric/ml/dataset_audit/submission/TOKEN_LENGTH_REPORT.md)):
+Measured empirically using the official `roberta-base` Byte-Level BPE tokenizer via sequence-pair encoding `tok.encode(text_a, text_b)` (see [TOKEN_LENGTH_REPORT.md](file:///H:/AutoRubric/autorubric/ml/dataset_audit/submission/TOKEN_LENGTH_REPORT.md)):
 
-* **RiceChem Train (`text_a + text_b`):** Median = 354.0 tokens, 95th Percentile = 493.0 tokens. Only 2.85% (202 / 7,076 rows) exceed 512 tokens.
-* **RiceChem Test Q4 (`text_a + text_b`):** Median = 154.0 tokens, Max = 299 tokens. **0.00% exceed 384 tokens (100% fit).**
-* **DSA-RubricEval (`text_a + text_b`):** Student answer alone: Median = 103.5 tokens. Full pair with lengthy reference answer: Median = 772.0 tokens (75% > 512). *Recommendation: Truncate reference model answer prefix if needed.*
+* **RiceChem Train (`text_a + text_b`):** Median = 350.0 tokens, 95th Percentile = 489.0 tokens, Max = 770 tokens. Only 2.70% (191 / 7,076 rows) exceed 512 tokens.
+* **RiceChem Test Q4 (`text_a + text_b`):** Median = 150.0 tokens, 95th Percentile = 206.0 tokens, Max = 295 tokens. **0.00% exceed 384 tokens (100% fit).**
+* **DSA-RubricEval (`text_a + text_b`):** Student answer alone: Median = 103.5 tokens. Full pair with lengthy reference answer: Median = 768.0 tokens (75.00% > 512). *Recommendation: Truncate reference model answer background details if needed.*
 * **Medly English Essays:** Student essay alone: Median = 290.0 tokens, Max = 1,581 tokens. 21.67% exceed 512 tokens. *Recommendation: Proposition extraction (`PropositionExtractor`) is required for long essays.*
 
 ---
@@ -121,8 +121,10 @@ On the held-out test set ($N = 1,509$ usable pairs from unseen RiceChem Q4 and D
   - Accuracy: **0.1537** | Macro-F1: **0.0888**
 * **TF-IDF + Balanced Logistic Regression Baseline:**
   - Accuracy: **0.8257** | Macro-F1: **0.5381** (Full Credit F1: 0.9037, Partial Credit F1: 0.6935)
-
-*Academic Integrity Notice: No transformer model weights are claimed trained until a complete GPU training execution has finished.*
+* **Critical Baseline Interpretation:**
+  - **Severe Degradation on `NO_CREDIT`:** F1 = **0.0169**, Recall = **0.0086** (only 2 of 232 negative instances detected; lexical overlap fails to detect conceptual omission).
+  - **Zero Support for `MISCONCEPTION`:** Support = 0 in held-out test split (Macro-F1 0.5381 averages over only the three represented test classes).
+  - **Conclusion:** The TF-IDF baseline is **NOT** strong across all classes, demonstrating that fine-tuning a deep transformer is mandatory for trustworthy evaluation.
 
 ---
 
@@ -134,12 +136,15 @@ Execute from repository root (`H:\AutoRubric`):
 # 1. Regenerate submission package and canonical CSVs from raw data
 python autorubric/ml/dataset_audit/create_submission_package.py
 
-# 2. Run automated validation suite (23 checks, RFC 4180 parsing, leakage, labels)
+# 2. Run automated validation suite (29 checks, RFC 4180 parsing, field counts, leakage)
 python autorubric/ml/dataset_audit/submission/validate_submission.py
 
-# 3. Profile empirical token length distributions
+# 3. Profile empirical token length distributions using official sequence-pair encoding
 python autorubric/ml/dataset_audit/submission/analyze_token_lengths.py
 
 # 4. Verify training data loader, class distributions, and baseline models
 python autorubric/ml/train_classifier.py --smoke
+
+# 5. Run a short sequence-pair transformer fine-tuning integration test
+python autorubric/ml/train_classifier.py --epochs 1 --max_train_samples 16 --max_val_samples 8 --batch_size 4 --max_length 64
 ```

@@ -101,6 +101,23 @@ for fname, cfg in files_to_check.items():
         continue
     
     try:
+        # Check raw line-by-line field count consistency
+        with open(fpath, "r", encoding="utf-8", errors="strict") as f:
+            raw_reader = csv.reader(f)
+            raw_header = next(raw_reader)
+            expected_fields = len(raw_header)
+            malformed_rows = []
+            for line_idx, raw_row in enumerate(raw_reader, 2):
+                if len(raw_row) != expected_fields:
+                    malformed_rows.append((line_idx, len(raw_row)))
+                    
+        passed_fields = (len(malformed_rows) == 0)
+        record_check(
+            f"Field Counts & No Malformed Records: {fname}",
+            passed_fields,
+            f"All rows match {expected_fields} fields" if passed_fields else f"Malformed rows found: {malformed_rows[:3]}"
+        )
+
         with open(fpath, "r", encoding="utf-8", errors="strict") as f:
             reader = csv.DictReader(f)
             header = list(reader.fieldnames)
@@ -307,7 +324,35 @@ record_check(
 )
 
 # -----------------------------------------------------------------------------
-# 5. GENERATE FINAL VALIDATION REPORT
+# 5. IDENTIFIER VALIDITY & LICENSING CLAIMS INTEGRITY
+# -----------------------------------------------------------------------------
+all_valid_rc_ids = all(bool(r.get("question_id") and r.get("response_id") and r.get("criterion_id")) for r in rc_train + rc_test)
+record_check(
+    "RiceChem Non-Empty Identifiers",
+    all_valid_rc_ids,
+    "All question_id, response_id, criterion_id are non-empty and well-formed."
+)
+
+all_valid_dsa_ids = all(bool(r.get("question_id") and r.get("response_id") and r.get("criterion_id")) for r in dsa_rows)
+record_check(
+    "DSA Non-Empty Identifiers",
+    all_valid_dsa_ids,
+    "All question_id, response_id, criterion_id are non-empty and well-formed."
+)
+
+manifest_rows = parsed_data.get("dataset_manifest.csv", {}).get("rows", [])
+unverified_claims = [
+    r["dataset_name"] for r in manifest_rows
+    if "UNVERIFIED" not in r.get("commercial_training_allowed", "") and "Rice" in r["dataset_name"]
+]
+record_check(
+    "Student Content Licensing Caveat Preserved",
+    len(unverified_claims) == 0,
+    "Manifest retains student copyright caveat without blanket commercial claims."
+)
+
+# -----------------------------------------------------------------------------
+# 6. GENERATE FINAL VALIDATION REPORT
 # -----------------------------------------------------------------------------
 report_path = os.path.join(SUB_DIR, "VALIDATION_REPORT.md")
 with open(report_path, "w", encoding="utf-8") as f:

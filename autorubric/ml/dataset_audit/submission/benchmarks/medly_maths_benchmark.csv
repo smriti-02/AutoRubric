@@ -1,241 +1,3421 @@
 answer_id,question_id,subject,modality,markmax,examiner_1_mark,examiner_2_mark,resolved_mark,question_text,markscheme,canvas_image_path
-maths_0001,maths_06,maths,hw,3,3,3,3.0,,,answers/maths/maths_0001.png
-maths_0002,maths_06,maths,hw,3,1,1,1.0,,,answers/maths/maths_0002.png
-maths_0003,maths_06,maths,hw,3,3,3,3.0,,,answers/maths/maths_0003.png
-maths_0004,maths_06,maths,hw,3,0,0,0.0,,,answers/maths/maths_0004.png
-maths_0005,maths_06,maths,hw,3,3,3,3.0,,,answers/maths/maths_0005.png
-maths_0006,maths_06,maths,hw,3,1,1,1.0,,,answers/maths/maths_0006.png
-maths_0007,maths_06,maths,hw,3,0,0,0.0,,,answers/maths/maths_0007.png
-maths_0008,maths_06,maths,hw,3,3,3,3.0,,,answers/maths/maths_0008.png
-maths_0009,maths_06,maths,hw,3,0,0,0.0,,,answers/maths/maths_0009.png
-maths_0010,maths_06,maths,hw,3,0,0,0.0,,,answers/maths/maths_0010.png
-maths_0011,maths_06,maths,hw,3,1,3,2.0,,,answers/maths/maths_0011.png
-maths_0012,maths_06,maths,hw,3,3,3,3.0,,,answers/maths/maths_0012.png
-maths_0013,maths_06,maths,hw,3,1,2,1.5,,,answers/maths/maths_0013.png
-maths_0014,maths_06,maths,hw,3,3,3,3.0,,,answers/maths/maths_0014.png
-maths_0015,maths_06,maths,hw,3,1,2,1.5,,,answers/maths/maths_0015.png
-maths_0016,maths_06,maths,hw,3,1,0,0.5,,,answers/maths/maths_0016.png
-maths_0017,maths_06,maths,hw,3,2,2,2.0,,,answers/maths/maths_0017.png
-maths_0018,maths_06,maths,hw,3,0,0,0.0,,,answers/maths/maths_0018.png
-maths_0019,maths_06,maths,hw,3,2,2,2.0,,,answers/maths/maths_0019.png
-maths_0020,maths_06,maths,hw,3,2,2,2.0,,,answers/maths/maths_0020.png
-maths_0021,maths_01,maths,hw,1,1,1,1.0,,,answers/maths/maths_0021.png
-maths_0022,maths_01,maths,hw,1,1,1,1.0,,,answers/maths/maths_0022.png
-maths_0023,maths_01,maths,hw,1,0,0,0.0,,,answers/maths/maths_0023.png
-maths_0024,maths_01,maths,hw,1,1,1,1.0,,,answers/maths/maths_0024.png
-maths_0025,maths_01,maths,hw,1,1,1,1.0,,,answers/maths/maths_0025.png
-maths_0026,maths_01,maths,hw,1,0,0,0.0,,,answers/maths/maths_0026.png
-maths_0027,maths_01,maths,hw,1,0,0,0.0,,,answers/maths/maths_0027.png
-maths_0028,maths_01,maths,hw,1,1,1,1.0,,,answers/maths/maths_0028.png
-maths_0029,maths_01,maths,hw,1,0,1,0.5,,,answers/maths/maths_0029.png
-maths_0030,maths_01,maths,hw,1,1,1,1.0,,,answers/maths/maths_0030.png
-maths_0031,maths_01,maths,hw,1,0,0,0.0,,,answers/maths/maths_0031.png
-maths_0032,maths_01,maths,hw,1,1,1,1.0,,,answers/maths/maths_0032.png
-maths_0033,maths_01,maths,hw,1,0,0,0.0,,,answers/maths/maths_0033.png
-maths_0034,maths_01,maths,hw,1,0,0,0.0,,,answers/maths/maths_0034.png
-maths_0035,maths_01,maths,hw,1,1,1,1.0,,,answers/maths/maths_0035.png
-maths_0036,maths_01,maths,hw,1,0,0,0.0,,,answers/maths/maths_0036.png
-maths_0037,maths_01,maths,hw,1,1,1,1.0,,,answers/maths/maths_0037.png
-maths_0038,maths_01,maths,hw,1,1,1,1.0,,,answers/maths/maths_0038.png
-maths_0039,maths_01,maths,hw,1,0,0,0.0,,,answers/maths/maths_0039.png
-maths_0040,maths_01,maths,hw,1,0,0,0.0,,,answers/maths/maths_0040.png
-maths_0041,maths_07,maths,hw,3,2,3,2.5,,,answers/maths/maths_0041.png
-maths_0042,maths_07,maths,hw,3,3,2,2.5,,,answers/maths/maths_0042.png
-maths_0043,maths_07,maths,hw,3,3,2,2.5,,,answers/maths/maths_0043.png
-maths_0044,maths_07,maths,hw,3,0,0,0.0,,,answers/maths/maths_0044.png
-maths_0045,maths_07,maths,hw,3,3,2,2.5,,,answers/maths/maths_0045.png
-maths_0046,maths_07,maths,hw,3,0,2,1.0,,,answers/maths/maths_0046.png
-maths_0047,maths_07,maths,hw,3,0,2,1.0,,,answers/maths/maths_0047.png
-maths_0048,maths_07,maths,hw,3,0,0,0.0,,,answers/maths/maths_0048.png
-maths_0049,maths_07,maths,hw,3,0,0,0.0,,,answers/maths/maths_0049.png
-maths_0050,maths_07,maths,hw,3,0,0,0.0,,,answers/maths/maths_0050.png
-maths_0051,maths_07,maths,hw,3,3,2,2.5,,,answers/maths/maths_0051.png
-maths_0052,maths_07,maths,hw,3,3,3,3.0,,,answers/maths/maths_0052.png
-maths_0053,maths_07,maths,hw,3,3,2,2.5,,,answers/maths/maths_0053.png
-maths_0054,maths_07,maths,hw,3,0,2,1.0,,,answers/maths/maths_0054.png
-maths_0055,maths_07,maths,hw,3,0,0,0.0,,,answers/maths/maths_0055.png
-maths_0056,maths_07,maths,hw,3,0,2,1.0,,,answers/maths/maths_0056.png
-maths_0057,maths_07,maths,hw,3,3,3,3.0,,,answers/maths/maths_0057.png
-maths_0058,maths_07,maths,hw,3,3,3,3.0,,,answers/maths/maths_0058.png
-maths_0059,maths_07,maths,hw,3,3,3,3.0,,,answers/maths/maths_0059.png
-maths_0060,maths_07,maths,hw,3,3,3,3.0,,,answers/maths/maths_0060.png
-maths_0061,maths_08,maths,hw,3,2,2,2.0,,,answers/maths/maths_0061.png
-maths_0062,maths_08,maths,hw,3,3,3,3.0,,,answers/maths/maths_0062.png
-maths_0063,maths_08,maths,hw,3,1,1,1.0,,,answers/maths/maths_0063.png
-maths_0064,maths_08,maths,hw,3,1,1,1.0,,,answers/maths/maths_0064.png
-maths_0065,maths_08,maths,hw,3,0,0,0.0,,,answers/maths/maths_0065.png
-maths_0066,maths_08,maths,hw,3,0,0,0.0,,,answers/maths/maths_0066.png
-maths_0067,maths_08,maths,hw,3,3,3,3.0,,,answers/maths/maths_0067.png
-maths_0068,maths_08,maths,hw,3,1,0,0.5,,,answers/maths/maths_0068.png
-maths_0069,maths_08,maths,hw,3,1,1,1.0,,,answers/maths/maths_0069.png
-maths_0070,maths_08,maths,hw,3,3,1,2.0,,,answers/maths/maths_0070.png
-maths_0071,maths_08,maths,hw,3,3,3,3.0,,,answers/maths/maths_0071.png
-maths_0072,maths_08,maths,hw,3,0,0,0.0,,,answers/maths/maths_0072.png
-maths_0073,maths_08,maths,hw,3,1,2,1.5,,,answers/maths/maths_0073.png
-maths_0074,maths_08,maths,hw,3,1,1,1.0,,,answers/maths/maths_0074.png
-maths_0075,maths_08,maths,hw,3,1,1,1.0,,,answers/maths/maths_0075.png
-maths_0076,maths_08,maths,hw,3,3,0,1.5,,,answers/maths/maths_0076.png
-maths_0077,maths_08,maths,hw,3,1,0,0.5,,,answers/maths/maths_0077.png
-maths_0078,maths_08,maths,hw,3,3,1,2.0,,,answers/maths/maths_0078.png
-maths_0079,maths_08,maths,hw,3,3,3,3.0,,,answers/maths/maths_0079.png
-maths_0080,maths_08,maths,hw,3,3,3,3.0,,,answers/maths/maths_0080.png
-maths_0081,maths_11,maths,hw,5,3,4,3.5,,,answers/maths/maths_0081.png
-maths_0082,maths_11,maths,hw,5,2,4,3.0,,,answers/maths/maths_0082.png
-maths_0083,maths_11,maths,hw,5,2,0,1.0,,,answers/maths/maths_0083.png
-maths_0084,maths_11,maths,hw,5,0,0,0.0,,,answers/maths/maths_0084.png
-maths_0085,maths_11,maths,hw,5,2,3,2.5,,,answers/maths/maths_0085.png
-maths_0086,maths_11,maths,hw,5,1,3,2.0,,,answers/maths/maths_0086.png
-maths_0087,maths_11,maths,hw,5,3,4,3.5,,,answers/maths/maths_0087.png
-maths_0088,maths_11,maths,hw,5,3,3,3.0,,,answers/maths/maths_0088.png
-maths_0089,maths_11,maths,hw,5,0,0,0.0,,,answers/maths/maths_0089.png
-maths_0090,maths_11,maths,hw,5,3,3,3.0,,,answers/maths/maths_0090.png
-maths_0091,maths_11,maths,hw,5,1,2,1.5,,,answers/maths/maths_0091.png
-maths_0092,maths_11,maths,hw,5,5,5,5.0,,,answers/maths/maths_0092.png
-maths_0093,maths_11,maths,hw,5,5,5,5.0,,,answers/maths/maths_0093.png
-maths_0094,maths_11,maths,hw,5,5,5,5.0,,,answers/maths/maths_0094.png
-maths_0095,maths_11,maths,hw,5,2,3,2.5,,,answers/maths/maths_0095.png
-maths_0096,maths_11,maths,hw,5,3,3,3.0,,,answers/maths/maths_0096.png
-maths_0097,maths_11,maths,hw,5,0,0,0.0,,,answers/maths/maths_0097.png
-maths_0098,maths_11,maths,hw,5,3,4,3.5,,,answers/maths/maths_0098.png
-maths_0099,maths_11,maths,hw,5,0,0,0.0,,,answers/maths/maths_0099.png
-maths_0100,maths_11,maths,hw,5,3,4,3.5,,,answers/maths/maths_0100.png
-maths_0101,maths_09,maths,hw,4,1,1,1.0,,,answers/maths/maths_0101.png
-maths_0102,maths_09,maths,hw,4,4,4,4.0,,,answers/maths/maths_0102.png
-maths_0103,maths_09,maths,hw,4,4,4,4.0,,,answers/maths/maths_0103.png
-maths_0104,maths_09,maths,hw,4,1,1,1.0,,,answers/maths/maths_0104.png
-maths_0105,maths_09,maths,hw,4,2,0,1.0,,,answers/maths/maths_0105.png
-maths_0106,maths_09,maths,hw,4,0,0,0.0,,,answers/maths/maths_0106.png
-maths_0107,maths_09,maths,hw,4,2,3,2.5,,,answers/maths/maths_0107.png
-maths_0108,maths_09,maths,hw,4,4,4,4.0,,,answers/maths/maths_0108.png
-maths_0109,maths_09,maths,hw,4,0,2,1.0,,,answers/maths/maths_0109.png
-maths_0110,maths_09,maths,hw,4,1,0,0.5,,,answers/maths/maths_0110.png
-maths_0111,maths_09,maths,hw,4,1,4,2.5,,,answers/maths/maths_0111.png
-maths_0112,maths_09,maths,hw,4,1,2,1.5,,,answers/maths/maths_0112.png
-maths_0113,maths_09,maths,hw,4,2,2,2.0,,,answers/maths/maths_0113.png
-maths_0114,maths_09,maths,hw,4,4,4,4.0,,,answers/maths/maths_0114.png
-maths_0115,maths_09,maths,hw,4,1,0,0.5,,,answers/maths/maths_0115.png
-maths_0116,maths_09,maths,hw,4,2,0,1.0,,,answers/maths/maths_0116.png
-maths_0117,maths_09,maths,hw,4,0,0,0.0,,,answers/maths/maths_0117.png
-maths_0118,maths_09,maths,hw,4,1,4,2.5,,,answers/maths/maths_0118.png
-maths_0119,maths_09,maths,hw,4,4,4,4.0,,,answers/maths/maths_0119.png
-maths_0120,maths_09,maths,hw,4,0,0,0.0,,,answers/maths/maths_0120.png
-maths_0121,maths_02,maths,hw,1,0,0,0.0,,,answers/maths/maths_0121.png
-maths_0122,maths_02,maths,hw,1,1,1,1.0,,,answers/maths/maths_0122.png
-maths_0123,maths_02,maths,hw,1,1,1,1.0,,,answers/maths/maths_0123.png
-maths_0124,maths_02,maths,hw,1,1,1,1.0,,,answers/maths/maths_0124.png
-maths_0125,maths_02,maths,hw,1,0,0,0.0,,,answers/maths/maths_0125.png
-maths_0126,maths_02,maths,hw,1,1,1,1.0,,,answers/maths/maths_0126.png
-maths_0127,maths_02,maths,hw,1,1,1,1.0,,,answers/maths/maths_0127.png
-maths_0128,maths_02,maths,hw,1,0,0,0.0,,,answers/maths/maths_0128.png
-maths_0129,maths_02,maths,hw,1,1,1,1.0,,,answers/maths/maths_0129.png
-maths_0130,maths_02,maths,hw,1,0,0,0.0,,,answers/maths/maths_0130.png
-maths_0131,maths_02,maths,hw,1,1,1,1.0,,,answers/maths/maths_0131.png
-maths_0132,maths_02,maths,hw,1,0,0,0.0,,,answers/maths/maths_0132.png
-maths_0133,maths_02,maths,hw,1,1,0,0.5,,,answers/maths/maths_0133.png
-maths_0134,maths_02,maths,hw,1,0,0,0.0,,,answers/maths/maths_0134.png
-maths_0135,maths_02,maths,hw,1,0,0,0.0,,,answers/maths/maths_0135.png
-maths_0136,maths_02,maths,hw,1,0,0,0.0,,,answers/maths/maths_0136.png
-maths_0137,maths_02,maths,hw,1,1,1,1.0,,,answers/maths/maths_0137.png
-maths_0138,maths_02,maths,hw,1,1,1,1.0,,,answers/maths/maths_0138.png
-maths_0139,maths_02,maths,hw,1,1,1,1.0,,,answers/maths/maths_0139.png
-maths_0140,maths_02,maths,hw,1,0,0,0.0,,,answers/maths/maths_0140.png
-maths_0141,maths_03,maths,hw,2,2,2,2.0,,,answers/maths/maths_0141.png
-maths_0142,maths_03,maths,hw,2,2,2,2.0,,,answers/maths/maths_0142.png
-maths_0143,maths_03,maths,hw,2,0,0,0.0,,,answers/maths/maths_0143.png
-maths_0144,maths_03,maths,hw,2,1,0,0.5,,,answers/maths/maths_0144.png
-maths_0145,maths_03,maths,hw,2,1,0,0.5,,,answers/maths/maths_0145.png
-maths_0146,maths_03,maths,hw,2,0,2,1.0,,,answers/maths/maths_0146.png
-maths_0147,maths_03,maths,hw,2,2,2,2.0,,,answers/maths/maths_0147.png
-maths_0148,maths_03,maths,hw,2,2,2,2.0,,,answers/maths/maths_0148.png
-maths_0149,maths_03,maths,hw,2,1,0,0.5,,,answers/maths/maths_0149.png
-maths_0150,maths_03,maths,hw,2,2,2,2.0,,,answers/maths/maths_0150.png
-maths_0151,maths_03,maths,hw,2,2,2,2.0,,,answers/maths/maths_0151.png
-maths_0152,maths_03,maths,hw,2,0,2,1.0,,,answers/maths/maths_0152.png
-maths_0153,maths_03,maths,hw,2,0,0,0.0,,,answers/maths/maths_0153.png
-maths_0154,maths_03,maths,hw,2,0,0,0.0,,,answers/maths/maths_0154.png
-maths_0155,maths_03,maths,hw,2,0,0,0.0,,,answers/maths/maths_0155.png
-maths_0156,maths_03,maths,hw,2,2,2,2.0,,,answers/maths/maths_0156.png
-maths_0157,maths_03,maths,hw,2,2,2,2.0,,,answers/maths/maths_0157.png
-maths_0158,maths_03,maths,hw,2,0,0,0.0,,,answers/maths/maths_0158.png
-maths_0159,maths_03,maths,hw,2,0,0,0.0,,,answers/maths/maths_0159.png
-maths_0160,maths_03,maths,hw,2,2,2,2.0,,,answers/maths/maths_0160.png
-maths_0161,maths_04,maths,hw,2,1,0,0.5,,,answers/maths/maths_0161.png
-maths_0162,maths_04,maths,hw,2,2,2,2.0,,,answers/maths/maths_0162.png
-maths_0163,maths_04,maths,hw,2,1,0,0.5,,,answers/maths/maths_0163.png
-maths_0164,maths_04,maths,hw,2,1,1,1.0,,,answers/maths/maths_0164.png
-maths_0165,maths_04,maths,hw,2,2,2,2.0,,,answers/maths/maths_0165.png
-maths_0166,maths_04,maths,hw,2,0,0,0.0,,,answers/maths/maths_0166.png
-maths_0167,maths_04,maths,hw,2,0,0,0.0,,,answers/maths/maths_0167.png
-maths_0168,maths_04,maths,hw,2,0,0,0.0,,,answers/maths/maths_0168.png
-maths_0169,maths_04,maths,hw,2,1,1,1.0,,,answers/maths/maths_0169.png
-maths_0170,maths_04,maths,hw,2,2,2,2.0,,,answers/maths/maths_0170.png
-maths_0171,maths_04,maths,hw,2,1,1,1.0,,,answers/maths/maths_0171.png
-maths_0172,maths_04,maths,hw,2,1,1,1.0,,,answers/maths/maths_0172.png
-maths_0173,maths_04,maths,hw,2,1,2,1.5,,,answers/maths/maths_0173.png
-maths_0174,maths_04,maths,hw,2,2,2,2.0,,,answers/maths/maths_0174.png
-maths_0175,maths_04,maths,hw,2,2,1,1.5,,,answers/maths/maths_0175.png
-maths_0176,maths_04,maths,hw,2,1,0,0.5,,,answers/maths/maths_0176.png
-maths_0177,maths_04,maths,hw,2,2,0,1.0,,,answers/maths/maths_0177.png
-maths_0178,maths_04,maths,hw,2,0,0,0.0,,,answers/maths/maths_0178.png
-maths_0179,maths_04,maths,hw,2,1,1,1.0,,,answers/maths/maths_0179.png
-maths_0180,maths_04,maths,hw,2,0,0,0.0,,,answers/maths/maths_0180.png
-maths_0181,maths_12,maths,hw,5,4,4,4.0,,,answers/maths/maths_0181.png
-maths_0182,maths_12,maths,hw,5,1,1,1.0,,,answers/maths/maths_0182.png
-maths_0183,maths_12,maths,hw,5,0,0,0.0,,,answers/maths/maths_0183.png
-maths_0184,maths_12,maths,hw,5,2,1,1.5,,,answers/maths/maths_0184.png
-maths_0185,maths_12,maths,hw,5,5,1,3.0,,,answers/maths/maths_0185.png
-maths_0186,maths_12,maths,hw,5,0,1,0.5,,,answers/maths/maths_0186.png
-maths_0187,maths_12,maths,hw,5,0,0,0.0,,,answers/maths/maths_0187.png
-maths_0188,maths_12,maths,hw,5,5,5,5.0,,,answers/maths/maths_0188.png
-maths_0189,maths_12,maths,hw,5,2,3,2.5,,,answers/maths/maths_0189.png
-maths_0190,maths_12,maths,hw,5,0,0,0.0,,,answers/maths/maths_0190.png
-maths_0191,maths_12,maths,hw,5,0,2,1.0,,,answers/maths/maths_0191.png
-maths_0192,maths_12,maths,hw,5,0,0,0.0,,,answers/maths/maths_0192.png
-maths_0193,maths_12,maths,hw,5,1,1,1.0,,,answers/maths/maths_0193.png
-maths_0194,maths_12,maths,hw,5,1,1,1.0,,,answers/maths/maths_0194.png
-maths_0195,maths_12,maths,hw,5,5,5,5.0,,,answers/maths/maths_0195.png
-maths_0196,maths_12,maths,hw,5,1,1,1.0,,,answers/maths/maths_0196.png
-maths_0197,maths_12,maths,hw,5,5,5,5.0,,,answers/maths/maths_0197.png
-maths_0198,maths_12,maths,hw,5,4,5,4.5,,,answers/maths/maths_0198.png
-maths_0199,maths_12,maths,hw,5,4,5,4.5,,,answers/maths/maths_0199.png
-maths_0200,maths_12,maths,hw,5,5,5,5.0,,,answers/maths/maths_0200.png
-maths_0201,maths_05,maths,hw,2,1,1,1.0,,,answers/maths/maths_0201.png
-maths_0202,maths_05,maths,hw,2,1,2,1.5,,,answers/maths/maths_0202.png
-maths_0203,maths_05,maths,hw,2,1,2,1.5,,,answers/maths/maths_0203.png
-maths_0204,maths_05,maths,hw,2,1,1,1.0,,,answers/maths/maths_0204.png
-maths_0205,maths_05,maths,hw,2,0,0,0.0,,,answers/maths/maths_0205.png
-maths_0206,maths_05,maths,hw,2,1,1,1.0,,,answers/maths/maths_0206.png
-maths_0207,maths_05,maths,hw,2,1,0,0.5,,,answers/maths/maths_0207.png
-maths_0208,maths_05,maths,hw,2,0,0,0.0,,,answers/maths/maths_0208.png
-maths_0209,maths_05,maths,hw,2,0,0,0.0,,,answers/maths/maths_0209.png
-maths_0210,maths_05,maths,hw,2,1,2,1.5,,,answers/maths/maths_0210.png
-maths_0211,maths_05,maths,hw,2,0,0,0.0,,,answers/maths/maths_0211.png
-maths_0212,maths_05,maths,hw,2,0,0,0.0,,,answers/maths/maths_0212.png
-maths_0213,maths_05,maths,hw,2,1,1,1.0,,,answers/maths/maths_0213.png
-maths_0214,maths_05,maths,hw,2,2,2,2.0,,,answers/maths/maths_0214.png
-maths_0215,maths_05,maths,hw,2,1,1,1.0,,,answers/maths/maths_0215.png
-maths_0216,maths_05,maths,hw,2,1,1,1.0,,,answers/maths/maths_0216.png
-maths_0217,maths_05,maths,hw,2,1,0,0.5,,,answers/maths/maths_0217.png
-maths_0218,maths_05,maths,hw,2,1,1,1.0,,,answers/maths/maths_0218.png
-maths_0219,maths_05,maths,hw,2,2,2,2.0,,,answers/maths/maths_0219.png
-maths_0220,maths_05,maths,hw,2,2,2,2.0,,,answers/maths/maths_0220.png
-maths_0221,maths_10,maths,hw,4,3,3,3.0,,,answers/maths/maths_0221.png
-maths_0222,maths_10,maths,hw,4,4,4,4.0,,,answers/maths/maths_0222.png
-maths_0223,maths_10,maths,hw,4,0,0,0.0,,,answers/maths/maths_0223.png
-maths_0224,maths_10,maths,hw,4,1,1,1.0,,,answers/maths/maths_0224.png
-maths_0225,maths_10,maths,hw,4,3,2,2.5,,,answers/maths/maths_0225.png
-maths_0226,maths_10,maths,hw,4,4,4,4.0,,,answers/maths/maths_0226.png
-maths_0227,maths_10,maths,hw,4,1,1,1.0,,,answers/maths/maths_0227.png
-maths_0228,maths_10,maths,hw,4,4,4,4.0,,,answers/maths/maths_0228.png
-maths_0229,maths_10,maths,hw,4,1,2,1.5,,,answers/maths/maths_0229.png
-maths_0230,maths_10,maths,hw,4,0,0,0.0,,,answers/maths/maths_0230.png
-maths_0231,maths_10,maths,hw,4,0,0,0.0,,,answers/maths/maths_0231.png
-maths_0232,maths_10,maths,hw,4,4,4,4.0,,,answers/maths/maths_0232.png
-maths_0233,maths_10,maths,hw,4,3,3,3.0,,,answers/maths/maths_0233.png
-maths_0234,maths_10,maths,hw,4,1,1,1.0,,,answers/maths/maths_0234.png
-maths_0235,maths_10,maths,hw,4,4,4,4.0,,,answers/maths/maths_0235.png
-maths_0236,maths_10,maths,hw,4,1,1,1.0,,,answers/maths/maths_0236.png
-maths_0237,maths_10,maths,hw,4,4,0,2.0,,,answers/maths/maths_0237.png
-maths_0238,maths_10,maths,hw,4,0,0,0.0,,,answers/maths/maths_0238.png
-maths_0239,maths_10,maths,hw,4,0,0,0.0,,,answers/maths/maths_0239.png
-maths_0240,maths_10,maths,hw,4,1,1,1.0,,,answers/maths/maths_0240.png
+maths_0001,maths_06,maths,hw,3,3,3,3.0,"The value of a company's shares increases by 20% in 2022.
+
+In 2023, the value of the shares increases by a further 20%.
+
+
+Work out the value of the shares at the start of 2022 as a fraction of their value at the end of 2023.","P1 for process to find the multiplier for a 20% increase, e.g. $1.2$ or $\frac{6}{5}$
+
+P1 for complete process to find the overall multiplier, e.g. $1.2 \times 1.2$ or $(\frac{6}{5})^2$ or for a complete method using a starting value e.g. 100, 120, 144
+
+A1 for $\frac{25}{36}$ oe
+",answers/maths/maths_0001.png
+maths_0002,maths_06,maths,hw,3,1,1,1.0,"The value of a company's shares increases by 20% in 2022.
+
+In 2023, the value of the shares increases by a further 20%.
+
+
+Work out the value of the shares at the start of 2022 as a fraction of their value at the end of 2023.","P1 for process to find the multiplier for a 20% increase, e.g. $1.2$ or $\frac{6}{5}$
+
+P1 for complete process to find the overall multiplier, e.g. $1.2 \times 1.2$ or $(\frac{6}{5})^2$ or for a complete method using a starting value e.g. 100, 120, 144
+
+A1 for $\frac{25}{36}$ oe
+",answers/maths/maths_0002.png
+maths_0003,maths_06,maths,hw,3,3,3,3.0,"The value of a company's shares increases by 20% in 2022.
+
+In 2023, the value of the shares increases by a further 20%.
+
+
+Work out the value of the shares at the start of 2022 as a fraction of their value at the end of 2023.","P1 for process to find the multiplier for a 20% increase, e.g. $1.2$ or $\frac{6}{5}$
+
+P1 for complete process to find the overall multiplier, e.g. $1.2 \times 1.2$ or $(\frac{6}{5})^2$ or for a complete method using a starting value e.g. 100, 120, 144
+
+A1 for $\frac{25}{36}$ oe
+",answers/maths/maths_0003.png
+maths_0004,maths_06,maths,hw,3,0,0,0.0,"The value of a company's shares increases by 20% in 2022.
+
+In 2023, the value of the shares increases by a further 20%.
+
+
+Work out the value of the shares at the start of 2022 as a fraction of their value at the end of 2023.","P1 for process to find the multiplier for a 20% increase, e.g. $1.2$ or $\frac{6}{5}$
+
+P1 for complete process to find the overall multiplier, e.g. $1.2 \times 1.2$ or $(\frac{6}{5})^2$ or for a complete method using a starting value e.g. 100, 120, 144
+
+A1 for $\frac{25}{36}$ oe
+",answers/maths/maths_0004.png
+maths_0005,maths_06,maths,hw,3,3,3,3.0,"The value of a company's shares increases by 20% in 2022.
+
+In 2023, the value of the shares increases by a further 20%.
+
+
+Work out the value of the shares at the start of 2022 as a fraction of their value at the end of 2023.","P1 for process to find the multiplier for a 20% increase, e.g. $1.2$ or $\frac{6}{5}$
+
+P1 for complete process to find the overall multiplier, e.g. $1.2 \times 1.2$ or $(\frac{6}{5})^2$ or for a complete method using a starting value e.g. 100, 120, 144
+
+A1 for $\frac{25}{36}$ oe
+",answers/maths/maths_0005.png
+maths_0006,maths_06,maths,hw,3,1,1,1.0,"The value of a company's shares increases by 20% in 2022.
+
+In 2023, the value of the shares increases by a further 20%.
+
+
+Work out the value of the shares at the start of 2022 as a fraction of their value at the end of 2023.","P1 for process to find the multiplier for a 20% increase, e.g. $1.2$ or $\frac{6}{5}$
+
+P1 for complete process to find the overall multiplier, e.g. $1.2 \times 1.2$ or $(\frac{6}{5})^2$ or for a complete method using a starting value e.g. 100, 120, 144
+
+A1 for $\frac{25}{36}$ oe
+",answers/maths/maths_0006.png
+maths_0007,maths_06,maths,hw,3,0,0,0.0,"The value of a company's shares increases by 20% in 2022.
+
+In 2023, the value of the shares increases by a further 20%.
+
+
+Work out the value of the shares at the start of 2022 as a fraction of their value at the end of 2023.","P1 for process to find the multiplier for a 20% increase, e.g. $1.2$ or $\frac{6}{5}$
+
+P1 for complete process to find the overall multiplier, e.g. $1.2 \times 1.2$ or $(\frac{6}{5})^2$ or for a complete method using a starting value e.g. 100, 120, 144
+
+A1 for $\frac{25}{36}$ oe
+",answers/maths/maths_0007.png
+maths_0008,maths_06,maths,hw,3,3,3,3.0,"The value of a company's shares increases by 20% in 2022.
+
+In 2023, the value of the shares increases by a further 20%.
+
+
+Work out the value of the shares at the start of 2022 as a fraction of their value at the end of 2023.","P1 for process to find the multiplier for a 20% increase, e.g. $1.2$ or $\frac{6}{5}$
+
+P1 for complete process to find the overall multiplier, e.g. $1.2 \times 1.2$ or $(\frac{6}{5})^2$ or for a complete method using a starting value e.g. 100, 120, 144
+
+A1 for $\frac{25}{36}$ oe
+",answers/maths/maths_0008.png
+maths_0009,maths_06,maths,hw,3,0,0,0.0,"The value of a company's shares increases by 20% in 2022.
+
+In 2023, the value of the shares increases by a further 20%.
+
+
+Work out the value of the shares at the start of 2022 as a fraction of their value at the end of 2023.","P1 for process to find the multiplier for a 20% increase, e.g. $1.2$ or $\frac{6}{5}$
+
+P1 for complete process to find the overall multiplier, e.g. $1.2 \times 1.2$ or $(\frac{6}{5})^2$ or for a complete method using a starting value e.g. 100, 120, 144
+
+A1 for $\frac{25}{36}$ oe
+",answers/maths/maths_0009.png
+maths_0010,maths_06,maths,hw,3,0,0,0.0,"The value of a company's shares increases by 20% in 2022.
+
+In 2023, the value of the shares increases by a further 20%.
+
+
+Work out the value of the shares at the start of 2022 as a fraction of their value at the end of 2023.","P1 for process to find the multiplier for a 20% increase, e.g. $1.2$ or $\frac{6}{5}$
+
+P1 for complete process to find the overall multiplier, e.g. $1.2 \times 1.2$ or $(\frac{6}{5})^2$ or for a complete method using a starting value e.g. 100, 120, 144
+
+A1 for $\frac{25}{36}$ oe
+",answers/maths/maths_0010.png
+maths_0011,maths_06,maths,hw,3,1,3,2.0,"The value of a company's shares increases by 20% in 2022.
+
+In 2023, the value of the shares increases by a further 20%.
+
+
+Work out the value of the shares at the start of 2022 as a fraction of their value at the end of 2023.","P1 for process to find the multiplier for a 20% increase, e.g. $1.2$ or $\frac{6}{5}$
+
+P1 for complete process to find the overall multiplier, e.g. $1.2 \times 1.2$ or $(\frac{6}{5})^2$ or for a complete method using a starting value e.g. 100, 120, 144
+
+A1 for $\frac{25}{36}$ oe
+",answers/maths/maths_0011.png
+maths_0012,maths_06,maths,hw,3,3,3,3.0,"The value of a company's shares increases by 20% in 2022.
+
+In 2023, the value of the shares increases by a further 20%.
+
+
+Work out the value of the shares at the start of 2022 as a fraction of their value at the end of 2023.","P1 for process to find the multiplier for a 20% increase, e.g. $1.2$ or $\frac{6}{5}$
+
+P1 for complete process to find the overall multiplier, e.g. $1.2 \times 1.2$ or $(\frac{6}{5})^2$ or for a complete method using a starting value e.g. 100, 120, 144
+
+A1 for $\frac{25}{36}$ oe
+",answers/maths/maths_0012.png
+maths_0013,maths_06,maths,hw,3,1,2,1.5,"The value of a company's shares increases by 20% in 2022.
+
+In 2023, the value of the shares increases by a further 20%.
+
+
+Work out the value of the shares at the start of 2022 as a fraction of their value at the end of 2023.","P1 for process to find the multiplier for a 20% increase, e.g. $1.2$ or $\frac{6}{5}$
+
+P1 for complete process to find the overall multiplier, e.g. $1.2 \times 1.2$ or $(\frac{6}{5})^2$ or for a complete method using a starting value e.g. 100, 120, 144
+
+A1 for $\frac{25}{36}$ oe
+",answers/maths/maths_0013.png
+maths_0014,maths_06,maths,hw,3,3,3,3.0,"The value of a company's shares increases by 20% in 2022.
+
+In 2023, the value of the shares increases by a further 20%.
+
+
+Work out the value of the shares at the start of 2022 as a fraction of their value at the end of 2023.","P1 for process to find the multiplier for a 20% increase, e.g. $1.2$ or $\frac{6}{5}$
+
+P1 for complete process to find the overall multiplier, e.g. $1.2 \times 1.2$ or $(\frac{6}{5})^2$ or for a complete method using a starting value e.g. 100, 120, 144
+
+A1 for $\frac{25}{36}$ oe
+",answers/maths/maths_0014.png
+maths_0015,maths_06,maths,hw,3,1,2,1.5,"The value of a company's shares increases by 20% in 2022.
+
+In 2023, the value of the shares increases by a further 20%.
+
+
+Work out the value of the shares at the start of 2022 as a fraction of their value at the end of 2023.","P1 for process to find the multiplier for a 20% increase, e.g. $1.2$ or $\frac{6}{5}$
+
+P1 for complete process to find the overall multiplier, e.g. $1.2 \times 1.2$ or $(\frac{6}{5})^2$ or for a complete method using a starting value e.g. 100, 120, 144
+
+A1 for $\frac{25}{36}$ oe
+",answers/maths/maths_0015.png
+maths_0016,maths_06,maths,hw,3,1,0,0.5,"The value of a company's shares increases by 20% in 2022.
+
+In 2023, the value of the shares increases by a further 20%.
+
+
+Work out the value of the shares at the start of 2022 as a fraction of their value at the end of 2023.","P1 for process to find the multiplier for a 20% increase, e.g. $1.2$ or $\frac{6}{5}$
+
+P1 for complete process to find the overall multiplier, e.g. $1.2 \times 1.2$ or $(\frac{6}{5})^2$ or for a complete method using a starting value e.g. 100, 120, 144
+
+A1 for $\frac{25}{36}$ oe
+",answers/maths/maths_0016.png
+maths_0017,maths_06,maths,hw,3,2,2,2.0,"The value of a company's shares increases by 20% in 2022.
+
+In 2023, the value of the shares increases by a further 20%.
+
+
+Work out the value of the shares at the start of 2022 as a fraction of their value at the end of 2023.","P1 for process to find the multiplier for a 20% increase, e.g. $1.2$ or $\frac{6}{5}$
+
+P1 for complete process to find the overall multiplier, e.g. $1.2 \times 1.2$ or $(\frac{6}{5})^2$ or for a complete method using a starting value e.g. 100, 120, 144
+
+A1 for $\frac{25}{36}$ oe
+",answers/maths/maths_0017.png
+maths_0018,maths_06,maths,hw,3,0,0,0.0,"The value of a company's shares increases by 20% in 2022.
+
+In 2023, the value of the shares increases by a further 20%.
+
+
+Work out the value of the shares at the start of 2022 as a fraction of their value at the end of 2023.","P1 for process to find the multiplier for a 20% increase, e.g. $1.2$ or $\frac{6}{5}$
+
+P1 for complete process to find the overall multiplier, e.g. $1.2 \times 1.2$ or $(\frac{6}{5})^2$ or for a complete method using a starting value e.g. 100, 120, 144
+
+A1 for $\frac{25}{36}$ oe
+",answers/maths/maths_0018.png
+maths_0019,maths_06,maths,hw,3,2,2,2.0,"The value of a company's shares increases by 20% in 2022.
+
+In 2023, the value of the shares increases by a further 20%.
+
+
+Work out the value of the shares at the start of 2022 as a fraction of their value at the end of 2023.","P1 for process to find the multiplier for a 20% increase, e.g. $1.2$ or $\frac{6}{5}$
+
+P1 for complete process to find the overall multiplier, e.g. $1.2 \times 1.2$ or $(\frac{6}{5})^2$ or for a complete method using a starting value e.g. 100, 120, 144
+
+A1 for $\frac{25}{36}$ oe
+",answers/maths/maths_0019.png
+maths_0020,maths_06,maths,hw,3,2,2,2.0,"The value of a company's shares increases by 20% in 2022.
+
+In 2023, the value of the shares increases by a further 20%.
+
+
+Work out the value of the shares at the start of 2022 as a fraction of their value at the end of 2023.","P1 for process to find the multiplier for a 20% increase, e.g. $1.2$ or $\frac{6}{5}$
+
+P1 for complete process to find the overall multiplier, e.g. $1.2 \times 1.2$ or $(\frac{6}{5})^2$ or for a complete method using a starting value e.g. 100, 120, 144
+
+A1 for $\frac{25}{36}$ oe
+",answers/maths/maths_0020.png
+maths_0021,maths_01,maths,hw,1,1,1,1.0,"The Venn diagram shows information about students in a tutor group and the sports clubs they attend.
+
+$\xi$ = {students in the tutor group}
+$T$ = {students who play Tennis}
+$S$ = {students who play Squash}
+
+
+Write down the value of $n(T \cup S)$.",1 mark for 7.,answers/maths/maths_0021.png
+maths_0022,maths_01,maths,hw,1,1,1,1.0,"The Venn diagram shows information about students in a tutor group and the sports clubs they attend.
+
+$\xi$ = {students in the tutor group}
+$T$ = {students who play Tennis}
+$S$ = {students who play Squash}
+
+
+Write down the value of $n(T \cup S)$.",1 mark for 7.,answers/maths/maths_0022.png
+maths_0023,maths_01,maths,hw,1,0,0,0.0,"The Venn diagram shows information about students in a tutor group and the sports clubs they attend.
+
+$\xi$ = {students in the tutor group}
+$T$ = {students who play Tennis}
+$S$ = {students who play Squash}
+
+
+Write down the value of $n(T \cup S)$.",1 mark for 7.,answers/maths/maths_0023.png
+maths_0024,maths_01,maths,hw,1,1,1,1.0,"The Venn diagram shows information about students in a tutor group and the sports clubs they attend.
+
+$\xi$ = {students in the tutor group}
+$T$ = {students who play Tennis}
+$S$ = {students who play Squash}
+
+
+Write down the value of $n(T \cup S)$.",1 mark for 7.,answers/maths/maths_0024.png
+maths_0025,maths_01,maths,hw,1,1,1,1.0,"The Venn diagram shows information about students in a tutor group and the sports clubs they attend.
+
+$\xi$ = {students in the tutor group}
+$T$ = {students who play Tennis}
+$S$ = {students who play Squash}
+
+
+Write down the value of $n(T \cup S)$.",1 mark for 7.,answers/maths/maths_0025.png
+maths_0026,maths_01,maths,hw,1,0,0,0.0,"The Venn diagram shows information about students in a tutor group and the sports clubs they attend.
+
+$\xi$ = {students in the tutor group}
+$T$ = {students who play Tennis}
+$S$ = {students who play Squash}
+
+
+Write down the value of $n(T \cup S)$.",1 mark for 7.,answers/maths/maths_0026.png
+maths_0027,maths_01,maths,hw,1,0,0,0.0,"The Venn diagram shows information about students in a tutor group and the sports clubs they attend.
+
+$\xi$ = {students in the tutor group}
+$T$ = {students who play Tennis}
+$S$ = {students who play Squash}
+
+
+Write down the value of $n(T \cup S)$.",1 mark for 7.,answers/maths/maths_0027.png
+maths_0028,maths_01,maths,hw,1,1,1,1.0,"The Venn diagram shows information about students in a tutor group and the sports clubs they attend.
+
+$\xi$ = {students in the tutor group}
+$T$ = {students who play Tennis}
+$S$ = {students who play Squash}
+
+
+Write down the value of $n(T \cup S)$.",1 mark for 7.,answers/maths/maths_0028.png
+maths_0029,maths_01,maths,hw,1,0,1,0.5,"The Venn diagram shows information about students in a tutor group and the sports clubs they attend.
+
+$\xi$ = {students in the tutor group}
+$T$ = {students who play Tennis}
+$S$ = {students who play Squash}
+
+
+Write down the value of $n(T \cup S)$.",1 mark for 7.,answers/maths/maths_0029.png
+maths_0030,maths_01,maths,hw,1,1,1,1.0,"The Venn diagram shows information about students in a tutor group and the sports clubs they attend.
+
+$\xi$ = {students in the tutor group}
+$T$ = {students who play Tennis}
+$S$ = {students who play Squash}
+
+
+Write down the value of $n(T \cup S)$.",1 mark for 7.,answers/maths/maths_0030.png
+maths_0031,maths_01,maths,hw,1,0,0,0.0,"The Venn diagram shows information about students in a tutor group and the sports clubs they attend.
+
+$\xi$ = {students in the tutor group}
+$T$ = {students who play Tennis}
+$S$ = {students who play Squash}
+
+
+Write down the value of $n(T \cup S)$.",1 mark for 7.,answers/maths/maths_0031.png
+maths_0032,maths_01,maths,hw,1,1,1,1.0,"The Venn diagram shows information about students in a tutor group and the sports clubs they attend.
+
+$\xi$ = {students in the tutor group}
+$T$ = {students who play Tennis}
+$S$ = {students who play Squash}
+
+
+Write down the value of $n(T \cup S)$.",1 mark for 7.,answers/maths/maths_0032.png
+maths_0033,maths_01,maths,hw,1,0,0,0.0,"The Venn diagram shows information about students in a tutor group and the sports clubs they attend.
+
+$\xi$ = {students in the tutor group}
+$T$ = {students who play Tennis}
+$S$ = {students who play Squash}
+
+
+Write down the value of $n(T \cup S)$.",1 mark for 7.,answers/maths/maths_0033.png
+maths_0034,maths_01,maths,hw,1,0,0,0.0,"The Venn diagram shows information about students in a tutor group and the sports clubs they attend.
+
+$\xi$ = {students in the tutor group}
+$T$ = {students who play Tennis}
+$S$ = {students who play Squash}
+
+
+Write down the value of $n(T \cup S)$.",1 mark for 7.,answers/maths/maths_0034.png
+maths_0035,maths_01,maths,hw,1,1,1,1.0,"The Venn diagram shows information about students in a tutor group and the sports clubs they attend.
+
+$\xi$ = {students in the tutor group}
+$T$ = {students who play Tennis}
+$S$ = {students who play Squash}
+
+
+Write down the value of $n(T \cup S)$.",1 mark for 7.,answers/maths/maths_0035.png
+maths_0036,maths_01,maths,hw,1,0,0,0.0,"The Venn diagram shows information about students in a tutor group and the sports clubs they attend.
+
+$\xi$ = {students in the tutor group}
+$T$ = {students who play Tennis}
+$S$ = {students who play Squash}
+
+
+Write down the value of $n(T \cup S)$.",1 mark for 7.,answers/maths/maths_0036.png
+maths_0037,maths_01,maths,hw,1,1,1,1.0,"The Venn diagram shows information about students in a tutor group and the sports clubs they attend.
+
+$\xi$ = {students in the tutor group}
+$T$ = {students who play Tennis}
+$S$ = {students who play Squash}
+
+
+Write down the value of $n(T \cup S)$.",1 mark for 7.,answers/maths/maths_0037.png
+maths_0038,maths_01,maths,hw,1,1,1,1.0,"The Venn diagram shows information about students in a tutor group and the sports clubs they attend.
+
+$\xi$ = {students in the tutor group}
+$T$ = {students who play Tennis}
+$S$ = {students who play Squash}
+
+
+Write down the value of $n(T \cup S)$.",1 mark for 7.,answers/maths/maths_0038.png
+maths_0039,maths_01,maths,hw,1,0,0,0.0,"The Venn diagram shows information about students in a tutor group and the sports clubs they attend.
+
+$\xi$ = {students in the tutor group}
+$T$ = {students who play Tennis}
+$S$ = {students who play Squash}
+
+
+Write down the value of $n(T \cup S)$.",1 mark for 7.,answers/maths/maths_0039.png
+maths_0040,maths_01,maths,hw,1,0,0,0.0,"The Venn diagram shows information about students in a tutor group and the sports clubs they attend.
+
+$\xi$ = {students in the tutor group}
+$T$ = {students who play Tennis}
+$S$ = {students who play Squash}
+
+
+Write down the value of $n(T \cup S)$.",1 mark for 7.,answers/maths/maths_0040.png
+maths_0041,maths_07,maths,hw,3,2,3,2.5,"Ken is mixing mortar to build a wall.
+To build a 1-metre length of wall, he needs 10 kg of cement and 30 kg of sand.
+
+Ken has one 25 kg bag of cement and one 100 kg bag of sand.
+
+Work out the maximum length of wall Ken can build with the cement and sand that he has.","P1 for a process to find the length possible with one ingredient, e.g. $25 \div 10$ (= 2.5) or $100 \div 30$ (= 3.33...)
+
+P1 for a complete process to find both possible lengths
+
+A1 for 2.5 (m) or $2 \frac{1}{2}$ (m) with a correct justification or supporting calculations
+",answers/maths/maths_0041.png
+maths_0042,maths_07,maths,hw,3,3,2,2.5,"Ken is mixing mortar to build a wall.
+To build a 1-metre length of wall, he needs 10 kg of cement and 30 kg of sand.
+
+Ken has one 25 kg bag of cement and one 100 kg bag of sand.
+
+Work out the maximum length of wall Ken can build with the cement and sand that he has.","P1 for a process to find the length possible with one ingredient, e.g. $25 \div 10$ (= 2.5) or $100 \div 30$ (= 3.33...)
+
+P1 for a complete process to find both possible lengths
+
+A1 for 2.5 (m) or $2 \frac{1}{2}$ (m) with a correct justification or supporting calculations
+",answers/maths/maths_0042.png
+maths_0043,maths_07,maths,hw,3,3,2,2.5,"Ken is mixing mortar to build a wall.
+To build a 1-metre length of wall, he needs 10 kg of cement and 30 kg of sand.
+
+Ken has one 25 kg bag of cement and one 100 kg bag of sand.
+
+Work out the maximum length of wall Ken can build with the cement and sand that he has.","P1 for a process to find the length possible with one ingredient, e.g. $25 \div 10$ (= 2.5) or $100 \div 30$ (= 3.33...)
+
+P1 for a complete process to find both possible lengths
+
+A1 for 2.5 (m) or $2 \frac{1}{2}$ (m) with a correct justification or supporting calculations
+",answers/maths/maths_0043.png
+maths_0044,maths_07,maths,hw,3,0,0,0.0,"Ken is mixing mortar to build a wall.
+To build a 1-metre length of wall, he needs 10 kg of cement and 30 kg of sand.
+
+Ken has one 25 kg bag of cement and one 100 kg bag of sand.
+
+Work out the maximum length of wall Ken can build with the cement and sand that he has.","P1 for a process to find the length possible with one ingredient, e.g. $25 \div 10$ (= 2.5) or $100 \div 30$ (= 3.33...)
+
+P1 for a complete process to find both possible lengths
+
+A1 for 2.5 (m) or $2 \frac{1}{2}$ (m) with a correct justification or supporting calculations
+",answers/maths/maths_0044.png
+maths_0045,maths_07,maths,hw,3,3,2,2.5,"Ken is mixing mortar to build a wall.
+To build a 1-metre length of wall, he needs 10 kg of cement and 30 kg of sand.
+
+Ken has one 25 kg bag of cement and one 100 kg bag of sand.
+
+Work out the maximum length of wall Ken can build with the cement and sand that he has.","P1 for a process to find the length possible with one ingredient, e.g. $25 \div 10$ (= 2.5) or $100 \div 30$ (= 3.33...)
+
+P1 for a complete process to find both possible lengths
+
+A1 for 2.5 (m) or $2 \frac{1}{2}$ (m) with a correct justification or supporting calculations
+",answers/maths/maths_0045.png
+maths_0046,maths_07,maths,hw,3,0,2,1.0,"Ken is mixing mortar to build a wall.
+To build a 1-metre length of wall, he needs 10 kg of cement and 30 kg of sand.
+
+Ken has one 25 kg bag of cement and one 100 kg bag of sand.
+
+Work out the maximum length of wall Ken can build with the cement and sand that he has.","P1 for a process to find the length possible with one ingredient, e.g. $25 \div 10$ (= 2.5) or $100 \div 30$ (= 3.33...)
+
+P1 for a complete process to find both possible lengths
+
+A1 for 2.5 (m) or $2 \frac{1}{2}$ (m) with a correct justification or supporting calculations
+",answers/maths/maths_0046.png
+maths_0047,maths_07,maths,hw,3,0,2,1.0,"Ken is mixing mortar to build a wall.
+To build a 1-metre length of wall, he needs 10 kg of cement and 30 kg of sand.
+
+Ken has one 25 kg bag of cement and one 100 kg bag of sand.
+
+Work out the maximum length of wall Ken can build with the cement and sand that he has.","P1 for a process to find the length possible with one ingredient, e.g. $25 \div 10$ (= 2.5) or $100 \div 30$ (= 3.33...)
+
+P1 for a complete process to find both possible lengths
+
+A1 for 2.5 (m) or $2 \frac{1}{2}$ (m) with a correct justification or supporting calculations
+",answers/maths/maths_0047.png
+maths_0048,maths_07,maths,hw,3,0,0,0.0,"Ken is mixing mortar to build a wall.
+To build a 1-metre length of wall, he needs 10 kg of cement and 30 kg of sand.
+
+Ken has one 25 kg bag of cement and one 100 kg bag of sand.
+
+Work out the maximum length of wall Ken can build with the cement and sand that he has.","P1 for a process to find the length possible with one ingredient, e.g. $25 \div 10$ (= 2.5) or $100 \div 30$ (= 3.33...)
+
+P1 for a complete process to find both possible lengths
+
+A1 for 2.5 (m) or $2 \frac{1}{2}$ (m) with a correct justification or supporting calculations
+",answers/maths/maths_0048.png
+maths_0049,maths_07,maths,hw,3,0,0,0.0,"Ken is mixing mortar to build a wall.
+To build a 1-metre length of wall, he needs 10 kg of cement and 30 kg of sand.
+
+Ken has one 25 kg bag of cement and one 100 kg bag of sand.
+
+Work out the maximum length of wall Ken can build with the cement and sand that he has.","P1 for a process to find the length possible with one ingredient, e.g. $25 \div 10$ (= 2.5) or $100 \div 30$ (= 3.33...)
+
+P1 for a complete process to find both possible lengths
+
+A1 for 2.5 (m) or $2 \frac{1}{2}$ (m) with a correct justification or supporting calculations
+",answers/maths/maths_0049.png
+maths_0050,maths_07,maths,hw,3,0,0,0.0,"Ken is mixing mortar to build a wall.
+To build a 1-metre length of wall, he needs 10 kg of cement and 30 kg of sand.
+
+Ken has one 25 kg bag of cement and one 100 kg bag of sand.
+
+Work out the maximum length of wall Ken can build with the cement and sand that he has.","P1 for a process to find the length possible with one ingredient, e.g. $25 \div 10$ (= 2.5) or $100 \div 30$ (= 3.33...)
+
+P1 for a complete process to find both possible lengths
+
+A1 for 2.5 (m) or $2 \frac{1}{2}$ (m) with a correct justification or supporting calculations
+",answers/maths/maths_0050.png
+maths_0051,maths_07,maths,hw,3,3,2,2.5,"Ken is mixing mortar to build a wall.
+To build a 1-metre length of wall, he needs 10 kg of cement and 30 kg of sand.
+
+Ken has one 25 kg bag of cement and one 100 kg bag of sand.
+
+Work out the maximum length of wall Ken can build with the cement and sand that he has.","P1 for a process to find the length possible with one ingredient, e.g. $25 \div 10$ (= 2.5) or $100 \div 30$ (= 3.33...)
+
+P1 for a complete process to find both possible lengths
+
+A1 for 2.5 (m) or $2 \frac{1}{2}$ (m) with a correct justification or supporting calculations
+",answers/maths/maths_0051.png
+maths_0052,maths_07,maths,hw,3,3,3,3.0,"Ken is mixing mortar to build a wall.
+To build a 1-metre length of wall, he needs 10 kg of cement and 30 kg of sand.
+
+Ken has one 25 kg bag of cement and one 100 kg bag of sand.
+
+Work out the maximum length of wall Ken can build with the cement and sand that he has.","P1 for a process to find the length possible with one ingredient, e.g. $25 \div 10$ (= 2.5) or $100 \div 30$ (= 3.33...)
+
+P1 for a complete process to find both possible lengths
+
+A1 for 2.5 (m) or $2 \frac{1}{2}$ (m) with a correct justification or supporting calculations
+",answers/maths/maths_0052.png
+maths_0053,maths_07,maths,hw,3,3,2,2.5,"Ken is mixing mortar to build a wall.
+To build a 1-metre length of wall, he needs 10 kg of cement and 30 kg of sand.
+
+Ken has one 25 kg bag of cement and one 100 kg bag of sand.
+
+Work out the maximum length of wall Ken can build with the cement and sand that he has.","P1 for a process to find the length possible with one ingredient, e.g. $25 \div 10$ (= 2.5) or $100 \div 30$ (= 3.33...)
+
+P1 for a complete process to find both possible lengths
+
+A1 for 2.5 (m) or $2 \frac{1}{2}$ (m) with a correct justification or supporting calculations
+",answers/maths/maths_0053.png
+maths_0054,maths_07,maths,hw,3,0,2,1.0,"Ken is mixing mortar to build a wall.
+To build a 1-metre length of wall, he needs 10 kg of cement and 30 kg of sand.
+
+Ken has one 25 kg bag of cement and one 100 kg bag of sand.
+
+Work out the maximum length of wall Ken can build with the cement and sand that he has.","P1 for a process to find the length possible with one ingredient, e.g. $25 \div 10$ (= 2.5) or $100 \div 30$ (= 3.33...)
+
+P1 for a complete process to find both possible lengths
+
+A1 for 2.5 (m) or $2 \frac{1}{2}$ (m) with a correct justification or supporting calculations
+",answers/maths/maths_0054.png
+maths_0055,maths_07,maths,hw,3,0,0,0.0,"Ken is mixing mortar to build a wall.
+To build a 1-metre length of wall, he needs 10 kg of cement and 30 kg of sand.
+
+Ken has one 25 kg bag of cement and one 100 kg bag of sand.
+
+Work out the maximum length of wall Ken can build with the cement and sand that he has.","P1 for a process to find the length possible with one ingredient, e.g. $25 \div 10$ (= 2.5) or $100 \div 30$ (= 3.33...)
+
+P1 for a complete process to find both possible lengths
+
+A1 for 2.5 (m) or $2 \frac{1}{2}$ (m) with a correct justification or supporting calculations
+",answers/maths/maths_0055.png
+maths_0056,maths_07,maths,hw,3,0,2,1.0,"Ken is mixing mortar to build a wall.
+To build a 1-metre length of wall, he needs 10 kg of cement and 30 kg of sand.
+
+Ken has one 25 kg bag of cement and one 100 kg bag of sand.
+
+Work out the maximum length of wall Ken can build with the cement and sand that he has.","P1 for a process to find the length possible with one ingredient, e.g. $25 \div 10$ (= 2.5) or $100 \div 30$ (= 3.33...)
+
+P1 for a complete process to find both possible lengths
+
+A1 for 2.5 (m) or $2 \frac{1}{2}$ (m) with a correct justification or supporting calculations
+",answers/maths/maths_0056.png
+maths_0057,maths_07,maths,hw,3,3,3,3.0,"Ken is mixing mortar to build a wall.
+To build a 1-metre length of wall, he needs 10 kg of cement and 30 kg of sand.
+
+Ken has one 25 kg bag of cement and one 100 kg bag of sand.
+
+Work out the maximum length of wall Ken can build with the cement and sand that he has.","P1 for a process to find the length possible with one ingredient, e.g. $25 \div 10$ (= 2.5) or $100 \div 30$ (= 3.33...)
+
+P1 for a complete process to find both possible lengths
+
+A1 for 2.5 (m) or $2 \frac{1}{2}$ (m) with a correct justification or supporting calculations
+",answers/maths/maths_0057.png
+maths_0058,maths_07,maths,hw,3,3,3,3.0,"Ken is mixing mortar to build a wall.
+To build a 1-metre length of wall, he needs 10 kg of cement and 30 kg of sand.
+
+Ken has one 25 kg bag of cement and one 100 kg bag of sand.
+
+Work out the maximum length of wall Ken can build with the cement and sand that he has.","P1 for a process to find the length possible with one ingredient, e.g. $25 \div 10$ (= 2.5) or $100 \div 30$ (= 3.33...)
+
+P1 for a complete process to find both possible lengths
+
+A1 for 2.5 (m) or $2 \frac{1}{2}$ (m) with a correct justification or supporting calculations
+",answers/maths/maths_0058.png
+maths_0059,maths_07,maths,hw,3,3,3,3.0,"Ken is mixing mortar to build a wall.
+To build a 1-metre length of wall, he needs 10 kg of cement and 30 kg of sand.
+
+Ken has one 25 kg bag of cement and one 100 kg bag of sand.
+
+Work out the maximum length of wall Ken can build with the cement and sand that he has.","P1 for a process to find the length possible with one ingredient, e.g. $25 \div 10$ (= 2.5) or $100 \div 30$ (= 3.33...)
+
+P1 for a complete process to find both possible lengths
+
+A1 for 2.5 (m) or $2 \frac{1}{2}$ (m) with a correct justification or supporting calculations
+",answers/maths/maths_0059.png
+maths_0060,maths_07,maths,hw,3,3,3,3.0,"Ken is mixing mortar to build a wall.
+To build a 1-metre length of wall, he needs 10 kg of cement and 30 kg of sand.
+
+Ken has one 25 kg bag of cement and one 100 kg bag of sand.
+
+Work out the maximum length of wall Ken can build with the cement and sand that he has.","P1 for a process to find the length possible with one ingredient, e.g. $25 \div 10$ (= 2.5) or $100 \div 30$ (= 3.33...)
+
+P1 for a complete process to find both possible lengths
+
+A1 for 2.5 (m) or $2 \frac{1}{2}$ (m) with a correct justification or supporting calculations
+",answers/maths/maths_0060.png
+maths_0061,maths_08,maths,hw,3,2,2,2.0,"The diagram shows a right-angled triangle.
+
+The lengths of the two shorter sides of the triangle are $\sqrt{27}$ cm and $\sqrt{48}$ cm.
+
+
+The length of the shortest side of the triangle is $L$ cm.
+
+Find the value of $L^{-5}$
+
+Give your answer in the form $\frac{\sqrt{a}}{b}$ where $a$ and $b$ are integers.","M1 for a correct first step, e.g. writing as $\frac{1}{(\sqrt{27})^5}$ or $\frac{1}{(3\sqrt{3})^5}$.
+
+M1 for a complete process to rationalise their denominator, e.g. by multiplying the numerator and denominator of $\frac{1}{2187\sqrt{3}}$ by $\sqrt{3}$.
+
+A1 for $\frac{\sqrt{3}}{6561}$.
+",answers/maths/maths_0061.png
+maths_0062,maths_08,maths,hw,3,3,3,3.0,"The diagram shows a right-angled triangle.
+
+The lengths of the two shorter sides of the triangle are $\sqrt{27}$ cm and $\sqrt{48}$ cm.
+
+
+The length of the shortest side of the triangle is $L$ cm.
+
+Find the value of $L^{-5}$
+
+Give your answer in the form $\frac{\sqrt{a}}{b}$ where $a$ and $b$ are integers.","M1 for a correct first step, e.g. writing as $\frac{1}{(\sqrt{27})^5}$ or $\frac{1}{(3\sqrt{3})^5}$.
+
+M1 for a complete process to rationalise their denominator, e.g. by multiplying the numerator and denominator of $\frac{1}{2187\sqrt{3}}$ by $\sqrt{3}$.
+
+A1 for $\frac{\sqrt{3}}{6561}$.
+",answers/maths/maths_0062.png
+maths_0063,maths_08,maths,hw,3,1,1,1.0,"The diagram shows a right-angled triangle.
+
+The lengths of the two shorter sides of the triangle are $\sqrt{27}$ cm and $\sqrt{48}$ cm.
+
+
+The length of the shortest side of the triangle is $L$ cm.
+
+Find the value of $L^{-5}$
+
+Give your answer in the form $\frac{\sqrt{a}}{b}$ where $a$ and $b$ are integers.","M1 for a correct first step, e.g. writing as $\frac{1}{(\sqrt{27})^5}$ or $\frac{1}{(3\sqrt{3})^5}$.
+
+M1 for a complete process to rationalise their denominator, e.g. by multiplying the numerator and denominator of $\frac{1}{2187\sqrt{3}}$ by $\sqrt{3}$.
+
+A1 for $\frac{\sqrt{3}}{6561}$.
+",answers/maths/maths_0063.png
+maths_0064,maths_08,maths,hw,3,1,1,1.0,"The diagram shows a right-angled triangle.
+
+The lengths of the two shorter sides of the triangle are $\sqrt{27}$ cm and $\sqrt{48}$ cm.
+
+
+The length of the shortest side of the triangle is $L$ cm.
+
+Find the value of $L^{-5}$
+
+Give your answer in the form $\frac{\sqrt{a}}{b}$ where $a$ and $b$ are integers.","M1 for a correct first step, e.g. writing as $\frac{1}{(\sqrt{27})^5}$ or $\frac{1}{(3\sqrt{3})^5}$.
+
+M1 for a complete process to rationalise their denominator, e.g. by multiplying the numerator and denominator of $\frac{1}{2187\sqrt{3}}$ by $\sqrt{3}$.
+
+A1 for $\frac{\sqrt{3}}{6561}$.
+",answers/maths/maths_0064.png
+maths_0065,maths_08,maths,hw,3,0,0,0.0,"The diagram shows a right-angled triangle.
+
+The lengths of the two shorter sides of the triangle are $\sqrt{27}$ cm and $\sqrt{48}$ cm.
+
+
+The length of the shortest side of the triangle is $L$ cm.
+
+Find the value of $L^{-5}$
+
+Give your answer in the form $\frac{\sqrt{a}}{b}$ where $a$ and $b$ are integers.","M1 for a correct first step, e.g. writing as $\frac{1}{(\sqrt{27})^5}$ or $\frac{1}{(3\sqrt{3})^5}$.
+
+M1 for a complete process to rationalise their denominator, e.g. by multiplying the numerator and denominator of $\frac{1}{2187\sqrt{3}}$ by $\sqrt{3}$.
+
+A1 for $\frac{\sqrt{3}}{6561}$.
+",answers/maths/maths_0065.png
+maths_0066,maths_08,maths,hw,3,0,0,0.0,"The diagram shows a right-angled triangle.
+
+The lengths of the two shorter sides of the triangle are $\sqrt{27}$ cm and $\sqrt{48}$ cm.
+
+
+The length of the shortest side of the triangle is $L$ cm.
+
+Find the value of $L^{-5}$
+
+Give your answer in the form $\frac{\sqrt{a}}{b}$ where $a$ and $b$ are integers.","M1 for a correct first step, e.g. writing as $\frac{1}{(\sqrt{27})^5}$ or $\frac{1}{(3\sqrt{3})^5}$.
+
+M1 for a complete process to rationalise their denominator, e.g. by multiplying the numerator and denominator of $\frac{1}{2187\sqrt{3}}$ by $\sqrt{3}$.
+
+A1 for $\frac{\sqrt{3}}{6561}$.
+",answers/maths/maths_0066.png
+maths_0067,maths_08,maths,hw,3,3,3,3.0,"The diagram shows a right-angled triangle.
+
+The lengths of the two shorter sides of the triangle are $\sqrt{27}$ cm and $\sqrt{48}$ cm.
+
+
+The length of the shortest side of the triangle is $L$ cm.
+
+Find the value of $L^{-5}$
+
+Give your answer in the form $\frac{\sqrt{a}}{b}$ where $a$ and $b$ are integers.","M1 for a correct first step, e.g. writing as $\frac{1}{(\sqrt{27})^5}$ or $\frac{1}{(3\sqrt{3})^5}$.
+
+M1 for a complete process to rationalise their denominator, e.g. by multiplying the numerator and denominator of $\frac{1}{2187\sqrt{3}}$ by $\sqrt{3}$.
+
+A1 for $\frac{\sqrt{3}}{6561}$.
+",answers/maths/maths_0067.png
+maths_0068,maths_08,maths,hw,3,1,0,0.5,"The diagram shows a right-angled triangle.
+
+The lengths of the two shorter sides of the triangle are $\sqrt{27}$ cm and $\sqrt{48}$ cm.
+
+
+The length of the shortest side of the triangle is $L$ cm.
+
+Find the value of $L^{-5}$
+
+Give your answer in the form $\frac{\sqrt{a}}{b}$ where $a$ and $b$ are integers.","M1 for a correct first step, e.g. writing as $\frac{1}{(\sqrt{27})^5}$ or $\frac{1}{(3\sqrt{3})^5}$.
+
+M1 for a complete process to rationalise their denominator, e.g. by multiplying the numerator and denominator of $\frac{1}{2187\sqrt{3}}$ by $\sqrt{3}$.
+
+A1 for $\frac{\sqrt{3}}{6561}$.
+",answers/maths/maths_0068.png
+maths_0069,maths_08,maths,hw,3,1,1,1.0,"The diagram shows a right-angled triangle.
+
+The lengths of the two shorter sides of the triangle are $\sqrt{27}$ cm and $\sqrt{48}$ cm.
+
+
+The length of the shortest side of the triangle is $L$ cm.
+
+Find the value of $L^{-5}$
+
+Give your answer in the form $\frac{\sqrt{a}}{b}$ where $a$ and $b$ are integers.","M1 for a correct first step, e.g. writing as $\frac{1}{(\sqrt{27})^5}$ or $\frac{1}{(3\sqrt{3})^5}$.
+
+M1 for a complete process to rationalise their denominator, e.g. by multiplying the numerator and denominator of $\frac{1}{2187\sqrt{3}}$ by $\sqrt{3}$.
+
+A1 for $\frac{\sqrt{3}}{6561}$.
+",answers/maths/maths_0069.png
+maths_0070,maths_08,maths,hw,3,3,1,2.0,"The diagram shows a right-angled triangle.
+
+The lengths of the two shorter sides of the triangle are $\sqrt{27}$ cm and $\sqrt{48}$ cm.
+
+
+The length of the shortest side of the triangle is $L$ cm.
+
+Find the value of $L^{-5}$
+
+Give your answer in the form $\frac{\sqrt{a}}{b}$ where $a$ and $b$ are integers.","M1 for a correct first step, e.g. writing as $\frac{1}{(\sqrt{27})^5}$ or $\frac{1}{(3\sqrt{3})^5}$.
+
+M1 for a complete process to rationalise their denominator, e.g. by multiplying the numerator and denominator of $\frac{1}{2187\sqrt{3}}$ by $\sqrt{3}$.
+
+A1 for $\frac{\sqrt{3}}{6561}$.
+",answers/maths/maths_0070.png
+maths_0071,maths_08,maths,hw,3,3,3,3.0,"The diagram shows a right-angled triangle.
+
+The lengths of the two shorter sides of the triangle are $\sqrt{27}$ cm and $\sqrt{48}$ cm.
+
+
+The length of the shortest side of the triangle is $L$ cm.
+
+Find the value of $L^{-5}$
+
+Give your answer in the form $\frac{\sqrt{a}}{b}$ where $a$ and $b$ are integers.","M1 for a correct first step, e.g. writing as $\frac{1}{(\sqrt{27})^5}$ or $\frac{1}{(3\sqrt{3})^5}$.
+
+M1 for a complete process to rationalise their denominator, e.g. by multiplying the numerator and denominator of $\frac{1}{2187\sqrt{3}}$ by $\sqrt{3}$.
+
+A1 for $\frac{\sqrt{3}}{6561}$.
+",answers/maths/maths_0071.png
+maths_0072,maths_08,maths,hw,3,0,0,0.0,"The diagram shows a right-angled triangle.
+
+The lengths of the two shorter sides of the triangle are $\sqrt{27}$ cm and $\sqrt{48}$ cm.
+
+
+The length of the shortest side of the triangle is $L$ cm.
+
+Find the value of $L^{-5}$
+
+Give your answer in the form $\frac{\sqrt{a}}{b}$ where $a$ and $b$ are integers.","M1 for a correct first step, e.g. writing as $\frac{1}{(\sqrt{27})^5}$ or $\frac{1}{(3\sqrt{3})^5}$.
+
+M1 for a complete process to rationalise their denominator, e.g. by multiplying the numerator and denominator of $\frac{1}{2187\sqrt{3}}$ by $\sqrt{3}$.
+
+A1 for $\frac{\sqrt{3}}{6561}$.
+",answers/maths/maths_0072.png
+maths_0073,maths_08,maths,hw,3,1,2,1.5,"The diagram shows a right-angled triangle.
+
+The lengths of the two shorter sides of the triangle are $\sqrt{27}$ cm and $\sqrt{48}$ cm.
+
+
+The length of the shortest side of the triangle is $L$ cm.
+
+Find the value of $L^{-5}$
+
+Give your answer in the form $\frac{\sqrt{a}}{b}$ where $a$ and $b$ are integers.","M1 for a correct first step, e.g. writing as $\frac{1}{(\sqrt{27})^5}$ or $\frac{1}{(3\sqrt{3})^5}$.
+
+M1 for a complete process to rationalise their denominator, e.g. by multiplying the numerator and denominator of $\frac{1}{2187\sqrt{3}}$ by $\sqrt{3}$.
+
+A1 for $\frac{\sqrt{3}}{6561}$.
+",answers/maths/maths_0073.png
+maths_0074,maths_08,maths,hw,3,1,1,1.0,"The diagram shows a right-angled triangle.
+
+The lengths of the two shorter sides of the triangle are $\sqrt{27}$ cm and $\sqrt{48}$ cm.
+
+
+The length of the shortest side of the triangle is $L$ cm.
+
+Find the value of $L^{-5}$
+
+Give your answer in the form $\frac{\sqrt{a}}{b}$ where $a$ and $b$ are integers.","M1 for a correct first step, e.g. writing as $\frac{1}{(\sqrt{27})^5}$ or $\frac{1}{(3\sqrt{3})^5}$.
+
+M1 for a complete process to rationalise their denominator, e.g. by multiplying the numerator and denominator of $\frac{1}{2187\sqrt{3}}$ by $\sqrt{3}$.
+
+A1 for $\frac{\sqrt{3}}{6561}$.
+",answers/maths/maths_0074.png
+maths_0075,maths_08,maths,hw,3,1,1,1.0,"The diagram shows a right-angled triangle.
+
+The lengths of the two shorter sides of the triangle are $\sqrt{27}$ cm and $\sqrt{48}$ cm.
+
+
+The length of the shortest side of the triangle is $L$ cm.
+
+Find the value of $L^{-5}$
+
+Give your answer in the form $\frac{\sqrt{a}}{b}$ where $a$ and $b$ are integers.","M1 for a correct first step, e.g. writing as $\frac{1}{(\sqrt{27})^5}$ or $\frac{1}{(3\sqrt{3})^5}$.
+
+M1 for a complete process to rationalise their denominator, e.g. by multiplying the numerator and denominator of $\frac{1}{2187\sqrt{3}}$ by $\sqrt{3}$.
+
+A1 for $\frac{\sqrt{3}}{6561}$.
+",answers/maths/maths_0075.png
+maths_0076,maths_08,maths,hw,3,3,0,1.5,"The diagram shows a right-angled triangle.
+
+The lengths of the two shorter sides of the triangle are $\sqrt{27}$ cm and $\sqrt{48}$ cm.
+
+
+The length of the shortest side of the triangle is $L$ cm.
+
+Find the value of $L^{-5}$
+
+Give your answer in the form $\frac{\sqrt{a}}{b}$ where $a$ and $b$ are integers.","M1 for a correct first step, e.g. writing as $\frac{1}{(\sqrt{27})^5}$ or $\frac{1}{(3\sqrt{3})^5}$.
+
+M1 for a complete process to rationalise their denominator, e.g. by multiplying the numerator and denominator of $\frac{1}{2187\sqrt{3}}$ by $\sqrt{3}$.
+
+A1 for $\frac{\sqrt{3}}{6561}$.
+",answers/maths/maths_0076.png
+maths_0077,maths_08,maths,hw,3,1,0,0.5,"The diagram shows a right-angled triangle.
+
+The lengths of the two shorter sides of the triangle are $\sqrt{27}$ cm and $\sqrt{48}$ cm.
+
+
+The length of the shortest side of the triangle is $L$ cm.
+
+Find the value of $L^{-5}$
+
+Give your answer in the form $\frac{\sqrt{a}}{b}$ where $a$ and $b$ are integers.","M1 for a correct first step, e.g. writing as $\frac{1}{(\sqrt{27})^5}$ or $\frac{1}{(3\sqrt{3})^5}$.
+
+M1 for a complete process to rationalise their denominator, e.g. by multiplying the numerator and denominator of $\frac{1}{2187\sqrt{3}}$ by $\sqrt{3}$.
+
+A1 for $\frac{\sqrt{3}}{6561}$.
+",answers/maths/maths_0077.png
+maths_0078,maths_08,maths,hw,3,3,1,2.0,"The diagram shows a right-angled triangle.
+
+The lengths of the two shorter sides of the triangle are $\sqrt{27}$ cm and $\sqrt{48}$ cm.
+
+
+The length of the shortest side of the triangle is $L$ cm.
+
+Find the value of $L^{-5}$
+
+Give your answer in the form $\frac{\sqrt{a}}{b}$ where $a$ and $b$ are integers.","M1 for a correct first step, e.g. writing as $\frac{1}{(\sqrt{27})^5}$ or $\frac{1}{(3\sqrt{3})^5}$.
+
+M1 for a complete process to rationalise their denominator, e.g. by multiplying the numerator and denominator of $\frac{1}{2187\sqrt{3}}$ by $\sqrt{3}$.
+
+A1 for $\frac{\sqrt{3}}{6561}$.
+",answers/maths/maths_0078.png
+maths_0079,maths_08,maths,hw,3,3,3,3.0,"The diagram shows a right-angled triangle.
+
+The lengths of the two shorter sides of the triangle are $\sqrt{27}$ cm and $\sqrt{48}$ cm.
+
+
+The length of the shortest side of the triangle is $L$ cm.
+
+Find the value of $L^{-5}$
+
+Give your answer in the form $\frac{\sqrt{a}}{b}$ where $a$ and $b$ are integers.","M1 for a correct first step, e.g. writing as $\frac{1}{(\sqrt{27})^5}$ or $\frac{1}{(3\sqrt{3})^5}$.
+
+M1 for a complete process to rationalise their denominator, e.g. by multiplying the numerator and denominator of $\frac{1}{2187\sqrt{3}}$ by $\sqrt{3}$.
+
+A1 for $\frac{\sqrt{3}}{6561}$.
+",answers/maths/maths_0079.png
+maths_0080,maths_08,maths,hw,3,3,3,3.0,"The diagram shows a right-angled triangle.
+
+The lengths of the two shorter sides of the triangle are $\sqrt{27}$ cm and $\sqrt{48}$ cm.
+
+
+The length of the shortest side of the triangle is $L$ cm.
+
+Find the value of $L^{-5}$
+
+Give your answer in the form $\frac{\sqrt{a}}{b}$ where $a$ and $b$ are integers.","M1 for a correct first step, e.g. writing as $\frac{1}{(\sqrt{27})^5}$ or $\frac{1}{(3\sqrt{3})^5}$.
+
+M1 for a complete process to rationalise their denominator, e.g. by multiplying the numerator and denominator of $\frac{1}{2187\sqrt{3}}$ by $\sqrt{3}$.
+
+A1 for $\frac{\sqrt{3}}{6561}$.
+",answers/maths/maths_0080.png
+maths_0081,maths_11,maths,hw,5,3,4,3.5,"The functions f and g are such that
+$$
+f(x) = 4x + 3
+$$
+$$
+g(x) = x^2 - 5
+$$
+
+Work out the values of $x$ for which $fg(x) = f(x)$.
+Give your answers in the form $\frac{a \pm \sqrt{b}}{c}$ where $a$, $b$ and $c$ are integers.","1 mark for finding the composite function $fg(x)$ by substituting $g(x)$ into $f(x)$, e.g., $4(x^2 - 5) + 3$.
+
+1 mark for forming the correct equation $4x^2 - 17 = 4x + 3$.
+
+1 mark for correctly rearranging their equation into a 3-term quadratic set to zero, e.g., $4x^2 - 4x - 20 = 0$ or $x^2 - x - 5 = 0$.
+
+1 mark for correct substitution into the quadratic formula for their 3-term quadratic, e.g., $x = \frac{-(-1) \pm \sqrt{(-1)^2 - 4(1)(-5)}}{2(1)}$.
+
+1 mark for the correct final answers in the required form $\frac{1 \pm \sqrt{21}}{2}$.
+",answers/maths/maths_0081.png
+maths_0082,maths_11,maths,hw,5,2,4,3.0,"The functions f and g are such that
+$$
+f(x) = 4x + 3
+$$
+$$
+g(x) = x^2 - 5
+$$
+
+Work out the values of $x$ for which $fg(x) = f(x)$.
+Give your answers in the form $\frac{a \pm \sqrt{b}}{c}$ where $a$, $b$ and $c$ are integers.","1 mark for finding the composite function $fg(x)$ by substituting $g(x)$ into $f(x)$, e.g., $4(x^2 - 5) + 3$.
+
+1 mark for forming the correct equation $4x^2 - 17 = 4x + 3$.
+
+1 mark for correctly rearranging their equation into a 3-term quadratic set to zero, e.g., $4x^2 - 4x - 20 = 0$ or $x^2 - x - 5 = 0$.
+
+1 mark for correct substitution into the quadratic formula for their 3-term quadratic, e.g., $x = \frac{-(-1) \pm \sqrt{(-1)^2 - 4(1)(-5)}}{2(1)}$.
+
+1 mark for the correct final answers in the required form $\frac{1 \pm \sqrt{21}}{2}$.
+",answers/maths/maths_0082.png
+maths_0083,maths_11,maths,hw,5,2,0,1.0,"The functions f and g are such that
+$$
+f(x) = 4x + 3
+$$
+$$
+g(x) = x^2 - 5
+$$
+
+Work out the values of $x$ for which $fg(x) = f(x)$.
+Give your answers in the form $\frac{a \pm \sqrt{b}}{c}$ where $a$, $b$ and $c$ are integers.","1 mark for finding the composite function $fg(x)$ by substituting $g(x)$ into $f(x)$, e.g., $4(x^2 - 5) + 3$.
+
+1 mark for forming the correct equation $4x^2 - 17 = 4x + 3$.
+
+1 mark for correctly rearranging their equation into a 3-term quadratic set to zero, e.g., $4x^2 - 4x - 20 = 0$ or $x^2 - x - 5 = 0$.
+
+1 mark for correct substitution into the quadratic formula for their 3-term quadratic, e.g., $x = \frac{-(-1) \pm \sqrt{(-1)^2 - 4(1)(-5)}}{2(1)}$.
+
+1 mark for the correct final answers in the required form $\frac{1 \pm \sqrt{21}}{2}$.
+",answers/maths/maths_0083.png
+maths_0084,maths_11,maths,hw,5,0,0,0.0,"The functions f and g are such that
+$$
+f(x) = 4x + 3
+$$
+$$
+g(x) = x^2 - 5
+$$
+
+Work out the values of $x$ for which $fg(x) = f(x)$.
+Give your answers in the form $\frac{a \pm \sqrt{b}}{c}$ where $a$, $b$ and $c$ are integers.","1 mark for finding the composite function $fg(x)$ by substituting $g(x)$ into $f(x)$, e.g., $4(x^2 - 5) + 3$.
+
+1 mark for forming the correct equation $4x^2 - 17 = 4x + 3$.
+
+1 mark for correctly rearranging their equation into a 3-term quadratic set to zero, e.g., $4x^2 - 4x - 20 = 0$ or $x^2 - x - 5 = 0$.
+
+1 mark for correct substitution into the quadratic formula for their 3-term quadratic, e.g., $x = \frac{-(-1) \pm \sqrt{(-1)^2 - 4(1)(-5)}}{2(1)}$.
+
+1 mark for the correct final answers in the required form $\frac{1 \pm \sqrt{21}}{2}$.
+",answers/maths/maths_0084.png
+maths_0085,maths_11,maths,hw,5,2,3,2.5,"The functions f and g are such that
+$$
+f(x) = 4x + 3
+$$
+$$
+g(x) = x^2 - 5
+$$
+
+Work out the values of $x$ for which $fg(x) = f(x)$.
+Give your answers in the form $\frac{a \pm \sqrt{b}}{c}$ where $a$, $b$ and $c$ are integers.","1 mark for finding the composite function $fg(x)$ by substituting $g(x)$ into $f(x)$, e.g., $4(x^2 - 5) + 3$.
+
+1 mark for forming the correct equation $4x^2 - 17 = 4x + 3$.
+
+1 mark for correctly rearranging their equation into a 3-term quadratic set to zero, e.g., $4x^2 - 4x - 20 = 0$ or $x^2 - x - 5 = 0$.
+
+1 mark for correct substitution into the quadratic formula for their 3-term quadratic, e.g., $x = \frac{-(-1) \pm \sqrt{(-1)^2 - 4(1)(-5)}}{2(1)}$.
+
+1 mark for the correct final answers in the required form $\frac{1 \pm \sqrt{21}}{2}$.
+",answers/maths/maths_0085.png
+maths_0086,maths_11,maths,hw,5,1,3,2.0,"The functions f and g are such that
+$$
+f(x) = 4x + 3
+$$
+$$
+g(x) = x^2 - 5
+$$
+
+Work out the values of $x$ for which $fg(x) = f(x)$.
+Give your answers in the form $\frac{a \pm \sqrt{b}}{c}$ where $a$, $b$ and $c$ are integers.","1 mark for finding the composite function $fg(x)$ by substituting $g(x)$ into $f(x)$, e.g., $4(x^2 - 5) + 3$.
+
+1 mark for forming the correct equation $4x^2 - 17 = 4x + 3$.
+
+1 mark for correctly rearranging their equation into a 3-term quadratic set to zero, e.g., $4x^2 - 4x - 20 = 0$ or $x^2 - x - 5 = 0$.
+
+1 mark for correct substitution into the quadratic formula for their 3-term quadratic, e.g., $x = \frac{-(-1) \pm \sqrt{(-1)^2 - 4(1)(-5)}}{2(1)}$.
+
+1 mark for the correct final answers in the required form $\frac{1 \pm \sqrt{21}}{2}$.
+",answers/maths/maths_0086.png
+maths_0087,maths_11,maths,hw,5,3,4,3.5,"The functions f and g are such that
+$$
+f(x) = 4x + 3
+$$
+$$
+g(x) = x^2 - 5
+$$
+
+Work out the values of $x$ for which $fg(x) = f(x)$.
+Give your answers in the form $\frac{a \pm \sqrt{b}}{c}$ where $a$, $b$ and $c$ are integers.","1 mark for finding the composite function $fg(x)$ by substituting $g(x)$ into $f(x)$, e.g., $4(x^2 - 5) + 3$.
+
+1 mark for forming the correct equation $4x^2 - 17 = 4x + 3$.
+
+1 mark for correctly rearranging their equation into a 3-term quadratic set to zero, e.g., $4x^2 - 4x - 20 = 0$ or $x^2 - x - 5 = 0$.
+
+1 mark for correct substitution into the quadratic formula for their 3-term quadratic, e.g., $x = \frac{-(-1) \pm \sqrt{(-1)^2 - 4(1)(-5)}}{2(1)}$.
+
+1 mark for the correct final answers in the required form $\frac{1 \pm \sqrt{21}}{2}$.
+",answers/maths/maths_0087.png
+maths_0088,maths_11,maths,hw,5,3,3,3.0,"The functions f and g are such that
+$$
+f(x) = 4x + 3
+$$
+$$
+g(x) = x^2 - 5
+$$
+
+Work out the values of $x$ for which $fg(x) = f(x)$.
+Give your answers in the form $\frac{a \pm \sqrt{b}}{c}$ where $a$, $b$ and $c$ are integers.","1 mark for finding the composite function $fg(x)$ by substituting $g(x)$ into $f(x)$, e.g., $4(x^2 - 5) + 3$.
+
+1 mark for forming the correct equation $4x^2 - 17 = 4x + 3$.
+
+1 mark for correctly rearranging their equation into a 3-term quadratic set to zero, e.g., $4x^2 - 4x - 20 = 0$ or $x^2 - x - 5 = 0$.
+
+1 mark for correct substitution into the quadratic formula for their 3-term quadratic, e.g., $x = \frac{-(-1) \pm \sqrt{(-1)^2 - 4(1)(-5)}}{2(1)}$.
+
+1 mark for the correct final answers in the required form $\frac{1 \pm \sqrt{21}}{2}$.
+",answers/maths/maths_0088.png
+maths_0089,maths_11,maths,hw,5,0,0,0.0,"The functions f and g are such that
+$$
+f(x) = 4x + 3
+$$
+$$
+g(x) = x^2 - 5
+$$
+
+Work out the values of $x$ for which $fg(x) = f(x)$.
+Give your answers in the form $\frac{a \pm \sqrt{b}}{c}$ where $a$, $b$ and $c$ are integers.","1 mark for finding the composite function $fg(x)$ by substituting $g(x)$ into $f(x)$, e.g., $4(x^2 - 5) + 3$.
+
+1 mark for forming the correct equation $4x^2 - 17 = 4x + 3$.
+
+1 mark for correctly rearranging their equation into a 3-term quadratic set to zero, e.g., $4x^2 - 4x - 20 = 0$ or $x^2 - x - 5 = 0$.
+
+1 mark for correct substitution into the quadratic formula for their 3-term quadratic, e.g., $x = \frac{-(-1) \pm \sqrt{(-1)^2 - 4(1)(-5)}}{2(1)}$.
+
+1 mark for the correct final answers in the required form $\frac{1 \pm \sqrt{21}}{2}$.
+",answers/maths/maths_0089.png
+maths_0090,maths_11,maths,hw,5,3,3,3.0,"The functions f and g are such that
+$$
+f(x) = 4x + 3
+$$
+$$
+g(x) = x^2 - 5
+$$
+
+Work out the values of $x$ for which $fg(x) = f(x)$.
+Give your answers in the form $\frac{a \pm \sqrt{b}}{c}$ where $a$, $b$ and $c$ are integers.","1 mark for finding the composite function $fg(x)$ by substituting $g(x)$ into $f(x)$, e.g., $4(x^2 - 5) + 3$.
+
+1 mark for forming the correct equation $4x^2 - 17 = 4x + 3$.
+
+1 mark for correctly rearranging their equation into a 3-term quadratic set to zero, e.g., $4x^2 - 4x - 20 = 0$ or $x^2 - x - 5 = 0$.
+
+1 mark for correct substitution into the quadratic formula for their 3-term quadratic, e.g., $x = \frac{-(-1) \pm \sqrt{(-1)^2 - 4(1)(-5)}}{2(1)}$.
+
+1 mark for the correct final answers in the required form $\frac{1 \pm \sqrt{21}}{2}$.
+",answers/maths/maths_0090.png
+maths_0091,maths_11,maths,hw,5,1,2,1.5,"The functions f and g are such that
+$$
+f(x) = 4x + 3
+$$
+$$
+g(x) = x^2 - 5
+$$
+
+Work out the values of $x$ for which $fg(x) = f(x)$.
+Give your answers in the form $\frac{a \pm \sqrt{b}}{c}$ where $a$, $b$ and $c$ are integers.","1 mark for finding the composite function $fg(x)$ by substituting $g(x)$ into $f(x)$, e.g., $4(x^2 - 5) + 3$.
+
+1 mark for forming the correct equation $4x^2 - 17 = 4x + 3$.
+
+1 mark for correctly rearranging their equation into a 3-term quadratic set to zero, e.g., $4x^2 - 4x - 20 = 0$ or $x^2 - x - 5 = 0$.
+
+1 mark for correct substitution into the quadratic formula for their 3-term quadratic, e.g., $x = \frac{-(-1) \pm \sqrt{(-1)^2 - 4(1)(-5)}}{2(1)}$.
+
+1 mark for the correct final answers in the required form $\frac{1 \pm \sqrt{21}}{2}$.
+",answers/maths/maths_0091.png
+maths_0092,maths_11,maths,hw,5,5,5,5.0,"The functions f and g are such that
+$$
+f(x) = 4x + 3
+$$
+$$
+g(x) = x^2 - 5
+$$
+
+Work out the values of $x$ for which $fg(x) = f(x)$.
+Give your answers in the form $\frac{a \pm \sqrt{b}}{c}$ where $a$, $b$ and $c$ are integers.","1 mark for finding the composite function $fg(x)$ by substituting $g(x)$ into $f(x)$, e.g., $4(x^2 - 5) + 3$.
+
+1 mark for forming the correct equation $4x^2 - 17 = 4x + 3$.
+
+1 mark for correctly rearranging their equation into a 3-term quadratic set to zero, e.g., $4x^2 - 4x - 20 = 0$ or $x^2 - x - 5 = 0$.
+
+1 mark for correct substitution into the quadratic formula for their 3-term quadratic, e.g., $x = \frac{-(-1) \pm \sqrt{(-1)^2 - 4(1)(-5)}}{2(1)}$.
+
+1 mark for the correct final answers in the required form $\frac{1 \pm \sqrt{21}}{2}$.
+",answers/maths/maths_0092.png
+maths_0093,maths_11,maths,hw,5,5,5,5.0,"The functions f and g are such that
+$$
+f(x) = 4x + 3
+$$
+$$
+g(x) = x^2 - 5
+$$
+
+Work out the values of $x$ for which $fg(x) = f(x)$.
+Give your answers in the form $\frac{a \pm \sqrt{b}}{c}$ where $a$, $b$ and $c$ are integers.","1 mark for finding the composite function $fg(x)$ by substituting $g(x)$ into $f(x)$, e.g., $4(x^2 - 5) + 3$.
+
+1 mark for forming the correct equation $4x^2 - 17 = 4x + 3$.
+
+1 mark for correctly rearranging their equation into a 3-term quadratic set to zero, e.g., $4x^2 - 4x - 20 = 0$ or $x^2 - x - 5 = 0$.
+
+1 mark for correct substitution into the quadratic formula for their 3-term quadratic, e.g., $x = \frac{-(-1) \pm \sqrt{(-1)^2 - 4(1)(-5)}}{2(1)}$.
+
+1 mark for the correct final answers in the required form $\frac{1 \pm \sqrt{21}}{2}$.
+",answers/maths/maths_0093.png
+maths_0094,maths_11,maths,hw,5,5,5,5.0,"The functions f and g are such that
+$$
+f(x) = 4x + 3
+$$
+$$
+g(x) = x^2 - 5
+$$
+
+Work out the values of $x$ for which $fg(x) = f(x)$.
+Give your answers in the form $\frac{a \pm \sqrt{b}}{c}$ where $a$, $b$ and $c$ are integers.","1 mark for finding the composite function $fg(x)$ by substituting $g(x)$ into $f(x)$, e.g., $4(x^2 - 5) + 3$.
+
+1 mark for forming the correct equation $4x^2 - 17 = 4x + 3$.
+
+1 mark for correctly rearranging their equation into a 3-term quadratic set to zero, e.g., $4x^2 - 4x - 20 = 0$ or $x^2 - x - 5 = 0$.
+
+1 mark for correct substitution into the quadratic formula for their 3-term quadratic, e.g., $x = \frac{-(-1) \pm \sqrt{(-1)^2 - 4(1)(-5)}}{2(1)}$.
+
+1 mark for the correct final answers in the required form $\frac{1 \pm \sqrt{21}}{2}$.
+",answers/maths/maths_0094.png
+maths_0095,maths_11,maths,hw,5,2,3,2.5,"The functions f and g are such that
+$$
+f(x) = 4x + 3
+$$
+$$
+g(x) = x^2 - 5
+$$
+
+Work out the values of $x$ for which $fg(x) = f(x)$.
+Give your answers in the form $\frac{a \pm \sqrt{b}}{c}$ where $a$, $b$ and $c$ are integers.","1 mark for finding the composite function $fg(x)$ by substituting $g(x)$ into $f(x)$, e.g., $4(x^2 - 5) + 3$.
+
+1 mark for forming the correct equation $4x^2 - 17 = 4x + 3$.
+
+1 mark for correctly rearranging their equation into a 3-term quadratic set to zero, e.g., $4x^2 - 4x - 20 = 0$ or $x^2 - x - 5 = 0$.
+
+1 mark for correct substitution into the quadratic formula for their 3-term quadratic, e.g., $x = \frac{-(-1) \pm \sqrt{(-1)^2 - 4(1)(-5)}}{2(1)}$.
+
+1 mark for the correct final answers in the required form $\frac{1 \pm \sqrt{21}}{2}$.
+",answers/maths/maths_0095.png
+maths_0096,maths_11,maths,hw,5,3,3,3.0,"The functions f and g are such that
+$$
+f(x) = 4x + 3
+$$
+$$
+g(x) = x^2 - 5
+$$
+
+Work out the values of $x$ for which $fg(x) = f(x)$.
+Give your answers in the form $\frac{a \pm \sqrt{b}}{c}$ where $a$, $b$ and $c$ are integers.","1 mark for finding the composite function $fg(x)$ by substituting $g(x)$ into $f(x)$, e.g., $4(x^2 - 5) + 3$.
+
+1 mark for forming the correct equation $4x^2 - 17 = 4x + 3$.
+
+1 mark for correctly rearranging their equation into a 3-term quadratic set to zero, e.g., $4x^2 - 4x - 20 = 0$ or $x^2 - x - 5 = 0$.
+
+1 mark for correct substitution into the quadratic formula for their 3-term quadratic, e.g., $x = \frac{-(-1) \pm \sqrt{(-1)^2 - 4(1)(-5)}}{2(1)}$.
+
+1 mark for the correct final answers in the required form $\frac{1 \pm \sqrt{21}}{2}$.
+",answers/maths/maths_0096.png
+maths_0097,maths_11,maths,hw,5,0,0,0.0,"The functions f and g are such that
+$$
+f(x) = 4x + 3
+$$
+$$
+g(x) = x^2 - 5
+$$
+
+Work out the values of $x$ for which $fg(x) = f(x)$.
+Give your answers in the form $\frac{a \pm \sqrt{b}}{c}$ where $a$, $b$ and $c$ are integers.","1 mark for finding the composite function $fg(x)$ by substituting $g(x)$ into $f(x)$, e.g., $4(x^2 - 5) + 3$.
+
+1 mark for forming the correct equation $4x^2 - 17 = 4x + 3$.
+
+1 mark for correctly rearranging their equation into a 3-term quadratic set to zero, e.g., $4x^2 - 4x - 20 = 0$ or $x^2 - x - 5 = 0$.
+
+1 mark for correct substitution into the quadratic formula for their 3-term quadratic, e.g., $x = \frac{-(-1) \pm \sqrt{(-1)^2 - 4(1)(-5)}}{2(1)}$.
+
+1 mark for the correct final answers in the required form $\frac{1 \pm \sqrt{21}}{2}$.
+",answers/maths/maths_0097.png
+maths_0098,maths_11,maths,hw,5,3,4,3.5,"The functions f and g are such that
+$$
+f(x) = 4x + 3
+$$
+$$
+g(x) = x^2 - 5
+$$
+
+Work out the values of $x$ for which $fg(x) = f(x)$.
+Give your answers in the form $\frac{a \pm \sqrt{b}}{c}$ where $a$, $b$ and $c$ are integers.","1 mark for finding the composite function $fg(x)$ by substituting $g(x)$ into $f(x)$, e.g., $4(x^2 - 5) + 3$.
+
+1 mark for forming the correct equation $4x^2 - 17 = 4x + 3$.
+
+1 mark for correctly rearranging their equation into a 3-term quadratic set to zero, e.g., $4x^2 - 4x - 20 = 0$ or $x^2 - x - 5 = 0$.
+
+1 mark for correct substitution into the quadratic formula for their 3-term quadratic, e.g., $x = \frac{-(-1) \pm \sqrt{(-1)^2 - 4(1)(-5)}}{2(1)}$.
+
+1 mark for the correct final answers in the required form $\frac{1 \pm \sqrt{21}}{2}$.
+",answers/maths/maths_0098.png
+maths_0099,maths_11,maths,hw,5,0,0,0.0,"The functions f and g are such that
+$$
+f(x) = 4x + 3
+$$
+$$
+g(x) = x^2 - 5
+$$
+
+Work out the values of $x$ for which $fg(x) = f(x)$.
+Give your answers in the form $\frac{a \pm \sqrt{b}}{c}$ where $a$, $b$ and $c$ are integers.","1 mark for finding the composite function $fg(x)$ by substituting $g(x)$ into $f(x)$, e.g., $4(x^2 - 5) + 3$.
+
+1 mark for forming the correct equation $4x^2 - 17 = 4x + 3$.
+
+1 mark for correctly rearranging their equation into a 3-term quadratic set to zero, e.g., $4x^2 - 4x - 20 = 0$ or $x^2 - x - 5 = 0$.
+
+1 mark for correct substitution into the quadratic formula for their 3-term quadratic, e.g., $x = \frac{-(-1) \pm \sqrt{(-1)^2 - 4(1)(-5)}}{2(1)}$.
+
+1 mark for the correct final answers in the required form $\frac{1 \pm \sqrt{21}}{2}$.
+",answers/maths/maths_0099.png
+maths_0100,maths_11,maths,hw,5,3,4,3.5,"The functions f and g are such that
+$$
+f(x) = 4x + 3
+$$
+$$
+g(x) = x^2 - 5
+$$
+
+Work out the values of $x$ for which $fg(x) = f(x)$.
+Give your answers in the form $\frac{a \pm \sqrt{b}}{c}$ where $a$, $b$ and $c$ are integers.","1 mark for finding the composite function $fg(x)$ by substituting $g(x)$ into $f(x)$, e.g., $4(x^2 - 5) + 3$.
+
+1 mark for forming the correct equation $4x^2 - 17 = 4x + 3$.
+
+1 mark for correctly rearranging their equation into a 3-term quadratic set to zero, e.g., $4x^2 - 4x - 20 = 0$ or $x^2 - x - 5 = 0$.
+
+1 mark for correct substitution into the quadratic formula for their 3-term quadratic, e.g., $x = \frac{-(-1) \pm \sqrt{(-1)^2 - 4(1)(-5)}}{2(1)}$.
+
+1 mark for the correct final answers in the required form $\frac{1 \pm \sqrt{21}}{2}$.
+",answers/maths/maths_0100.png
+maths_0101,maths_09,maths,hw,4,1,1,1.0,"The diagram shows a sector of a circle with centre O and radius $r$.
+
+
+The perimeter of the sector is $40$ cm.
+
+Work out the value of the radius, $r$.
+
+Give your answer correct to 3 significant figures.","Arc length = $\frac{120}{360} \times 2 \times \pi \times r$ or $\frac{2}{3}\pi r$
+M1 oe 
+
+expression for arc length
+'their arc length' $+ 2r = 40$ or $\frac{2}{3}\pi r + 2r = 40$
+M1 oe. 
+
+A correct equation linking the perimeter to an expression for the radius.
+$r(\frac{2\pi}{3} + 2) = 40$
+M1dep
+
+Dependent on previous M1. A correct step to isolate $r$, by factorising.
+$9.77$ A1 cao. Accept answers in the range $[9.769, 9.77]$.
+",answers/maths/maths_0101.png
+maths_0102,maths_09,maths,hw,4,4,4,4.0,"The diagram shows a sector of a circle with centre O and radius $r$.
+
+
+The perimeter of the sector is $40$ cm.
+
+Work out the value of the radius, $r$.
+
+Give your answer correct to 3 significant figures.","Arc length = $\frac{120}{360} \times 2 \times \pi \times r$ or $\frac{2}{3}\pi r$
+M1 oe 
+
+expression for arc length
+'their arc length' $+ 2r = 40$ or $\frac{2}{3}\pi r + 2r = 40$
+M1 oe. 
+
+A correct equation linking the perimeter to an expression for the radius.
+$r(\frac{2\pi}{3} + 2) = 40$
+M1dep
+
+Dependent on previous M1. A correct step to isolate $r$, by factorising.
+$9.77$ A1 cao. Accept answers in the range $[9.769, 9.77]$.
+",answers/maths/maths_0102.png
+maths_0103,maths_09,maths,hw,4,4,4,4.0,"The diagram shows a sector of a circle with centre O and radius $r$.
+
+
+The perimeter of the sector is $40$ cm.
+
+Work out the value of the radius, $r$.
+
+Give your answer correct to 3 significant figures.","Arc length = $\frac{120}{360} \times 2 \times \pi \times r$ or $\frac{2}{3}\pi r$
+M1 oe 
+
+expression for arc length
+'their arc length' $+ 2r = 40$ or $\frac{2}{3}\pi r + 2r = 40$
+M1 oe. 
+
+A correct equation linking the perimeter to an expression for the radius.
+$r(\frac{2\pi}{3} + 2) = 40$
+M1dep
+
+Dependent on previous M1. A correct step to isolate $r$, by factorising.
+$9.77$ A1 cao. Accept answers in the range $[9.769, 9.77]$.
+",answers/maths/maths_0103.png
+maths_0104,maths_09,maths,hw,4,1,1,1.0,"The diagram shows a sector of a circle with centre O and radius $r$.
+
+
+The perimeter of the sector is $40$ cm.
+
+Work out the value of the radius, $r$.
+
+Give your answer correct to 3 significant figures.","Arc length = $\frac{120}{360} \times 2 \times \pi \times r$ or $\frac{2}{3}\pi r$
+M1 oe 
+
+expression for arc length
+'their arc length' $+ 2r = 40$ or $\frac{2}{3}\pi r + 2r = 40$
+M1 oe. 
+
+A correct equation linking the perimeter to an expression for the radius.
+$r(\frac{2\pi}{3} + 2) = 40$
+M1dep
+
+Dependent on previous M1. A correct step to isolate $r$, by factorising.
+$9.77$ A1 cao. Accept answers in the range $[9.769, 9.77]$.
+",answers/maths/maths_0104.png
+maths_0105,maths_09,maths,hw,4,2,0,1.0,"The diagram shows a sector of a circle with centre O and radius $r$.
+
+
+The perimeter of the sector is $40$ cm.
+
+Work out the value of the radius, $r$.
+
+Give your answer correct to 3 significant figures.","Arc length = $\frac{120}{360} \times 2 \times \pi \times r$ or $\frac{2}{3}\pi r$
+M1 oe 
+
+expression for arc length
+'their arc length' $+ 2r = 40$ or $\frac{2}{3}\pi r + 2r = 40$
+M1 oe. 
+
+A correct equation linking the perimeter to an expression for the radius.
+$r(\frac{2\pi}{3} + 2) = 40$
+M1dep
+
+Dependent on previous M1. A correct step to isolate $r$, by factorising.
+$9.77$ A1 cao. Accept answers in the range $[9.769, 9.77]$.
+",answers/maths/maths_0105.png
+maths_0106,maths_09,maths,hw,4,0,0,0.0,"The diagram shows a sector of a circle with centre O and radius $r$.
+
+
+The perimeter of the sector is $40$ cm.
+
+Work out the value of the radius, $r$.
+
+Give your answer correct to 3 significant figures.","Arc length = $\frac{120}{360} \times 2 \times \pi \times r$ or $\frac{2}{3}\pi r$
+M1 oe 
+
+expression for arc length
+'their arc length' $+ 2r = 40$ or $\frac{2}{3}\pi r + 2r = 40$
+M1 oe. 
+
+A correct equation linking the perimeter to an expression for the radius.
+$r(\frac{2\pi}{3} + 2) = 40$
+M1dep
+
+Dependent on previous M1. A correct step to isolate $r$, by factorising.
+$9.77$ A1 cao. Accept answers in the range $[9.769, 9.77]$.
+",answers/maths/maths_0106.png
+maths_0107,maths_09,maths,hw,4,2,3,2.5,"The diagram shows a sector of a circle with centre O and radius $r$.
+
+
+The perimeter of the sector is $40$ cm.
+
+Work out the value of the radius, $r$.
+
+Give your answer correct to 3 significant figures.","Arc length = $\frac{120}{360} \times 2 \times \pi \times r$ or $\frac{2}{3}\pi r$
+M1 oe 
+
+expression for arc length
+'their arc length' $+ 2r = 40$ or $\frac{2}{3}\pi r + 2r = 40$
+M1 oe. 
+
+A correct equation linking the perimeter to an expression for the radius.
+$r(\frac{2\pi}{3} + 2) = 40$
+M1dep
+
+Dependent on previous M1. A correct step to isolate $r$, by factorising.
+$9.77$ A1 cao. Accept answers in the range $[9.769, 9.77]$.
+",answers/maths/maths_0107.png
+maths_0108,maths_09,maths,hw,4,4,4,4.0,"The diagram shows a sector of a circle with centre O and radius $r$.
+
+
+The perimeter of the sector is $40$ cm.
+
+Work out the value of the radius, $r$.
+
+Give your answer correct to 3 significant figures.","Arc length = $\frac{120}{360} \times 2 \times \pi \times r$ or $\frac{2}{3}\pi r$
+M1 oe 
+
+expression for arc length
+'their arc length' $+ 2r = 40$ or $\frac{2}{3}\pi r + 2r = 40$
+M1 oe. 
+
+A correct equation linking the perimeter to an expression for the radius.
+$r(\frac{2\pi}{3} + 2) = 40$
+M1dep
+
+Dependent on previous M1. A correct step to isolate $r$, by factorising.
+$9.77$ A1 cao. Accept answers in the range $[9.769, 9.77]$.
+",answers/maths/maths_0108.png
+maths_0109,maths_09,maths,hw,4,0,2,1.0,"The diagram shows a sector of a circle with centre O and radius $r$.
+
+
+The perimeter of the sector is $40$ cm.
+
+Work out the value of the radius, $r$.
+
+Give your answer correct to 3 significant figures.","Arc length = $\frac{120}{360} \times 2 \times \pi \times r$ or $\frac{2}{3}\pi r$
+M1 oe 
+
+expression for arc length
+'their arc length' $+ 2r = 40$ or $\frac{2}{3}\pi r + 2r = 40$
+M1 oe. 
+
+A correct equation linking the perimeter to an expression for the radius.
+$r(\frac{2\pi}{3} + 2) = 40$
+M1dep
+
+Dependent on previous M1. A correct step to isolate $r$, by factorising.
+$9.77$ A1 cao. Accept answers in the range $[9.769, 9.77]$.
+",answers/maths/maths_0109.png
+maths_0110,maths_09,maths,hw,4,1,0,0.5,"The diagram shows a sector of a circle with centre O and radius $r$.
+
+
+The perimeter of the sector is $40$ cm.
+
+Work out the value of the radius, $r$.
+
+Give your answer correct to 3 significant figures.","Arc length = $\frac{120}{360} \times 2 \times \pi \times r$ or $\frac{2}{3}\pi r$
+M1 oe 
+
+expression for arc length
+'their arc length' $+ 2r = 40$ or $\frac{2}{3}\pi r + 2r = 40$
+M1 oe. 
+
+A correct equation linking the perimeter to an expression for the radius.
+$r(\frac{2\pi}{3} + 2) = 40$
+M1dep
+
+Dependent on previous M1. A correct step to isolate $r$, by factorising.
+$9.77$ A1 cao. Accept answers in the range $[9.769, 9.77]$.
+",answers/maths/maths_0110.png
+maths_0111,maths_09,maths,hw,4,1,4,2.5,"The diagram shows a sector of a circle with centre O and radius $r$.
+
+
+The perimeter of the sector is $40$ cm.
+
+Work out the value of the radius, $r$.
+
+Give your answer correct to 3 significant figures.","Arc length = $\frac{120}{360} \times 2 \times \pi \times r$ or $\frac{2}{3}\pi r$
+M1 oe 
+
+expression for arc length
+'their arc length' $+ 2r = 40$ or $\frac{2}{3}\pi r + 2r = 40$
+M1 oe. 
+
+A correct equation linking the perimeter to an expression for the radius.
+$r(\frac{2\pi}{3} + 2) = 40$
+M1dep
+
+Dependent on previous M1. A correct step to isolate $r$, by factorising.
+$9.77$ A1 cao. Accept answers in the range $[9.769, 9.77]$.
+",answers/maths/maths_0111.png
+maths_0112,maths_09,maths,hw,4,1,2,1.5,"The diagram shows a sector of a circle with centre O and radius $r$.
+
+
+The perimeter of the sector is $40$ cm.
+
+Work out the value of the radius, $r$.
+
+Give your answer correct to 3 significant figures.","Arc length = $\frac{120}{360} \times 2 \times \pi \times r$ or $\frac{2}{3}\pi r$
+M1 oe 
+
+expression for arc length
+'their arc length' $+ 2r = 40$ or $\frac{2}{3}\pi r + 2r = 40$
+M1 oe. 
+
+A correct equation linking the perimeter to an expression for the radius.
+$r(\frac{2\pi}{3} + 2) = 40$
+M1dep
+
+Dependent on previous M1. A correct step to isolate $r$, by factorising.
+$9.77$ A1 cao. Accept answers in the range $[9.769, 9.77]$.
+",answers/maths/maths_0112.png
+maths_0113,maths_09,maths,hw,4,2,2,2.0,"The diagram shows a sector of a circle with centre O and radius $r$.
+
+
+The perimeter of the sector is $40$ cm.
+
+Work out the value of the radius, $r$.
+
+Give your answer correct to 3 significant figures.","Arc length = $\frac{120}{360} \times 2 \times \pi \times r$ or $\frac{2}{3}\pi r$
+M1 oe 
+
+expression for arc length
+'their arc length' $+ 2r = 40$ or $\frac{2}{3}\pi r + 2r = 40$
+M1 oe. 
+
+A correct equation linking the perimeter to an expression for the radius.
+$r(\frac{2\pi}{3} + 2) = 40$
+M1dep
+
+Dependent on previous M1. A correct step to isolate $r$, by factorising.
+$9.77$ A1 cao. Accept answers in the range $[9.769, 9.77]$.
+",answers/maths/maths_0113.png
+maths_0114,maths_09,maths,hw,4,4,4,4.0,"The diagram shows a sector of a circle with centre O and radius $r$.
+
+
+The perimeter of the sector is $40$ cm.
+
+Work out the value of the radius, $r$.
+
+Give your answer correct to 3 significant figures.","Arc length = $\frac{120}{360} \times 2 \times \pi \times r$ or $\frac{2}{3}\pi r$
+M1 oe 
+
+expression for arc length
+'their arc length' $+ 2r = 40$ or $\frac{2}{3}\pi r + 2r = 40$
+M1 oe. 
+
+A correct equation linking the perimeter to an expression for the radius.
+$r(\frac{2\pi}{3} + 2) = 40$
+M1dep
+
+Dependent on previous M1. A correct step to isolate $r$, by factorising.
+$9.77$ A1 cao. Accept answers in the range $[9.769, 9.77]$.
+",answers/maths/maths_0114.png
+maths_0115,maths_09,maths,hw,4,1,0,0.5,"The diagram shows a sector of a circle with centre O and radius $r$.
+
+
+The perimeter of the sector is $40$ cm.
+
+Work out the value of the radius, $r$.
+
+Give your answer correct to 3 significant figures.","Arc length = $\frac{120}{360} \times 2 \times \pi \times r$ or $\frac{2}{3}\pi r$
+M1 oe 
+
+expression for arc length
+'their arc length' $+ 2r = 40$ or $\frac{2}{3}\pi r + 2r = 40$
+M1 oe. 
+
+A correct equation linking the perimeter to an expression for the radius.
+$r(\frac{2\pi}{3} + 2) = 40$
+M1dep
+
+Dependent on previous M1. A correct step to isolate $r$, by factorising.
+$9.77$ A1 cao. Accept answers in the range $[9.769, 9.77]$.
+",answers/maths/maths_0115.png
+maths_0116,maths_09,maths,hw,4,2,0,1.0,"The diagram shows a sector of a circle with centre O and radius $r$.
+
+
+The perimeter of the sector is $40$ cm.
+
+Work out the value of the radius, $r$.
+
+Give your answer correct to 3 significant figures.","Arc length = $\frac{120}{360} \times 2 \times \pi \times r$ or $\frac{2}{3}\pi r$
+M1 oe 
+
+expression for arc length
+'their arc length' $+ 2r = 40$ or $\frac{2}{3}\pi r + 2r = 40$
+M1 oe. 
+
+A correct equation linking the perimeter to an expression for the radius.
+$r(\frac{2\pi}{3} + 2) = 40$
+M1dep
+
+Dependent on previous M1. A correct step to isolate $r$, by factorising.
+$9.77$ A1 cao. Accept answers in the range $[9.769, 9.77]$.
+",answers/maths/maths_0116.png
+maths_0117,maths_09,maths,hw,4,0,0,0.0,"The diagram shows a sector of a circle with centre O and radius $r$.
+
+
+The perimeter of the sector is $40$ cm.
+
+Work out the value of the radius, $r$.
+
+Give your answer correct to 3 significant figures.","Arc length = $\frac{120}{360} \times 2 \times \pi \times r$ or $\frac{2}{3}\pi r$
+M1 oe 
+
+expression for arc length
+'their arc length' $+ 2r = 40$ or $\frac{2}{3}\pi r + 2r = 40$
+M1 oe. 
+
+A correct equation linking the perimeter to an expression for the radius.
+$r(\frac{2\pi}{3} + 2) = 40$
+M1dep
+
+Dependent on previous M1. A correct step to isolate $r$, by factorising.
+$9.77$ A1 cao. Accept answers in the range $[9.769, 9.77]$.
+",answers/maths/maths_0117.png
+maths_0118,maths_09,maths,hw,4,1,4,2.5,"The diagram shows a sector of a circle with centre O and radius $r$.
+
+
+The perimeter of the sector is $40$ cm.
+
+Work out the value of the radius, $r$.
+
+Give your answer correct to 3 significant figures.","Arc length = $\frac{120}{360} \times 2 \times \pi \times r$ or $\frac{2}{3}\pi r$
+M1 oe 
+
+expression for arc length
+'their arc length' $+ 2r = 40$ or $\frac{2}{3}\pi r + 2r = 40$
+M1 oe. 
+
+A correct equation linking the perimeter to an expression for the radius.
+$r(\frac{2\pi}{3} + 2) = 40$
+M1dep
+
+Dependent on previous M1. A correct step to isolate $r$, by factorising.
+$9.77$ A1 cao. Accept answers in the range $[9.769, 9.77]$.
+",answers/maths/maths_0118.png
+maths_0119,maths_09,maths,hw,4,4,4,4.0,"The diagram shows a sector of a circle with centre O and radius $r$.
+
+
+The perimeter of the sector is $40$ cm.
+
+Work out the value of the radius, $r$.
+
+Give your answer correct to 3 significant figures.","Arc length = $\frac{120}{360} \times 2 \times \pi \times r$ or $\frac{2}{3}\pi r$
+M1 oe 
+
+expression for arc length
+'their arc length' $+ 2r = 40$ or $\frac{2}{3}\pi r + 2r = 40$
+M1 oe. 
+
+A correct equation linking the perimeter to an expression for the radius.
+$r(\frac{2\pi}{3} + 2) = 40$
+M1dep
+
+Dependent on previous M1. A correct step to isolate $r$, by factorising.
+$9.77$ A1 cao. Accept answers in the range $[9.769, 9.77]$.
+",answers/maths/maths_0119.png
+maths_0120,maths_09,maths,hw,4,0,0,0.0,"The diagram shows a sector of a circle with centre O and radius $r$.
+
+
+The perimeter of the sector is $40$ cm.
+
+Work out the value of the radius, $r$.
+
+Give your answer correct to 3 significant figures.","Arc length = $\frac{120}{360} \times 2 \times \pi \times r$ or $\frac{2}{3}\pi r$
+M1 oe 
+
+expression for arc length
+'their arc length' $+ 2r = 40$ or $\frac{2}{3}\pi r + 2r = 40$
+M1 oe. 
+
+A correct equation linking the perimeter to an expression for the radius.
+$r(\frac{2\pi}{3} + 2) = 40$
+M1dep
+
+Dependent on previous M1. A correct step to isolate $r$, by factorising.
+$9.77$ A1 cao. Accept answers in the range $[9.769, 9.77]$.
+",answers/maths/maths_0120.png
+maths_0121,maths_02,maths,hw,1,0,0,0.0,"A circular pond is planned for a new park. 
+
+On a coordinate grid representing the park layout, the edge of the pond is modelled by the circle C with equation $x^2 + y^2 = 40$.
+
+A straight path, L, is modelled by the equation $y = 3x - 20$.
+
+
+What does your answer to part (a) tell you about the geometric relationship between the path and the edge of the pond?","B1 for a correct statement, e.g. 'The line is a tangent to the circle' or 'The path just touches the pond at one point'.",answers/maths/maths_0121.png
+maths_0122,maths_02,maths,hw,1,1,1,1.0,"A circular pond is planned for a new park. 
+
+On a coordinate grid representing the park layout, the edge of the pond is modelled by the circle C with equation $x^2 + y^2 = 40$.
+
+A straight path, L, is modelled by the equation $y = 3x - 20$.
+
+
+What does your answer to part (a) tell you about the geometric relationship between the path and the edge of the pond?","B1 for a correct statement, e.g. 'The line is a tangent to the circle' or 'The path just touches the pond at one point'.",answers/maths/maths_0122.png
+maths_0123,maths_02,maths,hw,1,1,1,1.0,"A circular pond is planned for a new park. 
+
+On a coordinate grid representing the park layout, the edge of the pond is modelled by the circle C with equation $x^2 + y^2 = 40$.
+
+A straight path, L, is modelled by the equation $y = 3x - 20$.
+
+
+What does your answer to part (a) tell you about the geometric relationship between the path and the edge of the pond?","B1 for a correct statement, e.g. 'The line is a tangent to the circle' or 'The path just touches the pond at one point'.",answers/maths/maths_0123.png
+maths_0124,maths_02,maths,hw,1,1,1,1.0,"A circular pond is planned for a new park. 
+
+On a coordinate grid representing the park layout, the edge of the pond is modelled by the circle C with equation $x^2 + y^2 = 40$.
+
+A straight path, L, is modelled by the equation $y = 3x - 20$.
+
+
+What does your answer to part (a) tell you about the geometric relationship between the path and the edge of the pond?","B1 for a correct statement, e.g. 'The line is a tangent to the circle' or 'The path just touches the pond at one point'.",answers/maths/maths_0124.png
+maths_0125,maths_02,maths,hw,1,0,0,0.0,"A circular pond is planned for a new park. 
+
+On a coordinate grid representing the park layout, the edge of the pond is modelled by the circle C with equation $x^2 + y^2 = 40$.
+
+A straight path, L, is modelled by the equation $y = 3x - 20$.
+
+
+What does your answer to part (a) tell you about the geometric relationship between the path and the edge of the pond?","B1 for a correct statement, e.g. 'The line is a tangent to the circle' or 'The path just touches the pond at one point'.",answers/maths/maths_0125.png
+maths_0126,maths_02,maths,hw,1,1,1,1.0,"A circular pond is planned for a new park. 
+
+On a coordinate grid representing the park layout, the edge of the pond is modelled by the circle C with equation $x^2 + y^2 = 40$.
+
+A straight path, L, is modelled by the equation $y = 3x - 20$.
+
+
+What does your answer to part (a) tell you about the geometric relationship between the path and the edge of the pond?","B1 for a correct statement, e.g. 'The line is a tangent to the circle' or 'The path just touches the pond at one point'.",answers/maths/maths_0126.png
+maths_0127,maths_02,maths,hw,1,1,1,1.0,"A circular pond is planned for a new park. 
+
+On a coordinate grid representing the park layout, the edge of the pond is modelled by the circle C with equation $x^2 + y^2 = 40$.
+
+A straight path, L, is modelled by the equation $y = 3x - 20$.
+
+
+What does your answer to part (a) tell you about the geometric relationship between the path and the edge of the pond?","B1 for a correct statement, e.g. 'The line is a tangent to the circle' or 'The path just touches the pond at one point'.",answers/maths/maths_0127.png
+maths_0128,maths_02,maths,hw,1,0,0,0.0,"A circular pond is planned for a new park. 
+
+On a coordinate grid representing the park layout, the edge of the pond is modelled by the circle C with equation $x^2 + y^2 = 40$.
+
+A straight path, L, is modelled by the equation $y = 3x - 20$.
+
+
+What does your answer to part (a) tell you about the geometric relationship between the path and the edge of the pond?","B1 for a correct statement, e.g. 'The line is a tangent to the circle' or 'The path just touches the pond at one point'.",answers/maths/maths_0128.png
+maths_0129,maths_02,maths,hw,1,1,1,1.0,"A circular pond is planned for a new park. 
+
+On a coordinate grid representing the park layout, the edge of the pond is modelled by the circle C with equation $x^2 + y^2 = 40$.
+
+A straight path, L, is modelled by the equation $y = 3x - 20$.
+
+
+What does your answer to part (a) tell you about the geometric relationship between the path and the edge of the pond?","B1 for a correct statement, e.g. 'The line is a tangent to the circle' or 'The path just touches the pond at one point'.",answers/maths/maths_0129.png
+maths_0130,maths_02,maths,hw,1,0,0,0.0,"A circular pond is planned for a new park. 
+
+On a coordinate grid representing the park layout, the edge of the pond is modelled by the circle C with equation $x^2 + y^2 = 40$.
+
+A straight path, L, is modelled by the equation $y = 3x - 20$.
+
+
+What does your answer to part (a) tell you about the geometric relationship between the path and the edge of the pond?","B1 for a correct statement, e.g. 'The line is a tangent to the circle' or 'The path just touches the pond at one point'.",answers/maths/maths_0130.png
+maths_0131,maths_02,maths,hw,1,1,1,1.0,"A circular pond is planned for a new park. 
+
+On a coordinate grid representing the park layout, the edge of the pond is modelled by the circle C with equation $x^2 + y^2 = 40$.
+
+A straight path, L, is modelled by the equation $y = 3x - 20$.
+
+
+What does your answer to part (a) tell you about the geometric relationship between the path and the edge of the pond?","B1 for a correct statement, e.g. 'The line is a tangent to the circle' or 'The path just touches the pond at one point'.",answers/maths/maths_0131.png
+maths_0132,maths_02,maths,hw,1,0,0,0.0,"A circular pond is planned for a new park. 
+
+On a coordinate grid representing the park layout, the edge of the pond is modelled by the circle C with equation $x^2 + y^2 = 40$.
+
+A straight path, L, is modelled by the equation $y = 3x - 20$.
+
+
+What does your answer to part (a) tell you about the geometric relationship between the path and the edge of the pond?","B1 for a correct statement, e.g. 'The line is a tangent to the circle' or 'The path just touches the pond at one point'.",answers/maths/maths_0132.png
+maths_0133,maths_02,maths,hw,1,1,0,0.5,"A circular pond is planned for a new park. 
+
+On a coordinate grid representing the park layout, the edge of the pond is modelled by the circle C with equation $x^2 + y^2 = 40$.
+
+A straight path, L, is modelled by the equation $y = 3x - 20$.
+
+
+What does your answer to part (a) tell you about the geometric relationship between the path and the edge of the pond?","B1 for a correct statement, e.g. 'The line is a tangent to the circle' or 'The path just touches the pond at one point'.",answers/maths/maths_0133.png
+maths_0134,maths_02,maths,hw,1,0,0,0.0,"A circular pond is planned for a new park. 
+
+On a coordinate grid representing the park layout, the edge of the pond is modelled by the circle C with equation $x^2 + y^2 = 40$.
+
+A straight path, L, is modelled by the equation $y = 3x - 20$.
+
+
+What does your answer to part (a) tell you about the geometric relationship between the path and the edge of the pond?","B1 for a correct statement, e.g. 'The line is a tangent to the circle' or 'The path just touches the pond at one point'.",answers/maths/maths_0134.png
+maths_0135,maths_02,maths,hw,1,0,0,0.0,"A circular pond is planned for a new park. 
+
+On a coordinate grid representing the park layout, the edge of the pond is modelled by the circle C with equation $x^2 + y^2 = 40$.
+
+A straight path, L, is modelled by the equation $y = 3x - 20$.
+
+
+What does your answer to part (a) tell you about the geometric relationship between the path and the edge of the pond?","B1 for a correct statement, e.g. 'The line is a tangent to the circle' or 'The path just touches the pond at one point'.",answers/maths/maths_0135.png
+maths_0136,maths_02,maths,hw,1,0,0,0.0,"A circular pond is planned for a new park. 
+
+On a coordinate grid representing the park layout, the edge of the pond is modelled by the circle C with equation $x^2 + y^2 = 40$.
+
+A straight path, L, is modelled by the equation $y = 3x - 20$.
+
+
+What does your answer to part (a) tell you about the geometric relationship between the path and the edge of the pond?","B1 for a correct statement, e.g. 'The line is a tangent to the circle' or 'The path just touches the pond at one point'.",answers/maths/maths_0136.png
+maths_0137,maths_02,maths,hw,1,1,1,1.0,"A circular pond is planned for a new park. 
+
+On a coordinate grid representing the park layout, the edge of the pond is modelled by the circle C with equation $x^2 + y^2 = 40$.
+
+A straight path, L, is modelled by the equation $y = 3x - 20$.
+
+
+What does your answer to part (a) tell you about the geometric relationship between the path and the edge of the pond?","B1 for a correct statement, e.g. 'The line is a tangent to the circle' or 'The path just touches the pond at one point'.",answers/maths/maths_0137.png
+maths_0138,maths_02,maths,hw,1,1,1,1.0,"A circular pond is planned for a new park. 
+
+On a coordinate grid representing the park layout, the edge of the pond is modelled by the circle C with equation $x^2 + y^2 = 40$.
+
+A straight path, L, is modelled by the equation $y = 3x - 20$.
+
+
+What does your answer to part (a) tell you about the geometric relationship between the path and the edge of the pond?","B1 for a correct statement, e.g. 'The line is a tangent to the circle' or 'The path just touches the pond at one point'.",answers/maths/maths_0138.png
+maths_0139,maths_02,maths,hw,1,1,1,1.0,"A circular pond is planned for a new park. 
+
+On a coordinate grid representing the park layout, the edge of the pond is modelled by the circle C with equation $x^2 + y^2 = 40$.
+
+A straight path, L, is modelled by the equation $y = 3x - 20$.
+
+
+What does your answer to part (a) tell you about the geometric relationship between the path and the edge of the pond?","B1 for a correct statement, e.g. 'The line is a tangent to the circle' or 'The path just touches the pond at one point'.",answers/maths/maths_0139.png
+maths_0140,maths_02,maths,hw,1,0,0,0.0,"A circular pond is planned for a new park. 
+
+On a coordinate grid representing the park layout, the edge of the pond is modelled by the circle C with equation $x^2 + y^2 = 40$.
+
+A straight path, L, is modelled by the equation $y = 3x - 20$.
+
+
+What does your answer to part (a) tell you about the geometric relationship between the path and the edge of the pond?","B1 for a correct statement, e.g. 'The line is a tangent to the circle' or 'The path just touches the pond at one point'.",answers/maths/maths_0140.png
+maths_0141,maths_03,maths,hw,2,2,2,2.0,"A machine produces microchips.
+
+The probability that the first microchip produced is faulty is 0.2.
+
+If a microchip is faulty, the probability the next one is faulty is 0.35.
+
+If a microchip is not faulty, the probability the next one is faulty is 0.05.
+
+
+Find the probability that both the first and second microchips produced are not faulty.","1 mark for a correct method to find the product of the probabilities for two non-faulty microchips, e.g. (1 – 0.2) × (1 – 0.05) or 0.8 × 0.95 oe.
+
+1 mark for the correct answer of 0.76 oe (e.g. 19/25).
+",answers/maths/maths_0141.png
+maths_0142,maths_03,maths,hw,2,2,2,2.0,"A machine produces microchips.
+
+The probability that the first microchip produced is faulty is 0.2.
+
+If a microchip is faulty, the probability the next one is faulty is 0.35.
+
+If a microchip is not faulty, the probability the next one is faulty is 0.05.
+
+
+Find the probability that both the first and second microchips produced are not faulty.","1 mark for a correct method to find the product of the probabilities for two non-faulty microchips, e.g. (1 – 0.2) × (1 – 0.05) or 0.8 × 0.95 oe.
+
+1 mark for the correct answer of 0.76 oe (e.g. 19/25).
+",answers/maths/maths_0142.png
+maths_0143,maths_03,maths,hw,2,0,0,0.0,"A machine produces microchips.
+
+The probability that the first microchip produced is faulty is 0.2.
+
+If a microchip is faulty, the probability the next one is faulty is 0.35.
+
+If a microchip is not faulty, the probability the next one is faulty is 0.05.
+
+
+Find the probability that both the first and second microchips produced are not faulty.","1 mark for a correct method to find the product of the probabilities for two non-faulty microchips, e.g. (1 – 0.2) × (1 – 0.05) or 0.8 × 0.95 oe.
+
+1 mark for the correct answer of 0.76 oe (e.g. 19/25).
+",answers/maths/maths_0143.png
+maths_0144,maths_03,maths,hw,2,1,0,0.5,"A machine produces microchips.
+
+The probability that the first microchip produced is faulty is 0.2.
+
+If a microchip is faulty, the probability the next one is faulty is 0.35.
+
+If a microchip is not faulty, the probability the next one is faulty is 0.05.
+
+
+Find the probability that both the first and second microchips produced are not faulty.","1 mark for a correct method to find the product of the probabilities for two non-faulty microchips, e.g. (1 – 0.2) × (1 – 0.05) or 0.8 × 0.95 oe.
+
+1 mark for the correct answer of 0.76 oe (e.g. 19/25).
+",answers/maths/maths_0144.png
+maths_0145,maths_03,maths,hw,2,1,0,0.5,"A machine produces microchips.
+
+The probability that the first microchip produced is faulty is 0.2.
+
+If a microchip is faulty, the probability the next one is faulty is 0.35.
+
+If a microchip is not faulty, the probability the next one is faulty is 0.05.
+
+
+Find the probability that both the first and second microchips produced are not faulty.","1 mark for a correct method to find the product of the probabilities for two non-faulty microchips, e.g. (1 – 0.2) × (1 – 0.05) or 0.8 × 0.95 oe.
+
+1 mark for the correct answer of 0.76 oe (e.g. 19/25).
+",answers/maths/maths_0145.png
+maths_0146,maths_03,maths,hw,2,0,2,1.0,"A machine produces microchips.
+
+The probability that the first microchip produced is faulty is 0.2.
+
+If a microchip is faulty, the probability the next one is faulty is 0.35.
+
+If a microchip is not faulty, the probability the next one is faulty is 0.05.
+
+
+Find the probability that both the first and second microchips produced are not faulty.","1 mark for a correct method to find the product of the probabilities for two non-faulty microchips, e.g. (1 – 0.2) × (1 – 0.05) or 0.8 × 0.95 oe.
+
+1 mark for the correct answer of 0.76 oe (e.g. 19/25).
+",answers/maths/maths_0146.png
+maths_0147,maths_03,maths,hw,2,2,2,2.0,"A machine produces microchips.
+
+The probability that the first microchip produced is faulty is 0.2.
+
+If a microchip is faulty, the probability the next one is faulty is 0.35.
+
+If a microchip is not faulty, the probability the next one is faulty is 0.05.
+
+
+Find the probability that both the first and second microchips produced are not faulty.","1 mark for a correct method to find the product of the probabilities for two non-faulty microchips, e.g. (1 – 0.2) × (1 – 0.05) or 0.8 × 0.95 oe.
+
+1 mark for the correct answer of 0.76 oe (e.g. 19/25).
+",answers/maths/maths_0147.png
+maths_0148,maths_03,maths,hw,2,2,2,2.0,"A machine produces microchips.
+
+The probability that the first microchip produced is faulty is 0.2.
+
+If a microchip is faulty, the probability the next one is faulty is 0.35.
+
+If a microchip is not faulty, the probability the next one is faulty is 0.05.
+
+
+Find the probability that both the first and second microchips produced are not faulty.","1 mark for a correct method to find the product of the probabilities for two non-faulty microchips, e.g. (1 – 0.2) × (1 – 0.05) or 0.8 × 0.95 oe.
+
+1 mark for the correct answer of 0.76 oe (e.g. 19/25).
+",answers/maths/maths_0148.png
+maths_0149,maths_03,maths,hw,2,1,0,0.5,"A machine produces microchips.
+
+The probability that the first microchip produced is faulty is 0.2.
+
+If a microchip is faulty, the probability the next one is faulty is 0.35.
+
+If a microchip is not faulty, the probability the next one is faulty is 0.05.
+
+
+Find the probability that both the first and second microchips produced are not faulty.","1 mark for a correct method to find the product of the probabilities for two non-faulty microchips, e.g. (1 – 0.2) × (1 – 0.05) or 0.8 × 0.95 oe.
+
+1 mark for the correct answer of 0.76 oe (e.g. 19/25).
+",answers/maths/maths_0149.png
+maths_0150,maths_03,maths,hw,2,2,2,2.0,"A machine produces microchips.
+
+The probability that the first microchip produced is faulty is 0.2.
+
+If a microchip is faulty, the probability the next one is faulty is 0.35.
+
+If a microchip is not faulty, the probability the next one is faulty is 0.05.
+
+
+Find the probability that both the first and second microchips produced are not faulty.","1 mark for a correct method to find the product of the probabilities for two non-faulty microchips, e.g. (1 – 0.2) × (1 – 0.05) or 0.8 × 0.95 oe.
+
+1 mark for the correct answer of 0.76 oe (e.g. 19/25).
+",answers/maths/maths_0150.png
+maths_0151,maths_03,maths,hw,2,2,2,2.0,"A machine produces microchips.
+
+The probability that the first microchip produced is faulty is 0.2.
+
+If a microchip is faulty, the probability the next one is faulty is 0.35.
+
+If a microchip is not faulty, the probability the next one is faulty is 0.05.
+
+
+Find the probability that both the first and second microchips produced are not faulty.","1 mark for a correct method to find the product of the probabilities for two non-faulty microchips, e.g. (1 – 0.2) × (1 – 0.05) or 0.8 × 0.95 oe.
+
+1 mark for the correct answer of 0.76 oe (e.g. 19/25).
+",answers/maths/maths_0151.png
+maths_0152,maths_03,maths,hw,2,0,2,1.0,"A machine produces microchips.
+
+The probability that the first microchip produced is faulty is 0.2.
+
+If a microchip is faulty, the probability the next one is faulty is 0.35.
+
+If a microchip is not faulty, the probability the next one is faulty is 0.05.
+
+
+Find the probability that both the first and second microchips produced are not faulty.","1 mark for a correct method to find the product of the probabilities for two non-faulty microchips, e.g. (1 – 0.2) × (1 – 0.05) or 0.8 × 0.95 oe.
+
+1 mark for the correct answer of 0.76 oe (e.g. 19/25).
+",answers/maths/maths_0152.png
+maths_0153,maths_03,maths,hw,2,0,0,0.0,"A machine produces microchips.
+
+The probability that the first microchip produced is faulty is 0.2.
+
+If a microchip is faulty, the probability the next one is faulty is 0.35.
+
+If a microchip is not faulty, the probability the next one is faulty is 0.05.
+
+
+Find the probability that both the first and second microchips produced are not faulty.","1 mark for a correct method to find the product of the probabilities for two non-faulty microchips, e.g. (1 – 0.2) × (1 – 0.05) or 0.8 × 0.95 oe.
+
+1 mark for the correct answer of 0.76 oe (e.g. 19/25).
+",answers/maths/maths_0153.png
+maths_0154,maths_03,maths,hw,2,0,0,0.0,"A machine produces microchips.
+
+The probability that the first microchip produced is faulty is 0.2.
+
+If a microchip is faulty, the probability the next one is faulty is 0.35.
+
+If a microchip is not faulty, the probability the next one is faulty is 0.05.
+
+
+Find the probability that both the first and second microchips produced are not faulty.","1 mark for a correct method to find the product of the probabilities for two non-faulty microchips, e.g. (1 – 0.2) × (1 – 0.05) or 0.8 × 0.95 oe.
+
+1 mark for the correct answer of 0.76 oe (e.g. 19/25).
+",answers/maths/maths_0154.png
+maths_0155,maths_03,maths,hw,2,0,0,0.0,"A machine produces microchips.
+
+The probability that the first microchip produced is faulty is 0.2.
+
+If a microchip is faulty, the probability the next one is faulty is 0.35.
+
+If a microchip is not faulty, the probability the next one is faulty is 0.05.
+
+
+Find the probability that both the first and second microchips produced are not faulty.","1 mark for a correct method to find the product of the probabilities for two non-faulty microchips, e.g. (1 – 0.2) × (1 – 0.05) or 0.8 × 0.95 oe.
+
+1 mark for the correct answer of 0.76 oe (e.g. 19/25).
+",answers/maths/maths_0155.png
+maths_0156,maths_03,maths,hw,2,2,2,2.0,"A machine produces microchips.
+
+The probability that the first microchip produced is faulty is 0.2.
+
+If a microchip is faulty, the probability the next one is faulty is 0.35.
+
+If a microchip is not faulty, the probability the next one is faulty is 0.05.
+
+
+Find the probability that both the first and second microchips produced are not faulty.","1 mark for a correct method to find the product of the probabilities for two non-faulty microchips, e.g. (1 – 0.2) × (1 – 0.05) or 0.8 × 0.95 oe.
+
+1 mark for the correct answer of 0.76 oe (e.g. 19/25).
+",answers/maths/maths_0156.png
+maths_0157,maths_03,maths,hw,2,2,2,2.0,"A machine produces microchips.
+
+The probability that the first microchip produced is faulty is 0.2.
+
+If a microchip is faulty, the probability the next one is faulty is 0.35.
+
+If a microchip is not faulty, the probability the next one is faulty is 0.05.
+
+
+Find the probability that both the first and second microchips produced are not faulty.","1 mark for a correct method to find the product of the probabilities for two non-faulty microchips, e.g. (1 – 0.2) × (1 – 0.05) or 0.8 × 0.95 oe.
+
+1 mark for the correct answer of 0.76 oe (e.g. 19/25).
+",answers/maths/maths_0157.png
+maths_0158,maths_03,maths,hw,2,0,0,0.0,"A machine produces microchips.
+
+The probability that the first microchip produced is faulty is 0.2.
+
+If a microchip is faulty, the probability the next one is faulty is 0.35.
+
+If a microchip is not faulty, the probability the next one is faulty is 0.05.
+
+
+Find the probability that both the first and second microchips produced are not faulty.","1 mark for a correct method to find the product of the probabilities for two non-faulty microchips, e.g. (1 – 0.2) × (1 – 0.05) or 0.8 × 0.95 oe.
+
+1 mark for the correct answer of 0.76 oe (e.g. 19/25).
+",answers/maths/maths_0158.png
+maths_0159,maths_03,maths,hw,2,0,0,0.0,"A machine produces microchips.
+
+The probability that the first microchip produced is faulty is 0.2.
+
+If a microchip is faulty, the probability the next one is faulty is 0.35.
+
+If a microchip is not faulty, the probability the next one is faulty is 0.05.
+
+
+Find the probability that both the first and second microchips produced are not faulty.","1 mark for a correct method to find the product of the probabilities for two non-faulty microchips, e.g. (1 – 0.2) × (1 – 0.05) or 0.8 × 0.95 oe.
+
+1 mark for the correct answer of 0.76 oe (e.g. 19/25).
+",answers/maths/maths_0159.png
+maths_0160,maths_03,maths,hw,2,2,2,2.0,"A machine produces microchips.
+
+The probability that the first microchip produced is faulty is 0.2.
+
+If a microchip is faulty, the probability the next one is faulty is 0.35.
+
+If a microchip is not faulty, the probability the next one is faulty is 0.05.
+
+
+Find the probability that both the first and second microchips produced are not faulty.","1 mark for a correct method to find the product of the probabilities for two non-faulty microchips, e.g. (1 – 0.2) × (1 – 0.05) or 0.8 × 0.95 oe.
+
+1 mark for the correct answer of 0.76 oe (e.g. 19/25).
+",answers/maths/maths_0160.png
+maths_0161,maths_04,maths,hw,2,1,0,0.5,"A local council monitors the amount of plastic recycled by two different schools, Northfield School and Southwood School, over a 15-week period.
+
+Sarah claims, “On average, Northfield School recycled a greater mass of plastic per week, but their weekly amounts were less consistent than Southwood School’s.”
+
+Is Sarah correct?
+You must use statistics from both schools to support your answer.","C1 for a correct comparison of medians with correct values (Northfield median is 48 kg, Southwood median is 45 kg) e.g. '48 > 45'.
+
+C1 for a correct comparison of a measure of spread with correct values (Northfield IQR is 17 kg, Southwood IQR is 12 kg) e.g. '17 > 12', leading to a fully justified conclusion that Sarah is correct.
+",answers/maths/maths_0161.png
+maths_0162,maths_04,maths,hw,2,2,2,2.0,"A local council monitors the amount of plastic recycled by two different schools, Northfield School and Southwood School, over a 15-week period.
+
+Sarah claims, “On average, Northfield School recycled a greater mass of plastic per week, but their weekly amounts were less consistent than Southwood School’s.”
+
+Is Sarah correct?
+You must use statistics from both schools to support your answer.","C1 for a correct comparison of medians with correct values (Northfield median is 48 kg, Southwood median is 45 kg) e.g. '48 > 45'.
+
+C1 for a correct comparison of a measure of spread with correct values (Northfield IQR is 17 kg, Southwood IQR is 12 kg) e.g. '17 > 12', leading to a fully justified conclusion that Sarah is correct.
+",answers/maths/maths_0162.png
+maths_0163,maths_04,maths,hw,2,1,0,0.5,"A local council monitors the amount of plastic recycled by two different schools, Northfield School and Southwood School, over a 15-week period.
+
+Sarah claims, “On average, Northfield School recycled a greater mass of plastic per week, but their weekly amounts were less consistent than Southwood School’s.”
+
+Is Sarah correct?
+You must use statistics from both schools to support your answer.","C1 for a correct comparison of medians with correct values (Northfield median is 48 kg, Southwood median is 45 kg) e.g. '48 > 45'.
+
+C1 for a correct comparison of a measure of spread with correct values (Northfield IQR is 17 kg, Southwood IQR is 12 kg) e.g. '17 > 12', leading to a fully justified conclusion that Sarah is correct.
+",answers/maths/maths_0163.png
+maths_0164,maths_04,maths,hw,2,1,1,1.0,"A local council monitors the amount of plastic recycled by two different schools, Northfield School and Southwood School, over a 15-week period.
+
+Sarah claims, “On average, Northfield School recycled a greater mass of plastic per week, but their weekly amounts were less consistent than Southwood School’s.”
+
+Is Sarah correct?
+You must use statistics from both schools to support your answer.","C1 for a correct comparison of medians with correct values (Northfield median is 48 kg, Southwood median is 45 kg) e.g. '48 > 45'.
+
+C1 for a correct comparison of a measure of spread with correct values (Northfield IQR is 17 kg, Southwood IQR is 12 kg) e.g. '17 > 12', leading to a fully justified conclusion that Sarah is correct.
+",answers/maths/maths_0164.png
+maths_0165,maths_04,maths,hw,2,2,2,2.0,"A local council monitors the amount of plastic recycled by two different schools, Northfield School and Southwood School, over a 15-week period.
+
+Sarah claims, “On average, Northfield School recycled a greater mass of plastic per week, but their weekly amounts were less consistent than Southwood School’s.”
+
+Is Sarah correct?
+You must use statistics from both schools to support your answer.","C1 for a correct comparison of medians with correct values (Northfield median is 48 kg, Southwood median is 45 kg) e.g. '48 > 45'.
+
+C1 for a correct comparison of a measure of spread with correct values (Northfield IQR is 17 kg, Southwood IQR is 12 kg) e.g. '17 > 12', leading to a fully justified conclusion that Sarah is correct.
+",answers/maths/maths_0165.png
+maths_0166,maths_04,maths,hw,2,0,0,0.0,"A local council monitors the amount of plastic recycled by two different schools, Northfield School and Southwood School, over a 15-week period.
+
+Sarah claims, “On average, Northfield School recycled a greater mass of plastic per week, but their weekly amounts were less consistent than Southwood School’s.”
+
+Is Sarah correct?
+You must use statistics from both schools to support your answer.","C1 for a correct comparison of medians with correct values (Northfield median is 48 kg, Southwood median is 45 kg) e.g. '48 > 45'.
+
+C1 for a correct comparison of a measure of spread with correct values (Northfield IQR is 17 kg, Southwood IQR is 12 kg) e.g. '17 > 12', leading to a fully justified conclusion that Sarah is correct.
+",answers/maths/maths_0166.png
+maths_0167,maths_04,maths,hw,2,0,0,0.0,"A local council monitors the amount of plastic recycled by two different schools, Northfield School and Southwood School, over a 15-week period.
+
+Sarah claims, “On average, Northfield School recycled a greater mass of plastic per week, but their weekly amounts were less consistent than Southwood School’s.”
+
+Is Sarah correct?
+You must use statistics from both schools to support your answer.","C1 for a correct comparison of medians with correct values (Northfield median is 48 kg, Southwood median is 45 kg) e.g. '48 > 45'.
+
+C1 for a correct comparison of a measure of spread with correct values (Northfield IQR is 17 kg, Southwood IQR is 12 kg) e.g. '17 > 12', leading to a fully justified conclusion that Sarah is correct.
+",answers/maths/maths_0167.png
+maths_0168,maths_04,maths,hw,2,0,0,0.0,"A local council monitors the amount of plastic recycled by two different schools, Northfield School and Southwood School, over a 15-week period.
+
+Sarah claims, “On average, Northfield School recycled a greater mass of plastic per week, but their weekly amounts were less consistent than Southwood School’s.”
+
+Is Sarah correct?
+You must use statistics from both schools to support your answer.","C1 for a correct comparison of medians with correct values (Northfield median is 48 kg, Southwood median is 45 kg) e.g. '48 > 45'.
+
+C1 for a correct comparison of a measure of spread with correct values (Northfield IQR is 17 kg, Southwood IQR is 12 kg) e.g. '17 > 12', leading to a fully justified conclusion that Sarah is correct.
+",answers/maths/maths_0168.png
+maths_0169,maths_04,maths,hw,2,1,1,1.0,"A local council monitors the amount of plastic recycled by two different schools, Northfield School and Southwood School, over a 15-week period.
+
+Sarah claims, “On average, Northfield School recycled a greater mass of plastic per week, but their weekly amounts were less consistent than Southwood School’s.”
+
+Is Sarah correct?
+You must use statistics from both schools to support your answer.","C1 for a correct comparison of medians with correct values (Northfield median is 48 kg, Southwood median is 45 kg) e.g. '48 > 45'.
+
+C1 for a correct comparison of a measure of spread with correct values (Northfield IQR is 17 kg, Southwood IQR is 12 kg) e.g. '17 > 12', leading to a fully justified conclusion that Sarah is correct.
+",answers/maths/maths_0169.png
+maths_0170,maths_04,maths,hw,2,2,2,2.0,"A local council monitors the amount of plastic recycled by two different schools, Northfield School and Southwood School, over a 15-week period.
+
+Sarah claims, “On average, Northfield School recycled a greater mass of plastic per week, but their weekly amounts were less consistent than Southwood School’s.”
+
+Is Sarah correct?
+You must use statistics from both schools to support your answer.","C1 for a correct comparison of medians with correct values (Northfield median is 48 kg, Southwood median is 45 kg) e.g. '48 > 45'.
+
+C1 for a correct comparison of a measure of spread with correct values (Northfield IQR is 17 kg, Southwood IQR is 12 kg) e.g. '17 > 12', leading to a fully justified conclusion that Sarah is correct.
+",answers/maths/maths_0170.png
+maths_0171,maths_04,maths,hw,2,1,1,1.0,"A local council monitors the amount of plastic recycled by two different schools, Northfield School and Southwood School, over a 15-week period.
+
+Sarah claims, “On average, Northfield School recycled a greater mass of plastic per week, but their weekly amounts were less consistent than Southwood School’s.”
+
+Is Sarah correct?
+You must use statistics from both schools to support your answer.","C1 for a correct comparison of medians with correct values (Northfield median is 48 kg, Southwood median is 45 kg) e.g. '48 > 45'.
+
+C1 for a correct comparison of a measure of spread with correct values (Northfield IQR is 17 kg, Southwood IQR is 12 kg) e.g. '17 > 12', leading to a fully justified conclusion that Sarah is correct.
+",answers/maths/maths_0171.png
+maths_0172,maths_04,maths,hw,2,1,1,1.0,"A local council monitors the amount of plastic recycled by two different schools, Northfield School and Southwood School, over a 15-week period.
+
+Sarah claims, “On average, Northfield School recycled a greater mass of plastic per week, but their weekly amounts were less consistent than Southwood School’s.”
+
+Is Sarah correct?
+You must use statistics from both schools to support your answer.","C1 for a correct comparison of medians with correct values (Northfield median is 48 kg, Southwood median is 45 kg) e.g. '48 > 45'.
+
+C1 for a correct comparison of a measure of spread with correct values (Northfield IQR is 17 kg, Southwood IQR is 12 kg) e.g. '17 > 12', leading to a fully justified conclusion that Sarah is correct.
+",answers/maths/maths_0172.png
+maths_0173,maths_04,maths,hw,2,1,2,1.5,"A local council monitors the amount of plastic recycled by two different schools, Northfield School and Southwood School, over a 15-week period.
+
+Sarah claims, “On average, Northfield School recycled a greater mass of plastic per week, but their weekly amounts were less consistent than Southwood School’s.”
+
+Is Sarah correct?
+You must use statistics from both schools to support your answer.","C1 for a correct comparison of medians with correct values (Northfield median is 48 kg, Southwood median is 45 kg) e.g. '48 > 45'.
+
+C1 for a correct comparison of a measure of spread with correct values (Northfield IQR is 17 kg, Southwood IQR is 12 kg) e.g. '17 > 12', leading to a fully justified conclusion that Sarah is correct.
+",answers/maths/maths_0173.png
+maths_0174,maths_04,maths,hw,2,2,2,2.0,"A local council monitors the amount of plastic recycled by two different schools, Northfield School and Southwood School, over a 15-week period.
+
+Sarah claims, “On average, Northfield School recycled a greater mass of plastic per week, but their weekly amounts were less consistent than Southwood School’s.”
+
+Is Sarah correct?
+You must use statistics from both schools to support your answer.","C1 for a correct comparison of medians with correct values (Northfield median is 48 kg, Southwood median is 45 kg) e.g. '48 > 45'.
+
+C1 for a correct comparison of a measure of spread with correct values (Northfield IQR is 17 kg, Southwood IQR is 12 kg) e.g. '17 > 12', leading to a fully justified conclusion that Sarah is correct.
+",answers/maths/maths_0174.png
+maths_0175,maths_04,maths,hw,2,2,1,1.5,"A local council monitors the amount of plastic recycled by two different schools, Northfield School and Southwood School, over a 15-week period.
+
+Sarah claims, “On average, Northfield School recycled a greater mass of plastic per week, but their weekly amounts were less consistent than Southwood School’s.”
+
+Is Sarah correct?
+You must use statistics from both schools to support your answer.","C1 for a correct comparison of medians with correct values (Northfield median is 48 kg, Southwood median is 45 kg) e.g. '48 > 45'.
+
+C1 for a correct comparison of a measure of spread with correct values (Northfield IQR is 17 kg, Southwood IQR is 12 kg) e.g. '17 > 12', leading to a fully justified conclusion that Sarah is correct.
+",answers/maths/maths_0175.png
+maths_0176,maths_04,maths,hw,2,1,0,0.5,"A local council monitors the amount of plastic recycled by two different schools, Northfield School and Southwood School, over a 15-week period.
+
+Sarah claims, “On average, Northfield School recycled a greater mass of plastic per week, but their weekly amounts were less consistent than Southwood School’s.”
+
+Is Sarah correct?
+You must use statistics from both schools to support your answer.","C1 for a correct comparison of medians with correct values (Northfield median is 48 kg, Southwood median is 45 kg) e.g. '48 > 45'.
+
+C1 for a correct comparison of a measure of spread with correct values (Northfield IQR is 17 kg, Southwood IQR is 12 kg) e.g. '17 > 12', leading to a fully justified conclusion that Sarah is correct.
+",answers/maths/maths_0176.png
+maths_0177,maths_04,maths,hw,2,2,0,1.0,"A local council monitors the amount of plastic recycled by two different schools, Northfield School and Southwood School, over a 15-week period.
+
+Sarah claims, “On average, Northfield School recycled a greater mass of plastic per week, but their weekly amounts were less consistent than Southwood School’s.”
+
+Is Sarah correct?
+You must use statistics from both schools to support your answer.","C1 for a correct comparison of medians with correct values (Northfield median is 48 kg, Southwood median is 45 kg) e.g. '48 > 45'.
+
+C1 for a correct comparison of a measure of spread with correct values (Northfield IQR is 17 kg, Southwood IQR is 12 kg) e.g. '17 > 12', leading to a fully justified conclusion that Sarah is correct.
+",answers/maths/maths_0177.png
+maths_0178,maths_04,maths,hw,2,0,0,0.0,"A local council monitors the amount of plastic recycled by two different schools, Northfield School and Southwood School, over a 15-week period.
+
+Sarah claims, “On average, Northfield School recycled a greater mass of plastic per week, but their weekly amounts were less consistent than Southwood School’s.”
+
+Is Sarah correct?
+You must use statistics from both schools to support your answer.","C1 for a correct comparison of medians with correct values (Northfield median is 48 kg, Southwood median is 45 kg) e.g. '48 > 45'.
+
+C1 for a correct comparison of a measure of spread with correct values (Northfield IQR is 17 kg, Southwood IQR is 12 kg) e.g. '17 > 12', leading to a fully justified conclusion that Sarah is correct.
+",answers/maths/maths_0178.png
+maths_0179,maths_04,maths,hw,2,1,1,1.0,"A local council monitors the amount of plastic recycled by two different schools, Northfield School and Southwood School, over a 15-week period.
+
+Sarah claims, “On average, Northfield School recycled a greater mass of plastic per week, but their weekly amounts were less consistent than Southwood School’s.”
+
+Is Sarah correct?
+You must use statistics from both schools to support your answer.","C1 for a correct comparison of medians with correct values (Northfield median is 48 kg, Southwood median is 45 kg) e.g. '48 > 45'.
+
+C1 for a correct comparison of a measure of spread with correct values (Northfield IQR is 17 kg, Southwood IQR is 12 kg) e.g. '17 > 12', leading to a fully justified conclusion that Sarah is correct.
+",answers/maths/maths_0179.png
+maths_0180,maths_04,maths,hw,2,0,0,0.0,"A local council monitors the amount of plastic recycled by two different schools, Northfield School and Southwood School, over a 15-week period.
+
+Sarah claims, “On average, Northfield School recycled a greater mass of plastic per week, but their weekly amounts were less consistent than Southwood School’s.”
+
+Is Sarah correct?
+You must use statistics from both schools to support your answer.","C1 for a correct comparison of medians with correct values (Northfield median is 48 kg, Southwood median is 45 kg) e.g. '48 > 45'.
+
+C1 for a correct comparison of a measure of spread with correct values (Northfield IQR is 17 kg, Southwood IQR is 12 kg) e.g. '17 > 12', leading to a fully justified conclusion that Sarah is correct.
+",answers/maths/maths_0180.png
+maths_0181,maths_12,maths,hw,5,4,4,4.0,"The diagram shows a right pyramid, $VABCD$, with a square base $ABCD$. The vertex $V$ is directly above the centre of the base.
+
+The side length of the square base is 10 cm.
+The perpendicular height of the pyramid is 15 cm.
+
+Work out the size of the angle between the sloping edges $VA$ and $VC$.
+
+Give your answer correct to 1 decimal place.","$AC^2 = 10^2 + 10^2$ or $AC = \sqrt{200}$
+M1
+Correct method to find the length of the base diagonal $AC$. Accept $14.1...$
+
+$VA^2 = 15^2 + (\frac{\text{their } \sqrt{200}}{2})^2$ or $VA^2 = 225 + 50$
+M1
+Correct method to find the square of the slant edge length, $VA^2$. Let $M$ be centre of base, this is $VM^2 + AM^2$.
+
+$VA = \sqrt{275}$ or $16.58...$
+A1
+Correct slant edge length. May be implied by subsequent working.
+
+$\cos(AVC) = \frac{275 + 275 - 200}{2 \times 275}$
+M1
+Correct substitution into the Cosine Rule. Accept use of their values for $VA^2$ and $AC^2$. $VA=VC$.
+
+$50.5$
+A1
+Accept answers in the range $50.4$ to $50.5$.",answers/maths/maths_0181.png
+maths_0182,maths_12,maths,hw,5,1,1,1.0,"The diagram shows a right pyramid, $VABCD$, with a square base $ABCD$. The vertex $V$ is directly above the centre of the base.
+
+The side length of the square base is 10 cm.
+The perpendicular height of the pyramid is 15 cm.
+
+Work out the size of the angle between the sloping edges $VA$ and $VC$.
+
+Give your answer correct to 1 decimal place.","$AC^2 = 10^2 + 10^2$ or $AC = \sqrt{200}$
+M1
+Correct method to find the length of the base diagonal $AC$. Accept $14.1...$
+
+$VA^2 = 15^2 + (\frac{\text{their } \sqrt{200}}{2})^2$ or $VA^2 = 225 + 50$
+M1
+Correct method to find the square of the slant edge length, $VA^2$. Let $M$ be centre of base, this is $VM^2 + AM^2$.
+
+$VA = \sqrt{275}$ or $16.58...$
+A1
+Correct slant edge length. May be implied by subsequent working.
+
+$\cos(AVC) = \frac{275 + 275 - 200}{2 \times 275}$
+M1
+Correct substitution into the Cosine Rule. Accept use of their values for $VA^2$ and $AC^2$. $VA=VC$.
+
+$50.5$
+A1
+Accept answers in the range $50.4$ to $50.5$.",answers/maths/maths_0182.png
+maths_0183,maths_12,maths,hw,5,0,0,0.0,"The diagram shows a right pyramid, $VABCD$, with a square base $ABCD$. The vertex $V$ is directly above the centre of the base.
+
+The side length of the square base is 10 cm.
+The perpendicular height of the pyramid is 15 cm.
+
+Work out the size of the angle between the sloping edges $VA$ and $VC$.
+
+Give your answer correct to 1 decimal place.","$AC^2 = 10^2 + 10^2$ or $AC = \sqrt{200}$
+M1
+Correct method to find the length of the base diagonal $AC$. Accept $14.1...$
+
+$VA^2 = 15^2 + (\frac{\text{their } \sqrt{200}}{2})^2$ or $VA^2 = 225 + 50$
+M1
+Correct method to find the square of the slant edge length, $VA^2$. Let $M$ be centre of base, this is $VM^2 + AM^2$.
+
+$VA = \sqrt{275}$ or $16.58...$
+A1
+Correct slant edge length. May be implied by subsequent working.
+
+$\cos(AVC) = \frac{275 + 275 - 200}{2 \times 275}$
+M1
+Correct substitution into the Cosine Rule. Accept use of their values for $VA^2$ and $AC^2$. $VA=VC$.
+
+$50.5$
+A1
+Accept answers in the range $50.4$ to $50.5$.",answers/maths/maths_0183.png
+maths_0184,maths_12,maths,hw,5,2,1,1.5,"The diagram shows a right pyramid, $VABCD$, with a square base $ABCD$. The vertex $V$ is directly above the centre of the base.
+
+The side length of the square base is 10 cm.
+The perpendicular height of the pyramid is 15 cm.
+
+Work out the size of the angle between the sloping edges $VA$ and $VC$.
+
+Give your answer correct to 1 decimal place.","$AC^2 = 10^2 + 10^2$ or $AC = \sqrt{200}$
+M1
+Correct method to find the length of the base diagonal $AC$. Accept $14.1...$
+
+$VA^2 = 15^2 + (\frac{\text{their } \sqrt{200}}{2})^2$ or $VA^2 = 225 + 50$
+M1
+Correct method to find the square of the slant edge length, $VA^2$. Let $M$ be centre of base, this is $VM^2 + AM^2$.
+
+$VA = \sqrt{275}$ or $16.58...$
+A1
+Correct slant edge length. May be implied by subsequent working.
+
+$\cos(AVC) = \frac{275 + 275 - 200}{2 \times 275}$
+M1
+Correct substitution into the Cosine Rule. Accept use of their values for $VA^2$ and $AC^2$. $VA=VC$.
+
+$50.5$
+A1
+Accept answers in the range $50.4$ to $50.5$.",answers/maths/maths_0184.png
+maths_0185,maths_12,maths,hw,5,5,1,3.0,"The diagram shows a right pyramid, $VABCD$, with a square base $ABCD$. The vertex $V$ is directly above the centre of the base.
+
+The side length of the square base is 10 cm.
+The perpendicular height of the pyramid is 15 cm.
+
+Work out the size of the angle between the sloping edges $VA$ and $VC$.
+
+Give your answer correct to 1 decimal place.","$AC^2 = 10^2 + 10^2$ or $AC = \sqrt{200}$
+M1
+Correct method to find the length of the base diagonal $AC$. Accept $14.1...$
+
+$VA^2 = 15^2 + (\frac{\text{their } \sqrt{200}}{2})^2$ or $VA^2 = 225 + 50$
+M1
+Correct method to find the square of the slant edge length, $VA^2$. Let $M$ be centre of base, this is $VM^2 + AM^2$.
+
+$VA = \sqrt{275}$ or $16.58...$
+A1
+Correct slant edge length. May be implied by subsequent working.
+
+$\cos(AVC) = \frac{275 + 275 - 200}{2 \times 275}$
+M1
+Correct substitution into the Cosine Rule. Accept use of their values for $VA^2$ and $AC^2$. $VA=VC$.
+
+$50.5$
+A1
+Accept answers in the range $50.4$ to $50.5$.",answers/maths/maths_0185.png
+maths_0186,maths_12,maths,hw,5,0,1,0.5,"The diagram shows a right pyramid, $VABCD$, with a square base $ABCD$. The vertex $V$ is directly above the centre of the base.
+
+The side length of the square base is 10 cm.
+The perpendicular height of the pyramid is 15 cm.
+
+Work out the size of the angle between the sloping edges $VA$ and $VC$.
+
+Give your answer correct to 1 decimal place.","$AC^2 = 10^2 + 10^2$ or $AC = \sqrt{200}$
+M1
+Correct method to find the length of the base diagonal $AC$. Accept $14.1...$
+
+$VA^2 = 15^2 + (\frac{\text{their } \sqrt{200}}{2})^2$ or $VA^2 = 225 + 50$
+M1
+Correct method to find the square of the slant edge length, $VA^2$. Let $M$ be centre of base, this is $VM^2 + AM^2$.
+
+$VA = \sqrt{275}$ or $16.58...$
+A1
+Correct slant edge length. May be implied by subsequent working.
+
+$\cos(AVC) = \frac{275 + 275 - 200}{2 \times 275}$
+M1
+Correct substitution into the Cosine Rule. Accept use of their values for $VA^2$ and $AC^2$. $VA=VC$.
+
+$50.5$
+A1
+Accept answers in the range $50.4$ to $50.5$.",answers/maths/maths_0186.png
+maths_0187,maths_12,maths,hw,5,0,0,0.0,"The diagram shows a right pyramid, $VABCD$, with a square base $ABCD$. The vertex $V$ is directly above the centre of the base.
+
+The side length of the square base is 10 cm.
+The perpendicular height of the pyramid is 15 cm.
+
+Work out the size of the angle between the sloping edges $VA$ and $VC$.
+
+Give your answer correct to 1 decimal place.","$AC^2 = 10^2 + 10^2$ or $AC = \sqrt{200}$
+M1
+Correct method to find the length of the base diagonal $AC$. Accept $14.1...$
+
+$VA^2 = 15^2 + (\frac{\text{their } \sqrt{200}}{2})^2$ or $VA^2 = 225 + 50$
+M1
+Correct method to find the square of the slant edge length, $VA^2$. Let $M$ be centre of base, this is $VM^2 + AM^2$.
+
+$VA = \sqrt{275}$ or $16.58...$
+A1
+Correct slant edge length. May be implied by subsequent working.
+
+$\cos(AVC) = \frac{275 + 275 - 200}{2 \times 275}$
+M1
+Correct substitution into the Cosine Rule. Accept use of their values for $VA^2$ and $AC^2$. $VA=VC$.
+
+$50.5$
+A1
+Accept answers in the range $50.4$ to $50.5$.",answers/maths/maths_0187.png
+maths_0188,maths_12,maths,hw,5,5,5,5.0,"The diagram shows a right pyramid, $VABCD$, with a square base $ABCD$. The vertex $V$ is directly above the centre of the base.
+
+The side length of the square base is 10 cm.
+The perpendicular height of the pyramid is 15 cm.
+
+Work out the size of the angle between the sloping edges $VA$ and $VC$.
+
+Give your answer correct to 1 decimal place.","$AC^2 = 10^2 + 10^2$ or $AC = \sqrt{200}$
+M1
+Correct method to find the length of the base diagonal $AC$. Accept $14.1...$
+
+$VA^2 = 15^2 + (\frac{\text{their } \sqrt{200}}{2})^2$ or $VA^2 = 225 + 50$
+M1
+Correct method to find the square of the slant edge length, $VA^2$. Let $M$ be centre of base, this is $VM^2 + AM^2$.
+
+$VA = \sqrt{275}$ or $16.58...$
+A1
+Correct slant edge length. May be implied by subsequent working.
+
+$\cos(AVC) = \frac{275 + 275 - 200}{2 \times 275}$
+M1
+Correct substitution into the Cosine Rule. Accept use of their values for $VA^2$ and $AC^2$. $VA=VC$.
+
+$50.5$
+A1
+Accept answers in the range $50.4$ to $50.5$.",answers/maths/maths_0188.png
+maths_0189,maths_12,maths,hw,5,2,3,2.5,"The diagram shows a right pyramid, $VABCD$, with a square base $ABCD$. The vertex $V$ is directly above the centre of the base.
+
+The side length of the square base is 10 cm.
+The perpendicular height of the pyramid is 15 cm.
+
+Work out the size of the angle between the sloping edges $VA$ and $VC$.
+
+Give your answer correct to 1 decimal place.","$AC^2 = 10^2 + 10^2$ or $AC = \sqrt{200}$
+M1
+Correct method to find the length of the base diagonal $AC$. Accept $14.1...$
+
+$VA^2 = 15^2 + (\frac{\text{their } \sqrt{200}}{2})^2$ or $VA^2 = 225 + 50$
+M1
+Correct method to find the square of the slant edge length, $VA^2$. Let $M$ be centre of base, this is $VM^2 + AM^2$.
+
+$VA = \sqrt{275}$ or $16.58...$
+A1
+Correct slant edge length. May be implied by subsequent working.
+
+$\cos(AVC) = \frac{275 + 275 - 200}{2 \times 275}$
+M1
+Correct substitution into the Cosine Rule. Accept use of their values for $VA^2$ and $AC^2$. $VA=VC$.
+
+$50.5$
+A1
+Accept answers in the range $50.4$ to $50.5$.",answers/maths/maths_0189.png
+maths_0190,maths_12,maths,hw,5,0,0,0.0,"The diagram shows a right pyramid, $VABCD$, with a square base $ABCD$. The vertex $V$ is directly above the centre of the base.
+
+The side length of the square base is 10 cm.
+The perpendicular height of the pyramid is 15 cm.
+
+Work out the size of the angle between the sloping edges $VA$ and $VC$.
+
+Give your answer correct to 1 decimal place.","$AC^2 = 10^2 + 10^2$ or $AC = \sqrt{200}$
+M1
+Correct method to find the length of the base diagonal $AC$. Accept $14.1...$
+
+$VA^2 = 15^2 + (\frac{\text{their } \sqrt{200}}{2})^2$ or $VA^2 = 225 + 50$
+M1
+Correct method to find the square of the slant edge length, $VA^2$. Let $M$ be centre of base, this is $VM^2 + AM^2$.
+
+$VA = \sqrt{275}$ or $16.58...$
+A1
+Correct slant edge length. May be implied by subsequent working.
+
+$\cos(AVC) = \frac{275 + 275 - 200}{2 \times 275}$
+M1
+Correct substitution into the Cosine Rule. Accept use of their values for $VA^2$ and $AC^2$. $VA=VC$.
+
+$50.5$
+A1
+Accept answers in the range $50.4$ to $50.5$.",answers/maths/maths_0190.png
+maths_0191,maths_12,maths,hw,5,0,2,1.0,"The diagram shows a right pyramid, $VABCD$, with a square base $ABCD$. The vertex $V$ is directly above the centre of the base.
+
+The side length of the square base is 10 cm.
+The perpendicular height of the pyramid is 15 cm.
+
+Work out the size of the angle between the sloping edges $VA$ and $VC$.
+
+Give your answer correct to 1 decimal place.","$AC^2 = 10^2 + 10^2$ or $AC = \sqrt{200}$
+M1
+Correct method to find the length of the base diagonal $AC$. Accept $14.1...$
+
+$VA^2 = 15^2 + (\frac{\text{their } \sqrt{200}}{2})^2$ or $VA^2 = 225 + 50$
+M1
+Correct method to find the square of the slant edge length, $VA^2$. Let $M$ be centre of base, this is $VM^2 + AM^2$.
+
+$VA = \sqrt{275}$ or $16.58...$
+A1
+Correct slant edge length. May be implied by subsequent working.
+
+$\cos(AVC) = \frac{275 + 275 - 200}{2 \times 275}$
+M1
+Correct substitution into the Cosine Rule. Accept use of their values for $VA^2$ and $AC^2$. $VA=VC$.
+
+$50.5$
+A1
+Accept answers in the range $50.4$ to $50.5$.",answers/maths/maths_0191.png
+maths_0192,maths_12,maths,hw,5,0,0,0.0,"The diagram shows a right pyramid, $VABCD$, with a square base $ABCD$. The vertex $V$ is directly above the centre of the base.
+
+The side length of the square base is 10 cm.
+The perpendicular height of the pyramid is 15 cm.
+
+Work out the size of the angle between the sloping edges $VA$ and $VC$.
+
+Give your answer correct to 1 decimal place.","$AC^2 = 10^2 + 10^2$ or $AC = \sqrt{200}$
+M1
+Correct method to find the length of the base diagonal $AC$. Accept $14.1...$
+
+$VA^2 = 15^2 + (\frac{\text{their } \sqrt{200}}{2})^2$ or $VA^2 = 225 + 50$
+M1
+Correct method to find the square of the slant edge length, $VA^2$. Let $M$ be centre of base, this is $VM^2 + AM^2$.
+
+$VA = \sqrt{275}$ or $16.58...$
+A1
+Correct slant edge length. May be implied by subsequent working.
+
+$\cos(AVC) = \frac{275 + 275 - 200}{2 \times 275}$
+M1
+Correct substitution into the Cosine Rule. Accept use of their values for $VA^2$ and $AC^2$. $VA=VC$.
+
+$50.5$
+A1
+Accept answers in the range $50.4$ to $50.5$.",answers/maths/maths_0192.png
+maths_0193,maths_12,maths,hw,5,1,1,1.0,"The diagram shows a right pyramid, $VABCD$, with a square base $ABCD$. The vertex $V$ is directly above the centre of the base.
+
+The side length of the square base is 10 cm.
+The perpendicular height of the pyramid is 15 cm.
+
+Work out the size of the angle between the sloping edges $VA$ and $VC$.
+
+Give your answer correct to 1 decimal place.","$AC^2 = 10^2 + 10^2$ or $AC = \sqrt{200}$
+M1
+Correct method to find the length of the base diagonal $AC$. Accept $14.1...$
+
+$VA^2 = 15^2 + (\frac{\text{their } \sqrt{200}}{2})^2$ or $VA^2 = 225 + 50$
+M1
+Correct method to find the square of the slant edge length, $VA^2$. Let $M$ be centre of base, this is $VM^2 + AM^2$.
+
+$VA = \sqrt{275}$ or $16.58...$
+A1
+Correct slant edge length. May be implied by subsequent working.
+
+$\cos(AVC) = \frac{275 + 275 - 200}{2 \times 275}$
+M1
+Correct substitution into the Cosine Rule. Accept use of their values for $VA^2$ and $AC^2$. $VA=VC$.
+
+$50.5$
+A1
+Accept answers in the range $50.4$ to $50.5$.",answers/maths/maths_0193.png
+maths_0194,maths_12,maths,hw,5,1,1,1.0,"The diagram shows a right pyramid, $VABCD$, with a square base $ABCD$. The vertex $V$ is directly above the centre of the base.
+
+The side length of the square base is 10 cm.
+The perpendicular height of the pyramid is 15 cm.
+
+Work out the size of the angle between the sloping edges $VA$ and $VC$.
+
+Give your answer correct to 1 decimal place.","$AC^2 = 10^2 + 10^2$ or $AC = \sqrt{200}$
+M1
+Correct method to find the length of the base diagonal $AC$. Accept $14.1...$
+
+$VA^2 = 15^2 + (\frac{\text{their } \sqrt{200}}{2})^2$ or $VA^2 = 225 + 50$
+M1
+Correct method to find the square of the slant edge length, $VA^2$. Let $M$ be centre of base, this is $VM^2 + AM^2$.
+
+$VA = \sqrt{275}$ or $16.58...$
+A1
+Correct slant edge length. May be implied by subsequent working.
+
+$\cos(AVC) = \frac{275 + 275 - 200}{2 \times 275}$
+M1
+Correct substitution into the Cosine Rule. Accept use of their values for $VA^2$ and $AC^2$. $VA=VC$.
+
+$50.5$
+A1
+Accept answers in the range $50.4$ to $50.5$.",answers/maths/maths_0194.png
+maths_0195,maths_12,maths,hw,5,5,5,5.0,"The diagram shows a right pyramid, $VABCD$, with a square base $ABCD$. The vertex $V$ is directly above the centre of the base.
+
+The side length of the square base is 10 cm.
+The perpendicular height of the pyramid is 15 cm.
+
+Work out the size of the angle between the sloping edges $VA$ and $VC$.
+
+Give your answer correct to 1 decimal place.","$AC^2 = 10^2 + 10^2$ or $AC = \sqrt{200}$
+M1
+Correct method to find the length of the base diagonal $AC$. Accept $14.1...$
+
+$VA^2 = 15^2 + (\frac{\text{their } \sqrt{200}}{2})^2$ or $VA^2 = 225 + 50$
+M1
+Correct method to find the square of the slant edge length, $VA^2$. Let $M$ be centre of base, this is $VM^2 + AM^2$.
+
+$VA = \sqrt{275}$ or $16.58...$
+A1
+Correct slant edge length. May be implied by subsequent working.
+
+$\cos(AVC) = \frac{275 + 275 - 200}{2 \times 275}$
+M1
+Correct substitution into the Cosine Rule. Accept use of their values for $VA^2$ and $AC^2$. $VA=VC$.
+
+$50.5$
+A1
+Accept answers in the range $50.4$ to $50.5$.",answers/maths/maths_0195.png
+maths_0196,maths_12,maths,hw,5,1,1,1.0,"The diagram shows a right pyramid, $VABCD$, with a square base $ABCD$. The vertex $V$ is directly above the centre of the base.
+
+The side length of the square base is 10 cm.
+The perpendicular height of the pyramid is 15 cm.
+
+Work out the size of the angle between the sloping edges $VA$ and $VC$.
+
+Give your answer correct to 1 decimal place.","$AC^2 = 10^2 + 10^2$ or $AC = \sqrt{200}$
+M1
+Correct method to find the length of the base diagonal $AC$. Accept $14.1...$
+
+$VA^2 = 15^2 + (\frac{\text{their } \sqrt{200}}{2})^2$ or $VA^2 = 225 + 50$
+M1
+Correct method to find the square of the slant edge length, $VA^2$. Let $M$ be centre of base, this is $VM^2 + AM^2$.
+
+$VA = \sqrt{275}$ or $16.58...$
+A1
+Correct slant edge length. May be implied by subsequent working.
+
+$\cos(AVC) = \frac{275 + 275 - 200}{2 \times 275}$
+M1
+Correct substitution into the Cosine Rule. Accept use of their values for $VA^2$ and $AC^2$. $VA=VC$.
+
+$50.5$
+A1
+Accept answers in the range $50.4$ to $50.5$.",answers/maths/maths_0196.png
+maths_0197,maths_12,maths,hw,5,5,5,5.0,"The diagram shows a right pyramid, $VABCD$, with a square base $ABCD$. The vertex $V$ is directly above the centre of the base.
+
+The side length of the square base is 10 cm.
+The perpendicular height of the pyramid is 15 cm.
+
+Work out the size of the angle between the sloping edges $VA$ and $VC$.
+
+Give your answer correct to 1 decimal place.","$AC^2 = 10^2 + 10^2$ or $AC = \sqrt{200}$
+M1
+Correct method to find the length of the base diagonal $AC$. Accept $14.1...$
+
+$VA^2 = 15^2 + (\frac{\text{their } \sqrt{200}}{2})^2$ or $VA^2 = 225 + 50$
+M1
+Correct method to find the square of the slant edge length, $VA^2$. Let $M$ be centre of base, this is $VM^2 + AM^2$.
+
+$VA = \sqrt{275}$ or $16.58...$
+A1
+Correct slant edge length. May be implied by subsequent working.
+
+$\cos(AVC) = \frac{275 + 275 - 200}{2 \times 275}$
+M1
+Correct substitution into the Cosine Rule. Accept use of their values for $VA^2$ and $AC^2$. $VA=VC$.
+
+$50.5$
+A1
+Accept answers in the range $50.4$ to $50.5$.",answers/maths/maths_0197.png
+maths_0198,maths_12,maths,hw,5,4,5,4.5,"The diagram shows a right pyramid, $VABCD$, with a square base $ABCD$. The vertex $V$ is directly above the centre of the base.
+
+The side length of the square base is 10 cm.
+The perpendicular height of the pyramid is 15 cm.
+
+Work out the size of the angle between the sloping edges $VA$ and $VC$.
+
+Give your answer correct to 1 decimal place.","$AC^2 = 10^2 + 10^2$ or $AC = \sqrt{200}$
+M1
+Correct method to find the length of the base diagonal $AC$. Accept $14.1...$
+
+$VA^2 = 15^2 + (\frac{\text{their } \sqrt{200}}{2})^2$ or $VA^2 = 225 + 50$
+M1
+Correct method to find the square of the slant edge length, $VA^2$. Let $M$ be centre of base, this is $VM^2 + AM^2$.
+
+$VA = \sqrt{275}$ or $16.58...$
+A1
+Correct slant edge length. May be implied by subsequent working.
+
+$\cos(AVC) = \frac{275 + 275 - 200}{2 \times 275}$
+M1
+Correct substitution into the Cosine Rule. Accept use of their values for $VA^2$ and $AC^2$. $VA=VC$.
+
+$50.5$
+A1
+Accept answers in the range $50.4$ to $50.5$.",answers/maths/maths_0198.png
+maths_0199,maths_12,maths,hw,5,4,5,4.5,"The diagram shows a right pyramid, $VABCD$, with a square base $ABCD$. The vertex $V$ is directly above the centre of the base.
+
+The side length of the square base is 10 cm.
+The perpendicular height of the pyramid is 15 cm.
+
+Work out the size of the angle between the sloping edges $VA$ and $VC$.
+
+Give your answer correct to 1 decimal place.","$AC^2 = 10^2 + 10^2$ or $AC = \sqrt{200}$
+M1
+Correct method to find the length of the base diagonal $AC$. Accept $14.1...$
+
+$VA^2 = 15^2 + (\frac{\text{their } \sqrt{200}}{2})^2$ or $VA^2 = 225 + 50$
+M1
+Correct method to find the square of the slant edge length, $VA^2$. Let $M$ be centre of base, this is $VM^2 + AM^2$.
+
+$VA = \sqrt{275}$ or $16.58...$
+A1
+Correct slant edge length. May be implied by subsequent working.
+
+$\cos(AVC) = \frac{275 + 275 - 200}{2 \times 275}$
+M1
+Correct substitution into the Cosine Rule. Accept use of their values for $VA^2$ and $AC^2$. $VA=VC$.
+
+$50.5$
+A1
+Accept answers in the range $50.4$ to $50.5$.",answers/maths/maths_0199.png
+maths_0200,maths_12,maths,hw,5,5,5,5.0,"The diagram shows a right pyramid, $VABCD$, with a square base $ABCD$. The vertex $V$ is directly above the centre of the base.
+
+The side length of the square base is 10 cm.
+The perpendicular height of the pyramid is 15 cm.
+
+Work out the size of the angle between the sloping edges $VA$ and $VC$.
+
+Give your answer correct to 1 decimal place.","$AC^2 = 10^2 + 10^2$ or $AC = \sqrt{200}$
+M1
+Correct method to find the length of the base diagonal $AC$. Accept $14.1...$
+
+$VA^2 = 15^2 + (\frac{\text{their } \sqrt{200}}{2})^2$ or $VA^2 = 225 + 50$
+M1
+Correct method to find the square of the slant edge length, $VA^2$. Let $M$ be centre of base, this is $VM^2 + AM^2$.
+
+$VA = \sqrt{275}$ or $16.58...$
+A1
+Correct slant edge length. May be implied by subsequent working.
+
+$\cos(AVC) = \frac{275 + 275 - 200}{2 \times 275}$
+M1
+Correct substitution into the Cosine Rule. Accept use of their values for $VA^2$ and $AC^2$. $VA=VC$.
+
+$50.5$
+A1
+Accept answers in the range $50.4$ to $50.5$.",answers/maths/maths_0200.png
+maths_0201,maths_05,maths,hw,2,1,1,1.0,"The height, $h$ metres, of a stone thrown from the top of a cliff is given by the formula
+
+$$h = 40 + 8t - t^2$$
+
+where $t$ is the time in seconds after it is thrown.
+
+
+Find the values of $A$ and $B$ such that $40 + 8t - t^2 = A - (t - B)^2$.","M1 for a correct first step in the process, e.g. $-(t^2 - 8t)$ or sight of $(t - 4)^2$.
+
+A1 for $A = 56$ and $B = 4$.
+",answers/maths/maths_0201.png
+maths_0202,maths_05,maths,hw,2,1,2,1.5,"The height, $h$ metres, of a stone thrown from the top of a cliff is given by the formula
+
+$$h = 40 + 8t - t^2$$
+
+where $t$ is the time in seconds after it is thrown.
+
+
+Find the values of $A$ and $B$ such that $40 + 8t - t^2 = A - (t - B)^2$.","M1 for a correct first step in the process, e.g. $-(t^2 - 8t)$ or sight of $(t - 4)^2$.
+
+A1 for $A = 56$ and $B = 4$.
+",answers/maths/maths_0202.png
+maths_0203,maths_05,maths,hw,2,1,2,1.5,"The height, $h$ metres, of a stone thrown from the top of a cliff is given by the formula
+
+$$h = 40 + 8t - t^2$$
+
+where $t$ is the time in seconds after it is thrown.
+
+
+Find the values of $A$ and $B$ such that $40 + 8t - t^2 = A - (t - B)^2$.","M1 for a correct first step in the process, e.g. $-(t^2 - 8t)$ or sight of $(t - 4)^2$.
+
+A1 for $A = 56$ and $B = 4$.
+",answers/maths/maths_0203.png
+maths_0204,maths_05,maths,hw,2,1,1,1.0,"The height, $h$ metres, of a stone thrown from the top of a cliff is given by the formula
+
+$$h = 40 + 8t - t^2$$
+
+where $t$ is the time in seconds after it is thrown.
+
+
+Find the values of $A$ and $B$ such that $40 + 8t - t^2 = A - (t - B)^2$.","M1 for a correct first step in the process, e.g. $-(t^2 - 8t)$ or sight of $(t - 4)^2$.
+
+A1 for $A = 56$ and $B = 4$.
+",answers/maths/maths_0204.png
+maths_0205,maths_05,maths,hw,2,0,0,0.0,"The height, $h$ metres, of a stone thrown from the top of a cliff is given by the formula
+
+$$h = 40 + 8t - t^2$$
+
+where $t$ is the time in seconds after it is thrown.
+
+
+Find the values of $A$ and $B$ such that $40 + 8t - t^2 = A - (t - B)^2$.","M1 for a correct first step in the process, e.g. $-(t^2 - 8t)$ or sight of $(t - 4)^2$.
+
+A1 for $A = 56$ and $B = 4$.
+",answers/maths/maths_0205.png
+maths_0206,maths_05,maths,hw,2,1,1,1.0,"The height, $h$ metres, of a stone thrown from the top of a cliff is given by the formula
+
+$$h = 40 + 8t - t^2$$
+
+where $t$ is the time in seconds after it is thrown.
+
+
+Find the values of $A$ and $B$ such that $40 + 8t - t^2 = A - (t - B)^2$.","M1 for a correct first step in the process, e.g. $-(t^2 - 8t)$ or sight of $(t - 4)^2$.
+
+A1 for $A = 56$ and $B = 4$.
+",answers/maths/maths_0206.png
+maths_0207,maths_05,maths,hw,2,1,0,0.5,"The height, $h$ metres, of a stone thrown from the top of a cliff is given by the formula
+
+$$h = 40 + 8t - t^2$$
+
+where $t$ is the time in seconds after it is thrown.
+
+
+Find the values of $A$ and $B$ such that $40 + 8t - t^2 = A - (t - B)^2$.","M1 for a correct first step in the process, e.g. $-(t^2 - 8t)$ or sight of $(t - 4)^2$.
+
+A1 for $A = 56$ and $B = 4$.
+",answers/maths/maths_0207.png
+maths_0208,maths_05,maths,hw,2,0,0,0.0,"The height, $h$ metres, of a stone thrown from the top of a cliff is given by the formula
+
+$$h = 40 + 8t - t^2$$
+
+where $t$ is the time in seconds after it is thrown.
+
+
+Find the values of $A$ and $B$ such that $40 + 8t - t^2 = A - (t - B)^2$.","M1 for a correct first step in the process, e.g. $-(t^2 - 8t)$ or sight of $(t - 4)^2$.
+
+A1 for $A = 56$ and $B = 4$.
+",answers/maths/maths_0208.png
+maths_0209,maths_05,maths,hw,2,0,0,0.0,"The height, $h$ metres, of a stone thrown from the top of a cliff is given by the formula
+
+$$h = 40 + 8t - t^2$$
+
+where $t$ is the time in seconds after it is thrown.
+
+
+Find the values of $A$ and $B$ such that $40 + 8t - t^2 = A - (t - B)^2$.","M1 for a correct first step in the process, e.g. $-(t^2 - 8t)$ or sight of $(t - 4)^2$.
+
+A1 for $A = 56$ and $B = 4$.
+",answers/maths/maths_0209.png
+maths_0210,maths_05,maths,hw,2,1,2,1.5,"The height, $h$ metres, of a stone thrown from the top of a cliff is given by the formula
+
+$$h = 40 + 8t - t^2$$
+
+where $t$ is the time in seconds after it is thrown.
+
+
+Find the values of $A$ and $B$ such that $40 + 8t - t^2 = A - (t - B)^2$.","M1 for a correct first step in the process, e.g. $-(t^2 - 8t)$ or sight of $(t - 4)^2$.
+
+A1 for $A = 56$ and $B = 4$.
+",answers/maths/maths_0210.png
+maths_0211,maths_05,maths,hw,2,0,0,0.0,"The height, $h$ metres, of a stone thrown from the top of a cliff is given by the formula
+
+$$h = 40 + 8t - t^2$$
+
+where $t$ is the time in seconds after it is thrown.
+
+
+Find the values of $A$ and $B$ such that $40 + 8t - t^2 = A - (t - B)^2$.","M1 for a correct first step in the process, e.g. $-(t^2 - 8t)$ or sight of $(t - 4)^2$.
+
+A1 for $A = 56$ and $B = 4$.
+",answers/maths/maths_0211.png
+maths_0212,maths_05,maths,hw,2,0,0,0.0,"The height, $h$ metres, of a stone thrown from the top of a cliff is given by the formula
+
+$$h = 40 + 8t - t^2$$
+
+where $t$ is the time in seconds after it is thrown.
+
+
+Find the values of $A$ and $B$ such that $40 + 8t - t^2 = A - (t - B)^2$.","M1 for a correct first step in the process, e.g. $-(t^2 - 8t)$ or sight of $(t - 4)^2$.
+
+A1 for $A = 56$ and $B = 4$.
+",answers/maths/maths_0212.png
+maths_0213,maths_05,maths,hw,2,1,1,1.0,"The height, $h$ metres, of a stone thrown from the top of a cliff is given by the formula
+
+$$h = 40 + 8t - t^2$$
+
+where $t$ is the time in seconds after it is thrown.
+
+
+Find the values of $A$ and $B$ such that $40 + 8t - t^2 = A - (t - B)^2$.","M1 for a correct first step in the process, e.g. $-(t^2 - 8t)$ or sight of $(t - 4)^2$.
+
+A1 for $A = 56$ and $B = 4$.
+",answers/maths/maths_0213.png
+maths_0214,maths_05,maths,hw,2,2,2,2.0,"The height, $h$ metres, of a stone thrown from the top of a cliff is given by the formula
+
+$$h = 40 + 8t - t^2$$
+
+where $t$ is the time in seconds after it is thrown.
+
+
+Find the values of $A$ and $B$ such that $40 + 8t - t^2 = A - (t - B)^2$.","M1 for a correct first step in the process, e.g. $-(t^2 - 8t)$ or sight of $(t - 4)^2$.
+
+A1 for $A = 56$ and $B = 4$.
+",answers/maths/maths_0214.png
+maths_0215,maths_05,maths,hw,2,1,1,1.0,"The height, $h$ metres, of a stone thrown from the top of a cliff is given by the formula
+
+$$h = 40 + 8t - t^2$$
+
+where $t$ is the time in seconds after it is thrown.
+
+
+Find the values of $A$ and $B$ such that $40 + 8t - t^2 = A - (t - B)^2$.","M1 for a correct first step in the process, e.g. $-(t^2 - 8t)$ or sight of $(t - 4)^2$.
+
+A1 for $A = 56$ and $B = 4$.
+",answers/maths/maths_0215.png
+maths_0216,maths_05,maths,hw,2,1,1,1.0,"The height, $h$ metres, of a stone thrown from the top of a cliff is given by the formula
+
+$$h = 40 + 8t - t^2$$
+
+where $t$ is the time in seconds after it is thrown.
+
+
+Find the values of $A$ and $B$ such that $40 + 8t - t^2 = A - (t - B)^2$.","M1 for a correct first step in the process, e.g. $-(t^2 - 8t)$ or sight of $(t - 4)^2$.
+
+A1 for $A = 56$ and $B = 4$.
+",answers/maths/maths_0216.png
+maths_0217,maths_05,maths,hw,2,1,0,0.5,"The height, $h$ metres, of a stone thrown from the top of a cliff is given by the formula
+
+$$h = 40 + 8t - t^2$$
+
+where $t$ is the time in seconds after it is thrown.
+
+
+Find the values of $A$ and $B$ such that $40 + 8t - t^2 = A - (t - B)^2$.","M1 for a correct first step in the process, e.g. $-(t^2 - 8t)$ or sight of $(t - 4)^2$.
+
+A1 for $A = 56$ and $B = 4$.
+",answers/maths/maths_0217.png
+maths_0218,maths_05,maths,hw,2,1,1,1.0,"The height, $h$ metres, of a stone thrown from the top of a cliff is given by the formula
+
+$$h = 40 + 8t - t^2$$
+
+where $t$ is the time in seconds after it is thrown.
+
+
+Find the values of $A$ and $B$ such that $40 + 8t - t^2 = A - (t - B)^2$.","M1 for a correct first step in the process, e.g. $-(t^2 - 8t)$ or sight of $(t - 4)^2$.
+
+A1 for $A = 56$ and $B = 4$.
+",answers/maths/maths_0218.png
+maths_0219,maths_05,maths,hw,2,2,2,2.0,"The height, $h$ metres, of a stone thrown from the top of a cliff is given by the formula
+
+$$h = 40 + 8t - t^2$$
+
+where $t$ is the time in seconds after it is thrown.
+
+
+Find the values of $A$ and $B$ such that $40 + 8t - t^2 = A - (t - B)^2$.","M1 for a correct first step in the process, e.g. $-(t^2 - 8t)$ or sight of $(t - 4)^2$.
+
+A1 for $A = 56$ and $B = 4$.
+",answers/maths/maths_0219.png
+maths_0220,maths_05,maths,hw,2,2,2,2.0,"The height, $h$ metres, of a stone thrown from the top of a cliff is given by the formula
+
+$$h = 40 + 8t - t^2$$
+
+where $t$ is the time in seconds after it is thrown.
+
+
+Find the values of $A$ and $B$ such that $40 + 8t - t^2 = A - (t - B)^2$.","M1 for a correct first step in the process, e.g. $-(t^2 - 8t)$ or sight of $(t - 4)^2$.
+
+A1 for $A = 56$ and $B = 4$.
+",answers/maths/maths_0220.png
+maths_0221,maths_10,maths,hw,4,3,3,3.0,"The diagram shows a pentagon ABCDE which is used as a design for a company logo.
+
+Angle $A = 120^\circ$
+
+Angle $B$ : Angle $C$ : Angle $D = 2 : 3 : 5$
+
+Angle $E$ = Angle $B$
+
+
+Work out the difference, in degrees, between the size of the largest angle and the size of the smallest angle in the pentagon.","1 mark for $(5 - 2) \times 180$ or 540 seen or implied.
+
+1 mark for setting up a correct method to find the sum of the remaining angles and divide by the total number of parts, e.g., $(540 - 120) \div (2 + 3 + 5 + 2)$ or $12x = 420$.
+
+1 mark for correctly calculating the size of the largest angle (175) and the smallest angle (70).
+
+1 mark for the correct final answer of 105.
+
+Alternative marking: A correct answer of 105 with working implies all 4 marks.
+",answers/maths/maths_0221.png
+maths_0222,maths_10,maths,hw,4,4,4,4.0,"The diagram shows a pentagon ABCDE which is used as a design for a company logo.
+
+Angle $A = 120^\circ$
+
+Angle $B$ : Angle $C$ : Angle $D = 2 : 3 : 5$
+
+Angle $E$ = Angle $B$
+
+
+Work out the difference, in degrees, between the size of the largest angle and the size of the smallest angle in the pentagon.","1 mark for $(5 - 2) \times 180$ or 540 seen or implied.
+
+1 mark for setting up a correct method to find the sum of the remaining angles and divide by the total number of parts, e.g., $(540 - 120) \div (2 + 3 + 5 + 2)$ or $12x = 420$.
+
+1 mark for correctly calculating the size of the largest angle (175) and the smallest angle (70).
+
+1 mark for the correct final answer of 105.
+
+Alternative marking: A correct answer of 105 with working implies all 4 marks.
+",answers/maths/maths_0222.png
+maths_0223,maths_10,maths,hw,4,0,0,0.0,"The diagram shows a pentagon ABCDE which is used as a design for a company logo.
+
+Angle $A = 120^\circ$
+
+Angle $B$ : Angle $C$ : Angle $D = 2 : 3 : 5$
+
+Angle $E$ = Angle $B$
+
+
+Work out the difference, in degrees, between the size of the largest angle and the size of the smallest angle in the pentagon.","1 mark for $(5 - 2) \times 180$ or 540 seen or implied.
+
+1 mark for setting up a correct method to find the sum of the remaining angles and divide by the total number of parts, e.g., $(540 - 120) \div (2 + 3 + 5 + 2)$ or $12x = 420$.
+
+1 mark for correctly calculating the size of the largest angle (175) and the smallest angle (70).
+
+1 mark for the correct final answer of 105.
+
+Alternative marking: A correct answer of 105 with working implies all 4 marks.
+",answers/maths/maths_0223.png
+maths_0224,maths_10,maths,hw,4,1,1,1.0,"The diagram shows a pentagon ABCDE which is used as a design for a company logo.
+
+Angle $A = 120^\circ$
+
+Angle $B$ : Angle $C$ : Angle $D = 2 : 3 : 5$
+
+Angle $E$ = Angle $B$
+
+
+Work out the difference, in degrees, between the size of the largest angle and the size of the smallest angle in the pentagon.","1 mark for $(5 - 2) \times 180$ or 540 seen or implied.
+
+1 mark for setting up a correct method to find the sum of the remaining angles and divide by the total number of parts, e.g., $(540 - 120) \div (2 + 3 + 5 + 2)$ or $12x = 420$.
+
+1 mark for correctly calculating the size of the largest angle (175) and the smallest angle (70).
+
+1 mark for the correct final answer of 105.
+
+Alternative marking: A correct answer of 105 with working implies all 4 marks.
+",answers/maths/maths_0224.png
+maths_0225,maths_10,maths,hw,4,3,2,2.5,"The diagram shows a pentagon ABCDE which is used as a design for a company logo.
+
+Angle $A = 120^\circ$
+
+Angle $B$ : Angle $C$ : Angle $D = 2 : 3 : 5$
+
+Angle $E$ = Angle $B$
+
+
+Work out the difference, in degrees, between the size of the largest angle and the size of the smallest angle in the pentagon.","1 mark for $(5 - 2) \times 180$ or 540 seen or implied.
+
+1 mark for setting up a correct method to find the sum of the remaining angles and divide by the total number of parts, e.g., $(540 - 120) \div (2 + 3 + 5 + 2)$ or $12x = 420$.
+
+1 mark for correctly calculating the size of the largest angle (175) and the smallest angle (70).
+
+1 mark for the correct final answer of 105.
+
+Alternative marking: A correct answer of 105 with working implies all 4 marks.
+",answers/maths/maths_0225.png
+maths_0226,maths_10,maths,hw,4,4,4,4.0,"The diagram shows a pentagon ABCDE which is used as a design for a company logo.
+
+Angle $A = 120^\circ$
+
+Angle $B$ : Angle $C$ : Angle $D = 2 : 3 : 5$
+
+Angle $E$ = Angle $B$
+
+
+Work out the difference, in degrees, between the size of the largest angle and the size of the smallest angle in the pentagon.","1 mark for $(5 - 2) \times 180$ or 540 seen or implied.
+
+1 mark for setting up a correct method to find the sum of the remaining angles and divide by the total number of parts, e.g., $(540 - 120) \div (2 + 3 + 5 + 2)$ or $12x = 420$.
+
+1 mark for correctly calculating the size of the largest angle (175) and the smallest angle (70).
+
+1 mark for the correct final answer of 105.
+
+Alternative marking: A correct answer of 105 with working implies all 4 marks.
+",answers/maths/maths_0226.png
+maths_0227,maths_10,maths,hw,4,1,1,1.0,"The diagram shows a pentagon ABCDE which is used as a design for a company logo.
+
+Angle $A = 120^\circ$
+
+Angle $B$ : Angle $C$ : Angle $D = 2 : 3 : 5$
+
+Angle $E$ = Angle $B$
+
+
+Work out the difference, in degrees, between the size of the largest angle and the size of the smallest angle in the pentagon.","1 mark for $(5 - 2) \times 180$ or 540 seen or implied.
+
+1 mark for setting up a correct method to find the sum of the remaining angles and divide by the total number of parts, e.g., $(540 - 120) \div (2 + 3 + 5 + 2)$ or $12x = 420$.
+
+1 mark for correctly calculating the size of the largest angle (175) and the smallest angle (70).
+
+1 mark for the correct final answer of 105.
+
+Alternative marking: A correct answer of 105 with working implies all 4 marks.
+",answers/maths/maths_0227.png
+maths_0228,maths_10,maths,hw,4,4,4,4.0,"The diagram shows a pentagon ABCDE which is used as a design for a company logo.
+
+Angle $A = 120^\circ$
+
+Angle $B$ : Angle $C$ : Angle $D = 2 : 3 : 5$
+
+Angle $E$ = Angle $B$
+
+
+Work out the difference, in degrees, between the size of the largest angle and the size of the smallest angle in the pentagon.","1 mark for $(5 - 2) \times 180$ or 540 seen or implied.
+
+1 mark for setting up a correct method to find the sum of the remaining angles and divide by the total number of parts, e.g., $(540 - 120) \div (2 + 3 + 5 + 2)$ or $12x = 420$.
+
+1 mark for correctly calculating the size of the largest angle (175) and the smallest angle (70).
+
+1 mark for the correct final answer of 105.
+
+Alternative marking: A correct answer of 105 with working implies all 4 marks.
+",answers/maths/maths_0228.png
+maths_0229,maths_10,maths,hw,4,1,2,1.5,"The diagram shows a pentagon ABCDE which is used as a design for a company logo.
+
+Angle $A = 120^\circ$
+
+Angle $B$ : Angle $C$ : Angle $D = 2 : 3 : 5$
+
+Angle $E$ = Angle $B$
+
+
+Work out the difference, in degrees, between the size of the largest angle and the size of the smallest angle in the pentagon.","1 mark for $(5 - 2) \times 180$ or 540 seen or implied.
+
+1 mark for setting up a correct method to find the sum of the remaining angles and divide by the total number of parts, e.g., $(540 - 120) \div (2 + 3 + 5 + 2)$ or $12x = 420$.
+
+1 mark for correctly calculating the size of the largest angle (175) and the smallest angle (70).
+
+1 mark for the correct final answer of 105.
+
+Alternative marking: A correct answer of 105 with working implies all 4 marks.
+",answers/maths/maths_0229.png
+maths_0230,maths_10,maths,hw,4,0,0,0.0,"The diagram shows a pentagon ABCDE which is used as a design for a company logo.
+
+Angle $A = 120^\circ$
+
+Angle $B$ : Angle $C$ : Angle $D = 2 : 3 : 5$
+
+Angle $E$ = Angle $B$
+
+
+Work out the difference, in degrees, between the size of the largest angle and the size of the smallest angle in the pentagon.","1 mark for $(5 - 2) \times 180$ or 540 seen or implied.
+
+1 mark for setting up a correct method to find the sum of the remaining angles and divide by the total number of parts, e.g., $(540 - 120) \div (2 + 3 + 5 + 2)$ or $12x = 420$.
+
+1 mark for correctly calculating the size of the largest angle (175) and the smallest angle (70).
+
+1 mark for the correct final answer of 105.
+
+Alternative marking: A correct answer of 105 with working implies all 4 marks.
+",answers/maths/maths_0230.png
+maths_0231,maths_10,maths,hw,4,0,0,0.0,"The diagram shows a pentagon ABCDE which is used as a design for a company logo.
+
+Angle $A = 120^\circ$
+
+Angle $B$ : Angle $C$ : Angle $D = 2 : 3 : 5$
+
+Angle $E$ = Angle $B$
+
+
+Work out the difference, in degrees, between the size of the largest angle and the size of the smallest angle in the pentagon.","1 mark for $(5 - 2) \times 180$ or 540 seen or implied.
+
+1 mark for setting up a correct method to find the sum of the remaining angles and divide by the total number of parts, e.g., $(540 - 120) \div (2 + 3 + 5 + 2)$ or $12x = 420$.
+
+1 mark for correctly calculating the size of the largest angle (175) and the smallest angle (70).
+
+1 mark for the correct final answer of 105.
+
+Alternative marking: A correct answer of 105 with working implies all 4 marks.
+",answers/maths/maths_0231.png
+maths_0232,maths_10,maths,hw,4,4,4,4.0,"The diagram shows a pentagon ABCDE which is used as a design for a company logo.
+
+Angle $A = 120^\circ$
+
+Angle $B$ : Angle $C$ : Angle $D = 2 : 3 : 5$
+
+Angle $E$ = Angle $B$
+
+
+Work out the difference, in degrees, between the size of the largest angle and the size of the smallest angle in the pentagon.","1 mark for $(5 - 2) \times 180$ or 540 seen or implied.
+
+1 mark for setting up a correct method to find the sum of the remaining angles and divide by the total number of parts, e.g., $(540 - 120) \div (2 + 3 + 5 + 2)$ or $12x = 420$.
+
+1 mark for correctly calculating the size of the largest angle (175) and the smallest angle (70).
+
+1 mark for the correct final answer of 105.
+
+Alternative marking: A correct answer of 105 with working implies all 4 marks.
+",answers/maths/maths_0232.png
+maths_0233,maths_10,maths,hw,4,3,3,3.0,"The diagram shows a pentagon ABCDE which is used as a design for a company logo.
+
+Angle $A = 120^\circ$
+
+Angle $B$ : Angle $C$ : Angle $D = 2 : 3 : 5$
+
+Angle $E$ = Angle $B$
+
+
+Work out the difference, in degrees, between the size of the largest angle and the size of the smallest angle in the pentagon.","1 mark for $(5 - 2) \times 180$ or 540 seen or implied.
+
+1 mark for setting up a correct method to find the sum of the remaining angles and divide by the total number of parts, e.g., $(540 - 120) \div (2 + 3 + 5 + 2)$ or $12x = 420$.
+
+1 mark for correctly calculating the size of the largest angle (175) and the smallest angle (70).
+
+1 mark for the correct final answer of 105.
+
+Alternative marking: A correct answer of 105 with working implies all 4 marks.
+",answers/maths/maths_0233.png
+maths_0234,maths_10,maths,hw,4,1,1,1.0,"The diagram shows a pentagon ABCDE which is used as a design for a company logo.
+
+Angle $A = 120^\circ$
+
+Angle $B$ : Angle $C$ : Angle $D = 2 : 3 : 5$
+
+Angle $E$ = Angle $B$
+
+
+Work out the difference, in degrees, between the size of the largest angle and the size of the smallest angle in the pentagon.","1 mark for $(5 - 2) \times 180$ or 540 seen or implied.
+
+1 mark for setting up a correct method to find the sum of the remaining angles and divide by the total number of parts, e.g., $(540 - 120) \div (2 + 3 + 5 + 2)$ or $12x = 420$.
+
+1 mark for correctly calculating the size of the largest angle (175) and the smallest angle (70).
+
+1 mark for the correct final answer of 105.
+
+Alternative marking: A correct answer of 105 with working implies all 4 marks.
+",answers/maths/maths_0234.png
+maths_0235,maths_10,maths,hw,4,4,4,4.0,"The diagram shows a pentagon ABCDE which is used as a design for a company logo.
+
+Angle $A = 120^\circ$
+
+Angle $B$ : Angle $C$ : Angle $D = 2 : 3 : 5$
+
+Angle $E$ = Angle $B$
+
+
+Work out the difference, in degrees, between the size of the largest angle and the size of the smallest angle in the pentagon.","1 mark for $(5 - 2) \times 180$ or 540 seen or implied.
+
+1 mark for setting up a correct method to find the sum of the remaining angles and divide by the total number of parts, e.g., $(540 - 120) \div (2 + 3 + 5 + 2)$ or $12x = 420$.
+
+1 mark for correctly calculating the size of the largest angle (175) and the smallest angle (70).
+
+1 mark for the correct final answer of 105.
+
+Alternative marking: A correct answer of 105 with working implies all 4 marks.
+",answers/maths/maths_0235.png
+maths_0236,maths_10,maths,hw,4,1,1,1.0,"The diagram shows a pentagon ABCDE which is used as a design for a company logo.
+
+Angle $A = 120^\circ$
+
+Angle $B$ : Angle $C$ : Angle $D = 2 : 3 : 5$
+
+Angle $E$ = Angle $B$
+
+
+Work out the difference, in degrees, between the size of the largest angle and the size of the smallest angle in the pentagon.","1 mark for $(5 - 2) \times 180$ or 540 seen or implied.
+
+1 mark for setting up a correct method to find the sum of the remaining angles and divide by the total number of parts, e.g., $(540 - 120) \div (2 + 3 + 5 + 2)$ or $12x = 420$.
+
+1 mark for correctly calculating the size of the largest angle (175) and the smallest angle (70).
+
+1 mark for the correct final answer of 105.
+
+Alternative marking: A correct answer of 105 with working implies all 4 marks.
+",answers/maths/maths_0236.png
+maths_0237,maths_10,maths,hw,4,4,0,2.0,"The diagram shows a pentagon ABCDE which is used as a design for a company logo.
+
+Angle $A = 120^\circ$
+
+Angle $B$ : Angle $C$ : Angle $D = 2 : 3 : 5$
+
+Angle $E$ = Angle $B$
+
+
+Work out the difference, in degrees, between the size of the largest angle and the size of the smallest angle in the pentagon.","1 mark for $(5 - 2) \times 180$ or 540 seen or implied.
+
+1 mark for setting up a correct method to find the sum of the remaining angles and divide by the total number of parts, e.g., $(540 - 120) \div (2 + 3 + 5 + 2)$ or $12x = 420$.
+
+1 mark for correctly calculating the size of the largest angle (175) and the smallest angle (70).
+
+1 mark for the correct final answer of 105.
+
+Alternative marking: A correct answer of 105 with working implies all 4 marks.
+",answers/maths/maths_0237.png
+maths_0238,maths_10,maths,hw,4,0,0,0.0,"The diagram shows a pentagon ABCDE which is used as a design for a company logo.
+
+Angle $A = 120^\circ$
+
+Angle $B$ : Angle $C$ : Angle $D = 2 : 3 : 5$
+
+Angle $E$ = Angle $B$
+
+
+Work out the difference, in degrees, between the size of the largest angle and the size of the smallest angle in the pentagon.","1 mark for $(5 - 2) \times 180$ or 540 seen or implied.
+
+1 mark for setting up a correct method to find the sum of the remaining angles and divide by the total number of parts, e.g., $(540 - 120) \div (2 + 3 + 5 + 2)$ or $12x = 420$.
+
+1 mark for correctly calculating the size of the largest angle (175) and the smallest angle (70).
+
+1 mark for the correct final answer of 105.
+
+Alternative marking: A correct answer of 105 with working implies all 4 marks.
+",answers/maths/maths_0238.png
+maths_0239,maths_10,maths,hw,4,0,0,0.0,"The diagram shows a pentagon ABCDE which is used as a design for a company logo.
+
+Angle $A = 120^\circ$
+
+Angle $B$ : Angle $C$ : Angle $D = 2 : 3 : 5$
+
+Angle $E$ = Angle $B$
+
+
+Work out the difference, in degrees, between the size of the largest angle and the size of the smallest angle in the pentagon.","1 mark for $(5 - 2) \times 180$ or 540 seen or implied.
+
+1 mark for setting up a correct method to find the sum of the remaining angles and divide by the total number of parts, e.g., $(540 - 120) \div (2 + 3 + 5 + 2)$ or $12x = 420$.
+
+1 mark for correctly calculating the size of the largest angle (175) and the smallest angle (70).
+
+1 mark for the correct final answer of 105.
+
+Alternative marking: A correct answer of 105 with working implies all 4 marks.
+",answers/maths/maths_0239.png
+maths_0240,maths_10,maths,hw,4,1,1,1.0,"The diagram shows a pentagon ABCDE which is used as a design for a company logo.
+
+Angle $A = 120^\circ$
+
+Angle $B$ : Angle $C$ : Angle $D = 2 : 3 : 5$
+
+Angle $E$ = Angle $B$
+
+
+Work out the difference, in degrees, between the size of the largest angle and the size of the smallest angle in the pentagon.","1 mark for $(5 - 2) \times 180$ or 540 seen or implied.
+
+1 mark for setting up a correct method to find the sum of the remaining angles and divide by the total number of parts, e.g., $(540 - 120) \div (2 + 3 + 5 + 2)$ or $12x = 420$.
+
+1 mark for correctly calculating the size of the largest angle (175) and the smallest angle (70).
+
+1 mark for the correct final answer of 105.
+
+Alternative marking: A correct answer of 105 with working implies all 4 marks.
+",answers/maths/maths_0240.png

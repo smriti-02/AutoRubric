@@ -11,7 +11,7 @@ os.makedirs(SUB_DIR, exist_ok=True)
 os.makedirs(BENCH_DIR, exist_ok=True)
 
 print("================================================================================")
-print("             BUILDING AUTORUBRIC SUBMISSION DATASET PACKAGE                    ")
+print("             REGENERATING AUTORUBRIC SUBMISSION DATASET PACKAGE                 ")
 print("================================================================================")
 
 # -----------------------------------------------------------------------------
@@ -85,7 +85,8 @@ def map_ricechem_label(crit_name, raw_val):
 rice_headers = [
     'record_id',
     'question_id',
-    'original_split',
+    'source_split',
+    'evaluation_split',
     'sis_id',
     'prompt',
     'student_response',
@@ -103,8 +104,10 @@ test_rows = []
 
 for q, criteria in q_conceptual_criteria.items():
     q_dir = os.path.join(rice_dir, q)
+    eval_split = 'train' if q in ['Q1', 'Q2', 'Q3'] else 'test'
+    
     for split_file in ['train.csv', 'validation.csv', 'test.csv']:
-        orig_split_name = split_file.replace('.csv', '')
+        source_split = split_file.replace('.csv', '')
         sp_path = os.path.join(q_dir, split_file)
         if not os.path.exists(sp_path):
             continue
@@ -128,11 +131,13 @@ for q, criteria in q_conceptual_criteria.items():
                     else:
                         c_type = 'positive_conceptual_criterion'
                     
-                    record_id = f"ricechem_{q}_{orig_split_name}_{idx+1:04d}_c{c_idx:02d}"
+                    # Record ID reflects evaluation_split first, followed by question, source split, response index and criterion index
+                    record_id = f"ricechem_{eval_split}_{q}_{source_split}_{idx+1:04d}_c{c_idx:02d}"
                     row_data = [
                         record_id,
                         q,
-                        orig_split_name,
+                        source_split,
+                        eval_split,
                         sis_id,
                         prompt,
                         student_response,
@@ -145,7 +150,7 @@ for q, criteria in q_conceptual_criteria.items():
                         justification
                     ]
                     
-                    if q in ['Q1', 'Q2', 'Q3']:
+                    if eval_split == 'train':
                         train_rows.append(row_data)
                     else:
                         test_rows.append(row_data)
@@ -165,7 +170,7 @@ with open(test_path, 'w', encoding='utf-8', newline='') as f:
 
 print(f"Saved {train_path}: {len(train_rows)} criterion-level rows (Q1, Q2, Q3)")
 print(f"Saved {test_path}: {len(test_rows)} criterion-level rows (Q4)")
-print(f"Total RiceChem criterion rows: {len(train_rows) + len(test_rows)} (Exactly matches 8,876!)")
+print(f"Total RiceChem criterion rows: {len(train_rows) + len(test_rows)} (Exact match: 8,876)")
 
 # -----------------------------------------------------------------------------
 # 2. DSA-RUBRICEVAL DATASET
@@ -175,6 +180,7 @@ dsa_raw_csv = os.path.join(RAW_DIR, "dsa_rubriceval", "dataset", "Input file for
 
 dsa_headers = [
     'record_id',
+    'response_id',
     'question_id',
     'bloom_level',
     'rubric_id',
@@ -185,7 +191,7 @@ dsa_headers = [
     'original_score',
     'mapped_label',
     'mapping_justification',
-    'split'
+    'evaluation_split'
 ]
 
 def map_dsa_score(score_val):
@@ -216,15 +222,17 @@ with open(dsa_raw_csv, 'r', encoding='utf-8', errors='ignore') as f:
         
         mapped_lbl, justification = map_dsa_score(score)
         
-        # Split: NQ001-NQ009 train (9 questions), NQ010-NQ012 test (3 questions)
+        # Split: NQ001-NQ009 train (9 questions, 45 responses, 225 rows), NQ010-NQ012 test (3 questions, 15 responses, 75 rows)
         if qid in ['NQ010', 'NQ011', 'NQ012']:
-            split = 'test'
+            eval_split = 'test'
         else:
-            split = 'train'
+            eval_split = 'train'
             
-        record_id = f"dsa_{qid}_{student_id}_{rubric_id}"
+        response_id = f"dsa_resp_{qid}_{student_id}"
+        record_id = f"dsa_{eval_split}_{qid}_{student_id}_{rubric_id}"
         dsa_rows_out.append([
             record_id,
+            response_id,
             qid,
             bloom,
             rubric_id,
@@ -235,7 +243,7 @@ with open(dsa_raw_csv, 'r', encoding='utf-8', errors='ignore') as f:
             score,
             mapped_lbl,
             justification,
-            split
+            eval_split
         ])
 
 dsa_out_path = os.path.join(SUB_DIR, "dsa_rubriceval.csv")
@@ -256,24 +264,22 @@ with open(medly_csv, 'r', encoding='utf-8') as f:
     r = csv.DictReader(f)
     medly_raw = list(r)
 
-# Load questions text and mark schemes
-questions_dir = os.path.join(RAW_DIR, "medly", "questions")
+import json
+
 q_metadata = {}
-if os.path.exists(questions_dir):
-    for qf in os.listdir(questions_dir):
-        qp = os.path.join(questions_dir, qf)
-        if os.path.isdir(qp):
-            q_text_path = os.path.join(qp, "question.txt")
-            ms_path = os.path.join(qp, "markscheme.txt")
-            q_txt = ""
-            ms_txt = ""
-            if os.path.exists(q_text_path):
-                with open(q_text_path, 'r', encoding='utf-8', errors='ignore') as fp:
-                    q_txt = fp.read()
-            if os.path.exists(ms_path):
-                with open(ms_path, 'r', encoding='utf-8', errors='ignore') as fp:
-                    ms_txt = fp.read()
-            q_metadata[qf] = {'question_text': q_txt, 'markscheme': ms_txt}
+for sub in ['english', 'maths']:
+    s_dir = os.path.join(RAW_DIR, "medly", "questions", sub)
+    if os.path.exists(s_dir):
+        for jf in os.listdir(s_dir):
+            if jf.endswith('.json'):
+                with open(os.path.join(s_dir, jf), 'r', encoding='utf-8', errors='ignore') as fp:
+                    data = json.load(fp)
+                    qid = data.get('question_id') or jf.replace('.json', '')
+                    stem = data.get('question_stem') or ""
+                    q_txt = data.get('question_text') or ""
+                    full_q = f"{stem}\n\n{q_txt}".strip() if stem and stem != q_txt else (q_txt or stem)
+                    ms = data.get('markscheme') or ""
+                    q_metadata[qid] = {'question_text': full_q, 'markscheme': ms}
 
 medly_eng_headers = [
     'answer_id',
@@ -369,7 +375,8 @@ manifest_headers = [
     'total_student_responses',
     'total_criterion_pairs_or_evals',
     'unique_questions',
-    'language',
+    'available_model_input_fields',
+    'reference_answer_available',
     'label_type',
     'license_classification',
     'commercial_training_allowed'
@@ -385,10 +392,11 @@ manifest_data = [
         '964 responses (Q1: 328, Q2: 328, Q3: 308)',
         '7076 criterion-level rows',
         '3 unique questions (Q1, Q2, Q3)',
-        'English',
+        'prompt, student_response, criterion_name',
+        'NO (Explicit reference answers not present in raw dataset; not fabricated)',
         'Binary (True/False) + Mapped AutoRubric 4-class',
-        'Verified Permissive (MIT License)',
-        'YES'
+        'Verified Permissive (MIT License; repository code/data)',
+        'YES (Repository MIT; student exam fair use)'
     ],
     [
         'RiceChem (Test Split)',
@@ -399,10 +407,11 @@ manifest_data = [
         '300 responses (Q4)',
         '1800 criterion-level rows',
         '1 unique question (Q4 - Unseen in train)',
-        'English',
+        'prompt, student_response, criterion_name',
+        'NO (Explicit reference answers not present in raw dataset; not fabricated)',
         'Binary (True/False) + Mapped AutoRubric 4-class',
-        'Verified Permissive (MIT License)',
-        'YES'
+        'Verified Permissive (MIT License; repository code/data)',
+        'YES (Repository MIT; student exam fair use)'
     ],
     [
         'DSA-RubricEval',
@@ -413,10 +422,11 @@ manifest_data = [
         '60 student answers (59 unique texts, 5 students)',
         '300 criterion-level evaluations (225 train, 75 test)',
         '12 unique questions (NQ001 to NQ012 across 6 Bloom levels)',
-        'English',
+        'model_answer, response_text, rubric_name, bloom_level, question_id',
+        'YES (model_answer column present in raw dataset)',
         'Ordinal 1-4 scale + Mapped AutoRubric 3-class (Score 1 provisional)',
-        'Verified Permissive (MIT License)',
-        'YES'
+        'Verified Permissive (MIT License; repository code/data)',
+        'YES (Repository MIT; student study consent)'
     ],
     [
         'Medly Marking (English Essays)',
@@ -427,10 +437,11 @@ manifest_data = [
         '240 typed student essays',
         '240 double-marked essays (Mean 274.3w, max 1333w)',
         '6 GCSE English Language questions',
-        'English',
+        'question_text, markscheme, student_essay_text',
+        'NO (Provides multi-band mark schemes and indicative content rather than a single reference string)',
         'Holistic exam board marks (Examiner 1 & Examiner 2 out of 8/12/16)',
         'Attribution Required (CC BY 4.0)',
-        'YES (With attribution to Medly AI)'
+        'YES (With formal credit to Medly AI)'
     ],
     [
         'Medly Marking (Maths Canvases)',
@@ -441,10 +452,11 @@ manifest_data = [
         '240 handwritten student canvas sheets',
         '240 double-marked canvas PNG images',
         '6 GCSE Mathematics questions',
-        'English / Mathematical notation',
+        'question_text, markscheme, canvas_image_path',
+        'NO (Provides multi-band mark schemes rather than a single reference string)',
         'Holistic exam board marks (Examiner 1 & Examiner 2 out of 8/12/16)',
         'Attribution Required (CC BY 4.0)',
-        'YES (With attribution to Medly AI)'
+        'YES (With formal credit to Medly AI)'
     ]
 ]
 

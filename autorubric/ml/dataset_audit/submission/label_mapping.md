@@ -90,7 +90,28 @@ Datasets assessing rhetorical writing traits (ASAP-AES, ASAP++, CSEE) were evalu
 
 ---
 
-## 5. Summary of Preserved Fields
+## 5. Input Schema & Model Inference Fields by Dataset
+
+AutoRubric strictly enforces that **no reference answers are fabricated** when they do not exist upstream:
+
+```
+========================================================================================================================
+DATASET ARTIFACT    QUESTION / PROMPT  REFERENCE ANSWER     CRITERION / RUBRIC   STUDENT RESPONSE   INFERENCE SIGNATURE
+========================================================================================================================
+RiceChem            Available (prompt) NOT AVAILABLE        Available (crit)     Available (resp)   <Prompt, Crit, Resp> -> Label
+DSA-RubricEval      Available (qid)    Available (model)    Available (rubric)   Available (resp)   <Model, Rubric, Resp> -> Score
+Medly English       Available (q_text) Multi-Band Descr.    Holistic Markscheme  Available (essay)  <Prompt, Scheme, Essay> -> Mark
+Medly Maths         Available (q_text) Multi-Band Descr.    Holistic Markscheme  Handwritten PNG    <Prompt, Scheme, Image> -> Mark
+========================================================================================================================
+```
+
+- **RiceChem Detail:** Target knowledge is defined entirely by the prompt context and criterion statement; no reference answer column exists in raw files.
+- **DSA-RubricEval Detail:** Includes expert reference solutions in `model_answer`, enabling reference-comparative evaluation.
+- **Medly Detail:** Official UK GCSE multi-band mark schemes provide indicative content rather than a single monolithic answer string.
+
+---
+
+## 6. Summary of Preserved Fields
 
 To ensure full provenance and prevent information loss, all canonical submission CSV files preserve:
 1. `original_label` / `original_score`: Verbatim raw annotation (`True`/`False` or `1`–`4`).

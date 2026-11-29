@@ -8,13 +8,13 @@
 
 ## 1. Executive Summary & Legal Policy
 
-This package contains only datasets with **verified permissive licenses** (MIT) or **clear attribution terms** (CC BY 4.0).
+This package contains only datasets with **verified permissive upstream open-source licenses** (MIT) or **clear attribution terms** (CC BY 4.0).
 
 No datasets governed by non-commercial restrictions (`NC` clauses), viral copyleft (`SA` clauses), or competition research rules (Kaggle Terms) are included in the primary training package.
 
 ### Operational Legal Categories:
-1. **Verified Permissive:** Commercial model training and SaaS deployment explicitly permitted under standard open-source licenses (MIT).
-2. **Attribution Required:** Commercial use permitted, provided conspicuous attribution and copyright notices are maintained (CC BY 4.0).
+1. **Verified Permissive Upstream (MIT):** Repository code, schema, and author annotations are licensed under the standard permissive MIT License.
+2. **Attribution Required (CC BY 4.0):** Repository contents permitted for adaptation and evaluation, provided conspicuous attribution and copyright notices are maintained.
 3. **Restricted (Excluded from Package):** Non-commercial academic research only; strictly prohibited from commercial model weights.
 
 ---
@@ -23,26 +23,45 @@ No datasets governed by non-commercial restrictions (`NC` clauses), viral copyle
 
 ```
 ========================================================================================================================
-DATASET ARTIFACT          UPSTREAM AUTHOR / REPOSITORY                 DECLARED LICENSE    COMMERCIAL TRAINING CLEARED?
+DATASET ARTIFACT          UPSTREAM AUTHOR / REPOSITORY                 DECLARED LICENSE    COMMERCIAL STATUS & CAVEATS
 ========================================================================================================================
-ricechem_train.csv        Sonkar et al. (Rice Univ / Baraniuk Lab)      MIT License         YES (Verified Permissive)
-ricechem_test.csv         Sonkar et al. (Rice Univ / Baraniuk Lab)      MIT License         YES (Verified Permissive)
-dsa_rubriceval.csv        Sheikh et al. (GitHub: javedkhansheikh)      MIT License         YES (Verified Permissive)
-medly_english_benchmark   Medly AI (Fox et al., 2026)                  CC BY 4.0           YES (Attribution Required)
-medly_maths_benchmark     Medly AI (Fox et al., 2026)                  CC BY 4.0           YES (Attribution Required)
+ricechem_train.csv        Sonkar et al. (Rice Univ / Baraniuk Lab)      MIT License         PERMISSIVE REPO; Subject to student IP notice
+ricechem_test.csv         Sonkar et al. (Rice Univ / Baraniuk Lab)      MIT License         PERMISSIVE REPO; Subject to student IP notice
+dsa_rubriceval.csv        Sheikh et al. (GitHub: javedkhansheikh)      MIT License         PERMISSIVE REPO; Subject to student IP notice
+medly_english_benchmark   Medly AI (Fox et al., 2026)                  CC BY 4.0           ATTRIBUTION REQUIRED; Independent eval only
+medly_maths_benchmark     Medly AI (Fox et al., 2026)                  CC BY 4.0           ATTRIBUTION REQUIRED; Independent eval only
 ========================================================================================================================
 ```
 
 ---
 
-## 3. Detailed Legal Evidence & Terms by Dataset
+## 3. Critical Legal Caveat: Student-Submitted Content & Unverified Rights
+
+> [!WARNING]
+> **Important Legal Boundary: Do Not Assume Blanket Clearance from Repository Licenses**  
+> While the upstream software code, data schemas, and researcher-created rubric annotations are licensed under permissive open-source licenses (MIT or CC BY 4.0), the verbatim student answers embedded within these datasets originated from student test-takers in university and secondary school courses.
+>
+> A repository owner placing an MIT `LICENSE` file on a GitHub repository does **not** automatically extinguish student copyright or constitute an express commercial assignment of third-party student intellectual property.
+
+### Rights Not Independently Verified:
+1. **Individual Student Copyright Assignment:** Upstream publications (Sonkar et al., 2024; Sheikh et al., 2025) do not provide explicit documentation of individual copyright transfer or commercial sub-licensing waivers signed by student test-takers.
+2. **Institutional Data Use Scope:** While student responses were fully anonymized (stripping PII to comply with FERPA in the US and GDPR in the UK/EU) under academic Institutional Review Board (IRB) approvals, those approvals typically cover educational research purposes.
+3. **Fair Use vs. Commercial SaaS Deployment:** Fine-tuning an ML model on publicly released academic text corpora generally falls under computational research fair use (e.g. *Authors Guild v. Google*), but deploying model weights into a for-profit commercial SaaS product may carry latent copyright risks if challenged.
+
+### Practical Engineering Recommendation:
+- Use RiceChem and DSA-RubricEval for initial prototype development, benchmark baselines, architecture validation, and research publications.
+- Prior to commercial production deployment, AutoRubric should conduct a formal IP clearance review and transition primary production training to proprietary, explicitly licensed student submissions collected with full commercial release terms.
 
 ---
 
-### 3.1 RiceChem (Primary Training Dataset)
+## 4. Detailed Legal Evidence & Terms by Dataset
+
+---
+
+### 4.1 RiceChem (Primary Training Dataset)
 
 - **Artifacts:** `ricechem_train.csv`, `ricechem_test.csv`
-- **License:** **MIT License**
+- **Upstream License:** **MIT License**
 - **Copyright Owner:** University of North Carolina at Charlotte (NLP@UNT) / Rice University (Sonkar, Ni, Tran Lu, Kincaid, Hutchinson, Baraniuk, 2024).
 - **Verification Evidence:**
   - In `autorubric/ml/dataset_audit/raw_data/rice_chem/D_Rice_Chem.py`:
@@ -52,16 +71,17 @@ medly_maths_benchmark     Medly AI (Fox et al., 2026)                  CC BY 4.0
     license=_LICENSE,
     ```
   - Original author repository: `https://github.com/luffycodes/Automated-Long-Answer-Grading` (`LICENSE`: MIT).
-- **Commercial Permissibility:** **YES**. The MIT License grants unrestricted rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the software and data. Models fine-tuned on RiceChem can be deployed into commercial production without licensing encumbrance.
+- **Upstream Permissibility:** The MIT License grants unrestricted rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the software and data.
+- **Unverified Rights:** Student exam authorship rights were not individually documented upstream; production deployment requires standard institutional IP review.
 - **Mandatory Attribution Notice:**
   > *"This product incorporates data from RiceChem, developed by Sonkar et al. (Rice University, 2024), licensed under the MIT License."*
 
 ---
 
-### 3.2 DSA-RubricEval (Secondary Training Dataset)
+### 4.2 DSA-RubricEval (Secondary Training Dataset)
 
 - **Artifact:** `dsa_rubriceval.csv`
-- **License:** **MIT License**
+- **Upstream License:** **MIT License**
 - **Copyright Owner:** Javed Khan Sheikh et al. (2025/2026).
 - **Verification Evidence:**
   - In `autorubric/ml/dataset_audit/raw_data/dsa_rubriceval/LICENSE`:
@@ -71,26 +91,27 @@ medly_maths_benchmark     Medly AI (Fox et al., 2026)                  CC BY 4.0
     ...
     Permission is hereby granted, free of charge, to any person obtaining a copy...
     ```
-- **Commercial Permissibility:** **YES**. Permissive open-source license authorizing academic and commercial use, model fine-tuning, and modification.
+- **Upstream Permissibility:** Permissive open-source license authorizing use, model fine-tuning, and modification.
+- **Unverified Rights:** Study cohort student consent details (5 students) were not independently published; commercial deployment should verify student release terms.
 - **Mandatory Attribution Notice:**
   > *"This product incorporates data from DSA-RubricEval, developed by Javed Khan Sheikh et al. (2025), licensed under the MIT License."*
 
 ---
 
-### 3.3 Medly Marking Benchmark (Independent Evaluation Benchmark)
+### 4.3 Medly Marking Benchmark (Independent Evaluation Benchmark)
 
 - **Artifacts:** `benchmarks/medly_english_benchmark.csv`, `benchmarks/medly_maths_benchmark.csv`
-- **License:** **Creative Commons Attribution 4.0 International (CC BY 4.0)**
+- **Upstream License:** **Creative Commons Attribution 4.0 International (CC BY 4.0)**
 - **Copyright Owner:** Medly AI (Fox et al., 2026).
 - **Verification Evidence:**
   - Upstream repository: `https://github.com/medlyai/medly-marking-benchmark` (`LICENSE`: CC BY 4.0).
-- **Commercial Permissibility:** **YES**. CC BY 4.0 explicitly authorizes sharing and adaptation for any purpose, including commercial applications, provided appropriate credit is given.
+- **Upstream Permissibility:** CC BY 4.0 explicitly authorizes sharing and adaptation for any purpose, including commercial applications, provided appropriate credit is given.
 - **Mandatory Attribution Notice:**
   > *"Evaluation benchmarks derived from Medly Marking Benchmark, created by Medly AI (Fox et al., 2026), available under Creative Commons Attribution 4.0 International License (CC BY 4.0)."*
 
 ---
 
-## 4. Excluded Restricted Datasets & Legal Warnings
+## 5. Excluded Restricted Datasets & Legal Warnings
 
 The following candidate datasets audited during research are **strictly excluded from this submission package** due to commercial and legal restrictions:
 

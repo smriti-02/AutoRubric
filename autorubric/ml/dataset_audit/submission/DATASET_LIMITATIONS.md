@@ -18,13 +18,18 @@ This package provides verified, leakage-resistant data for training and evaluati
 
 ### 2.1 RiceChem (Primary Training Dataset)
 
-1. **Severe Question Diversity Bottleneck (N=4 Questions):**
+1. **No Explicit Reference-Answer Field (Prompt & Criteria Only):**
+   - The raw RiceChem dataset **does not contain a reference answer column**. It provides only the exam `Prompt`, the student's response (`student_response`), and binary flags for specific `criterion_name` rubrics.
+   - *Strict Rule:* We do **not fabricate** synthetic reference answers. The model input schema for RiceChem is strictly:
+     $$\langle \text{Prompt}, \text{Rubric Criterion}, \text{Student Response} \rangle \longrightarrow \text{Credit Label}$$
+   - *Limitation:* Models trained on RiceChem learn to verify whether a student response satisfies an individual rubric criterion given a prompt, but do not learn direct reference-answer comparative alignment.
+2. **Severe Question Diversity Bottleneck (N=4 Questions):**
    - RiceChem contains **1,264 student responses**, but they are distributed across **only 4 unique chemistry exam questions** (`Q1`, `Q2`, `Q3`, `Q4`).
    - *Risk:* A model trained on a random student split easily memorizes question-specific keywords (e.g. "silicon", "Coulomb", "hybridization") rather than learning general scientific reasoning.
    - *Mitigation:* We enforced Leave-One-Question-Out (LOQO) partitioning (`ricechem_train.csv` has Q1–Q3; `ricechem_test.csv` has Q4). However, evaluating on only 1 held-out question (Q4, 300 responses, 1,800 pairs) introduces higher statistical variance.
-2. **Narrow Subject Domain:**
+3. **Narrow Subject Domain:**
    - Content is restricted to undergraduate introductory general chemistry (Coulomb's Law, ionization energy, Bohr model, valence bond hybridization). It provides no direct supervision for physics mechanics, organic synthesis, or humanities.
-3. **Imbalanced Misconception Coverage:**
+4. **Imbalanced Misconception Coverage:**
    - While RiceChem is the only public corpus with explicit misconception flags, only Q1 contains a dedicated named misconception column (`Core charge calculation error`). Misconception supervision is absent in Q2, Q3, and Q4.
 
 ---
@@ -47,13 +52,31 @@ This package provides verified, leakage-resistant data for training and evaluati
 ### 2.3 Medly Marking Benchmark (Independent Evaluation Benchmark)
 
 1. **Holistic Scores vs. Criterion-Level Granularity:**
-   - Medly provides double-marked examiner scores on an overall numerical scale (0–8, 0–12, 0–16) based on GCSE exam board level descriptors.
-   - It does **not** provide binary presence/absence flags for atomic criteria.
-   - *Role:* Medly cannot directly evaluate criterion-level predictions without an aggregation module that sums predicted criterion credits into a total score.
+   - Medly provides double-marked human examiner marks on an overall numerical scale (0–8, 0–12, 0–16) based on UK GCSE exam board multi-band level descriptors.
+   - **Cannot Directly Validate Criterion-Level Accuracy:** Medly does **not** provide sentence-level or criterion-level binary presence/absence flags. Therefore, it **cannot directly validate criterion classification accuracy (Precision, Recall, F1)**.
+   - **Separate Holistic Metrics Required:** Medly is reserved strictly for measuring how well an aggregated rubric score correlates with professional human marks, evaluated via:
+     - Quadratic Weighted Kappa (QWK)
+     - Pearson correlation ($r$)
+     - Spearman rank correlation ($\rho$)
+     - Mean Absolute Error (MAE)
+   - **Strict Training Isolation:** Medly benchmark files are isolated in `benchmarks/` and must **never** be mixed into criterion-level training data.
 2. **Multimodal Split (240 Handwritten Canvas PNGs):**
    - The 240 Mathematics records consist of handwritten student working stored as `.png` images.
    - Text-only transformer models cannot grade these without an external OCR or Vision-Language (VLM) extraction pipeline.
    - *Mitigation:* The English essays (240 typed `.txt` files) are cleanly isolated in `benchmarks/medly_english_benchmark.csv`.
+
+---
+
+### 2.4 Model Input Fields & Schema Availability by Dataset
+
+AutoRubric strictly enforces schema honesty without fabricating unavailable data fields:
+
+| Dataset | Role | Question / Context | Reference / Model Answer | Rubric / Criterion | Student Response | Model Inference Contract |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **RiceChem** | Primary Train/Test | `prompt` (Scientific context & questions) | **NOT AVAILABLE** (None in raw data; not fabricated) | `criterion_name` (27 atomic criteria) | `student_response` (Verbatim chemistry text) | $\langle \text{Prompt}, \text{Criterion}, \text{Response} \rangle \to \text{Label}$ |
+| **DSA-RubricEval** | Secondary Train/Eval | `question_id`, `bloom_level` | `model_answer` (Expert reference solution) | `rubric_name` (5 Bloom dimensions) | `response_text` (Verbatim algorithm text) | $\langle \text{Model Answer}, \text{Dimension}, \text{Response} \rangle \to \text{Score}$ |
+| **Medly English** | Independent Benchmark | `question_text` (Literary extract & task) | **Multi-Band Descriptors** (`markscheme` with indicative content) | GCSE Band descriptors (Holistic) | `student_essay_text` (Verbatim typed essay) | $\langle \text{Prompt}, \text{Markscheme}, \text{Essay} \rangle \to \text{Holistic Mark}$ |
+| **Medly Maths** | Multimodal Benchmark | `question_text` (Math problem stem) | **Multi-Band Descriptors** (`markscheme` with indicative working) | GCSE Band descriptors (Holistic) | `canvas_image_path` (Handwritten PNG) | $\langle \text{Prompt}, \text{Markscheme}, \text{Canvas Image} \rangle \to \text{Holistic Mark}$ |
 
 ---
 

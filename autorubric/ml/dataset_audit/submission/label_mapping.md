@@ -40,6 +40,8 @@ Graded Partial Claim        True             PARTIAL_CREDIT    Incomplete/partia
 Graded Partial Claim        False            NO_CREDIT         Partial explanation not demonstrated.
 Explicit Misconception Flag True             MISCONCEPTION     Flagged by instructor as active core charge calculation error.
 Explicit Misconception Flag False            NO_CREDIT         Student did NOT commit this error (no credit on its own).
+Withheld Benchmark Label    "" (blank)       UNLABELED         Ground-truth removed in upstream test split; excluded from training.
+Empty Student Submission    Any              EXCLUDED (FLAG)   Student submitted blank response text; unusable for NLP training.
 ========================================================================================================================
 ```
 

@@ -1,6 +1,6 @@
 import os
 import csv
-import re
+import json
 
 AUDIT_DIR = r"H:\AutoRubric\autorubric\ml\dataset_audit"
 RAW_DIR = os.path.join(AUDIT_DIR, "raw_data")
@@ -19,9 +19,6 @@ print("=========================================================================
 # -----------------------------------------------------------------------------
 print("\n--- 1. Building RiceChem Canonical Train & Test Datasets ---")
 rice_dir = os.path.join(RAW_DIR, "rice_chem")
-
-base_meta = {'id', 'sis_id', 'question_id', 'Prompt', 'student_response', 'Score', 'Adjustment', 'Comments'}
-admin_error = {'incorrect', 'Incorrect', 'Blank', 'Incorrect statement included', 'Correct response', 'Incorrect/Blank response', 'incorrect/misleading statement', 'incorrect/missing answer'}
 
 q_conceptual_criteria = {
     'Q1': [
@@ -62,41 +59,70 @@ q_conceptual_criteria = {
     ]
 }
 
-def map_ricechem_label(crit_name, raw_val):
-    raw_str = str(raw_val).strip().lower()
-    is_true = raw_str in ['true', '1', '1.0', 'yes']
+def map_ricechem_label(crit_name, raw_val, is_empty_resp):
+    raw_str = str(raw_val).strip()
+    
+    # Check if raw value is missing / unlabeled (upstream test.csv)
+    if raw_str == '':
+        return (
+            'UNLABELED',
+            'Ground-truth criterion label was withheld in upstream benchmark release (S-GRADES test split).',
+            False,
+            'unlabeled_upstream_benchmark'
+        )
+    
+    is_true = raw_str.lower() in ['true', '1', '1.0', 'yes']
     
     if crit_name == 'Core charge calculation error':
         if is_true:
-            return 'MISCONCEPTION', 'Flagged by instructor as explicit core charge calculation misconception.'
+            lbl = 'MISCONCEPTION'
+            just = 'Flagged by instructor as explicit core charge calculation misconception.'
         else:
-            return 'NO_CREDIT', 'Student did not commit this specific core charge calculation error; no positive credit on its own.'
+            lbl = 'NO_CREDIT'
+            just = 'Student did not commit this specific core charge calculation error; no positive credit on its own.'
     elif 'partially explains' in crit_name.lower():
         if is_true:
-            return 'PARTIAL_CREDIT', 'Student provided partial conceptual explanation according to instructor rubric.'
+            lbl = 'PARTIAL_CREDIT'
+            just = 'Student provided partial conceptual explanation according to instructor rubric.'
         else:
-            return 'NO_CREDIT', 'Partial explanation not demonstrated.'
+            lbl = 'NO_CREDIT'
+            just = 'Partial explanation not demonstrated.'
     else:
         if is_true:
-            return 'FULL_CREDIT', 'Student explicitly satisfied conceptual criterion.'
+            lbl = 'FULL_CREDIT'
+            just = 'Student explicitly satisfied conceptual criterion.'
         else:
-            return 'NO_CREDIT', 'Student omitted or failed to demonstrate criterion (absence of evidence).'
+            lbl = 'NO_CREDIT'
+            just = 'Student omitted or failed to demonstrate criterion (absence of evidence).'
+            
+    # Check if student response text is empty
+    if is_empty_resp:
+        return lbl, just + ' [Empty submission by student].', False, 'empty_student_response'
+    else:
+        return lbl, just, True, 'none'
 
 rice_headers = [
     'record_id',
+    'dataset_source',
     'question_id',
+    'response_id',
+    'criterion_id',
+    'criterion_name',
+    'criterion_type',
     'source_split',
     'evaluation_split',
-    'sis_id',
+    'original_label',
+    'mapped_label',
+    'mapping_justification',
+    'is_usable_for_supervised_training',
+    'exclusion_reason',
+    'text_a',
+    'text_b',
     'prompt',
     'student_response',
     'overall_score',
     'comments',
-    'criterion_name',
-    'criterion_type',
-    'original_label',
-    'mapped_label',
-    'mapping_justification'
+    'sis_id'
 ]
 
 train_rows = []
@@ -120,9 +146,12 @@ for q, criteria in q_conceptual_criteria.items():
                 overall_score = r.get('Score', '')
                 comments = r.get('Comments', '')
                 
+                is_empty_resp = not bool(student_response.strip())
+                response_id = f"ricechem_resp_{q}_{source_split}_{idx+1:04d}"
+                
                 for c_idx, crit in enumerate(criteria, 1):
                     raw_val = r.get(crit, '')
-                    mapped_lbl, justification = map_ricechem_label(crit, raw_val)
+                    mapped_lbl, justification, is_usable, excl_reason = map_ricechem_label(crit, raw_val, is_empty_resp)
                     
                     if crit == 'Core charge calculation error':
                         c_type = 'misconception_flag'
@@ -131,23 +160,35 @@ for q, criteria in q_conceptual_criteria.items():
                     else:
                         c_type = 'positive_conceptual_criterion'
                     
-                    # Record ID reflects evaluation_split first, followed by question, source split, response index and criterion index
-                    record_id = f"ricechem_{eval_split}_{q}_{source_split}_{idx+1:04d}_c{c_idx:02d}"
+                    crit_id = f"c{c_idx:02d}"
+                    record_id = f"ricechem_{eval_split}_{q}_{source_split}_{idx+1:04d}_{crit_id}"
+                    
+                    # Consistent sequence-pair inputs
+                    text_a = f"Question: {prompt.strip()} | Rubric Criterion: {crit.strip()}"
+                    text_b = student_response.strip()
+                    
                     row_data = [
                         record_id,
+                        'ricechem',
                         q,
+                        response_id,
+                        crit_id,
+                        crit,
+                        c_type,
                         source_split,
                         eval_split,
-                        sis_id,
+                        raw_val,
+                        mapped_lbl,
+                        justification,
+                        str(is_usable),
+                        excl_reason,
+                        text_a,
+                        text_b,
                         prompt,
                         student_response,
                         overall_score,
                         comments,
-                        crit,
-                        c_type,
-                        raw_val,
-                        mapped_lbl,
-                        justification
+                        sis_id
                     ]
                     
                     if eval_split == 'train':
@@ -180,18 +221,26 @@ dsa_raw_csv = os.path.join(RAW_DIR, "dsa_rubriceval", "dataset", "Input file for
 
 dsa_headers = [
     'record_id',
-    'response_id',
+    'dataset_source',
     'question_id',
-    'bloom_level',
-    'rubric_id',
-    'rubric_name',
-    'student_id',
-    'response_text',
-    'model_answer',
-    'original_score',
+    'response_id',
+    'criterion_id',
+    'criterion_name',
+    'criterion_type',
+    'source_split',
+    'evaluation_split',
+    'original_label',
     'mapped_label',
     'mapping_justification',
-    'evaluation_split'
+    'is_usable_for_supervised_training',
+    'exclusion_reason',
+    'text_a',
+    'text_b',
+    'prompt',
+    'student_response',
+    'model_answer',
+    'bloom_level',
+    'student_id'
 ]
 
 def map_dsa_score(score_val):
@@ -225,25 +274,39 @@ with open(dsa_raw_csv, 'r', encoding='utf-8', errors='ignore') as f:
         # Split: NQ001-NQ009 train (9 questions, 45 responses, 225 rows), NQ010-NQ012 test (3 questions, 15 responses, 75 rows)
         if qid in ['NQ010', 'NQ011', 'NQ012']:
             eval_split = 'test'
+            source_split = 'test'
         else:
             eval_split = 'train'
+            source_split = 'train'
             
         response_id = f"dsa_resp_{qid}_{student_id}"
         record_id = f"dsa_{eval_split}_{qid}_{student_id}_{rubric_id}"
+        
+        text_a = f"Question ID: {qid} | Bloom Level: {bloom} | Rubric: {rubric} | Reference Answer: {model_answer}"
+        text_b = response_text
+        
         dsa_rows_out.append([
             record_id,
-            response_id,
+            'dsa_rubriceval',
             qid,
-            bloom,
+            response_id,
             rubric_id,
             rubric,
-            student_id,
-            response_text,
-            model_answer,
+            'bloom_rubric_dimension',
+            source_split,
+            eval_split,
             score,
             mapped_lbl,
             justification,
-            eval_split
+            'True',
+            'none',
+            text_a,
+            text_b,
+            f"Question {qid} ({bloom})",
+            response_text,
+            model_answer,
+            bloom,
+            student_id
         ])
 
 dsa_out_path = os.path.join(SUB_DIR, "dsa_rubriceval.csv")
@@ -264,8 +327,6 @@ with open(medly_csv, 'r', encoding='utf-8') as f:
     r = csv.DictReader(f)
     medly_raw = list(r)
 
-import json
-
 q_metadata = {}
 for sub in ['english', 'maths']:
     s_dir = os.path.join(RAW_DIR, "medly", "questions", sub)
@@ -283,6 +344,7 @@ for sub in ['english', 'maths']:
 
 medly_eng_headers = [
     'answer_id',
+    'dataset_source',
     'question_id',
     'subject',
     'modality',
@@ -292,11 +354,14 @@ medly_eng_headers = [
     'resolved_mark',
     'question_text',
     'markscheme',
-    'student_essay_text'
+    'student_essay_text',
+    'text_a',
+    'text_b'
 ]
 
 medly_math_headers = [
     'answer_id',
+    'dataset_source',
     'question_id',
     'subject',
     'modality',
@@ -306,7 +371,8 @@ medly_math_headers = [
     'resolved_mark',
     'question_text',
     'markscheme',
-    'canvas_image_path'
+    'canvas_image_path',
+    'text_a'
 ]
 
 eng_rows = []
@@ -337,13 +403,16 @@ for row in medly_raw:
         if os.path.exists(ans_full):
             with open(ans_full, 'r', encoding='utf-8', errors='ignore') as fp:
                 essay_txt = fp.read()
+        text_a = f"Question: {q_txt} | Markscheme: {ms_txt}"
+        text_b = essay_txt
         eng_rows.append([
-            aid, qid, subj, mod, markmax, e1, e2, resolved, q_txt, ms_txt, essay_txt
+            aid, 'medly_english', qid, subj, mod, markmax, e1, e2, resolved, q_txt, ms_txt, essay_txt, text_a, text_b
         ])
     else:
         ans_rel = row.get('answer_file')
+        text_a = f"Question: {q_txt} | Markscheme: {ms_txt}"
         math_rows.append([
-            aid, qid, subj, mod, markmax, e1, e2, resolved, q_txt, ms_txt, ans_rel
+            aid, 'medly_maths', qid, subj, mod, markmax, e1, e2, resolved, q_txt, ms_txt, ans_rel, text_a
         ])
 
 medly_eng_path = os.path.join(BENCH_DIR, "medly_english_benchmark.csv")
@@ -374,6 +443,7 @@ manifest_headers = [
     'version',
     'total_student_responses',
     'total_criterion_pairs_or_evals',
+    'usable_supervised_pairs',
     'unique_questions',
     'available_model_input_fields',
     'reference_answer_available',
@@ -390,13 +460,14 @@ manifest_data = [
         'https://huggingface.co/datasets/nlpatunt/D_Rice_Chem (Rice University)',
         '1.0.0 (AIED 2024)',
         '964 responses (Q1: 328, Q2: 328, Q3: 308)',
-        '7076 criterion-level rows',
+        '7076 total rows (5652 labelled, 1424 unlabelled S-GRADES benchmark)',
+        '5520 usable supervised pairs (750 unique non-empty responses)',
         '3 unique questions (Q1, Q2, Q3)',
-        'prompt, student_response, criterion_name',
+        'text_a, text_b, prompt, student_response, criterion_name',
         'NO (Explicit reference answers not present in raw dataset; not fabricated)',
-        'Binary (True/False) + Mapped AutoRubric 4-class',
+        'Binary (True/False) + Mapped AutoRubric 4-class + UNLABELED flag',
         'Verified Permissive (MIT License; repository code/data)',
-        'YES (Repository MIT; student exam fair use)'
+        'UNVERIFIED (Repository MIT; student exam copyright requires institutional IP review)'
     ],
     [
         'RiceChem (Test Split)',
@@ -405,13 +476,14 @@ manifest_data = [
         'https://huggingface.co/datasets/nlpatunt/D_Rice_Chem (Rice University)',
         '1.0.0 (AIED 2024)',
         '300 responses (Q4)',
-        '1800 criterion-level rows',
+        '1800 total rows (1440 labelled, 360 unlabelled S-GRADES benchmark)',
+        '1434 usable supervised pairs (239 unique non-empty responses)',
         '1 unique question (Q4 - Unseen in train)',
-        'prompt, student_response, criterion_name',
+        'text_a, text_b, prompt, student_response, criterion_name',
         'NO (Explicit reference answers not present in raw dataset; not fabricated)',
-        'Binary (True/False) + Mapped AutoRubric 4-class',
+        'Binary (True/False) + Mapped AutoRubric 4-class + UNLABELED flag',
         'Verified Permissive (MIT License; repository code/data)',
-        'YES (Repository MIT; student exam fair use)'
+        'UNVERIFIED (Repository MIT; student exam copyright requires institutional IP review)'
     ],
     [
         'DSA-RubricEval',
@@ -421,12 +493,13 @@ manifest_data = [
         '1.0.0 (2025/2026)',
         '60 student answers (59 unique texts, 5 students)',
         '300 criterion-level evaluations (225 train, 75 test)',
+        '300 usable supervised pairs (225 train, 75 test)',
         '12 unique questions (NQ001 to NQ012 across 6 Bloom levels)',
-        'model_answer, response_text, rubric_name, bloom_level, question_id',
+        'text_a, text_b, model_answer, response_text, rubric_name, bloom_level, question_id',
         'YES (model_answer column present in raw dataset)',
         'Ordinal 1-4 scale + Mapped AutoRubric 3-class (Score 1 provisional)',
         'Verified Permissive (MIT License; repository code/data)',
-        'YES (Repository MIT; student study consent)'
+        'UNVERIFIED (Repository MIT; student study consent requires institutional IP review)'
     ],
     [
         'Medly Marking (English Essays)',
@@ -436,12 +509,13 @@ manifest_data = [
         '1.0.0 (2026)',
         '240 typed student essays',
         '240 double-marked essays (Mean 274.3w, max 1333w)',
+        '0 (Holistic evaluation benchmark only; not for criterion classification training)',
         '6 GCSE English Language questions',
-        'question_text, markscheme, student_essay_text',
+        'text_a, text_b, question_text, markscheme, student_essay_text',
         'NO (Provides multi-band mark schemes and indicative content rather than a single reference string)',
         'Holistic exam board marks (Examiner 1 & Examiner 2 out of 8/12/16)',
         'Attribution Required (CC BY 4.0)',
-        'YES (With formal credit to Medly AI)'
+        'YES (With formal credit to Medly AI; student exam data published under CC BY 4.0)'
     ],
     [
         'Medly Marking (Maths Canvases)',
@@ -451,12 +525,13 @@ manifest_data = [
         '1.0.0 (2026)',
         '240 handwritten student canvas sheets',
         '240 double-marked canvas PNG images',
+        '0 (Multimodal evaluation benchmark only)',
         '6 GCSE Mathematics questions',
-        'question_text, markscheme, canvas_image_path',
+        'text_a, question_text, markscheme, canvas_image_path',
         'NO (Provides multi-band mark schemes rather than a single reference string)',
         'Holistic exam board marks (Examiner 1 & Examiner 2 out of 8/12/16)',
         'Attribution Required (CC BY 4.0)',
-        'YES (With formal credit to Medly AI)'
+        'YES (With formal credit to Medly AI; student exam data published under CC BY 4.0)'
     ]
 ]
 

@@ -2,8 +2,9 @@
 
 **Package Location:** `autorubric/ml/dataset_audit/submission/`  
 **Date:** November 2026  
-**Status:** Clean, Submission-Ready, Empirically Validated (100% Pass)  
+**Status:** Clean, Submission-Ready, Empirically Validated (100% Suite Pass)  
 **Branch:** `feature/ml-dataset-audit`  
+**Latest Verification Status:** See [FINAL_SUBMISSION_STATUS.md](file:///H:/AutoRubric/autorubric/ml/dataset_audit/submission/FINAL_SUBMISSION_STATUS.md)
 
 ---
 
@@ -13,10 +14,10 @@ This package provides a standardized, leakage-resistant dataset collection for t
 
 The intended inference contract takes:
 $$\mathcal{X} = (\text{Question Prompt}, [\text{Reference Answer}], \text{Rubric Criterion}, \text{Student Answer})$$
-and predicts a criterion-level decision:
+and predicts an atomic criterion-level decision:
 $$\mathcal{Y} \in \{\mathbf{FULL\_CREDIT}, \mathbf{PARTIAL\_CREDIT}, \mathbf{MISCONCEPTION}, \mathbf{NO\_CREDIT}\}$$
 
-All records in this package are derived from genuine human-graded student responses with verified permissive or attribution licenses. Raw original labels are fully preserved alongside justified AutoRubric mappings.
+All records in this package are derived from genuine human-graded student responses with verified permissive open-source code licenses (MIT / CC BY 4.0). Raw original labels are fully preserved alongside justified AutoRubric mappings, with explicit usability flags ensuring unlabelled or empty records never enter model training.
 
 ---
 
@@ -25,12 +26,15 @@ All records in this package are derived from genuine human-graded student respon
 ```
 autorubric/ml/dataset_audit/submission/
 ├── README.md                          <- This document (overview, usage, file inventory)
+├── FINAL_SUBMISSION_STATUS.md         <- Comprehensive readiness audit table & final verdict
 ├── dataset_manifest.csv               <- Machine-readable manifest of all package artifacts
 ├── label_mapping.md                   <- Detailed operational label mapping specification
-├── LICENSES_AND_ATTRIBUTION.md        <- Legal evidence, licensing terms, and formal attribution
+├── LICENSES_AND_ATTRIBUTION.md        <- Legal evidence, licensing terms, and student IP boundaries
 ├── DATASET_LIMITATIONS.md             <- Empirical limitations, sample constraints, and risks
-├── VALIDATION_REPORT.md               <- RFC 4180 parsing and integrity validation report
-├── validate_submission.py             <- Reusable multiline CSV integrity validation script
+├── TOKEN_LENGTH_REPORT.md             <- Empirical RoBERTa Byte-Level BPE token length distributions
+├── VALIDATION_REPORT.md               <- Full 23-check automated integrity validation report
+├── validate_submission.py             <- Reproducible automated test suite script
+├── analyze_token_lengths.py           <- Standalone RoBERTa tokenizer profiling script
 ├── ricechem_train.csv                 <- Primary training set: Leave-One-Question-Out (Q1, Q2, Q3)
 ├── ricechem_test.csv                  <- Primary test set: Held-out unseen question (Q4)
 ├── dsa_rubriceval.csv                 <- Secondary training/eval set: 12 DSA questions (grouped)
@@ -39,102 +43,103 @@ autorubric/ml/dataset_audit/submission/
     └── medly_maths_benchmark.csv      <- Independent benchmark: 240 handwritten GCSE Maths canvases
 ```
 
-### Exact Record Counts & File Specifications:
-
-| File Name | Role | Student Responses | Data Rows / Pairs | Unique Questions | Original Labels | AutoRubric Mapped Labels | License |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`ricechem_train.csv`** | Primary Training | 964 responses (Q1–Q3) | **7,076 rows** | 3 (Q1, Q2, Q3) | Boolean (`True`/`False`) | `FULL_CREDIT`, `PARTIAL_CREDIT`, `MISCONCEPTION`, `NO_CREDIT` | Verified Permissive (MIT) |
-| **`ricechem_test.csv`** | Primary Test | 300 responses (Q4) | **1,800 rows** | 1 (Q4 - Unseen) | Boolean (`True`/`False`) | `FULL_CREDIT`, `NO_CREDIT` | Verified Permissive (MIT) |
-| **`dsa_rubriceval.csv`** | Secondary Training | 60 responses (59 unique)| **300 rows** | 12 (Bloom Levels) | Ordinal (1 to 4) | `FULL_CREDIT` (3-4), `PARTIAL_CREDIT` (2), `NO_CREDIT` (1 - prov.) | Verified Permissive (MIT) |
-| **`benchmarks/medly_english_benchmark.csv`** | Independent Benchmark | 240 typed essays | **240 rows** | 6 GCSE English | Examiner marks (0–8/12/16)| Preserved raw marks (Holistic bands) | Attribution Required (CC BY 4.0) |
-| **`benchmarks/medly_maths_benchmark.csv`** | Independent Benchmark | 240 canvas sheets | **240 rows** | 6 GCSE Maths | Examiner marks (0–8/12/16)| Preserved raw marks (Multimodal PNG) | Attribution Required (CC BY 4.0) |
-| **`dataset_manifest.csv`** | Manifest Index | N/A | **5 data rows** | N/A | Metadata fields | Manifest summary | N/A |
-
 ---
 
-## 3. Verified Training and Evaluation Arithmetic
+## 3. Verified Dataset Counts: Canonical Rows vs. Usable Supervised Pairs
 
-To eliminate conflicting draft counts, the arithmetic is verified across all files:
+To eliminate confusion between raw audit inventories, unlabelled benchmark splits, and actual supervised training rows, the counts are explicitly reconciled below:
 
 ```
-========================================================================================
-DATASET ARTIFACT                      STUDENT RESPONSES    CRITERION-LEVEL PAIRS / ROWS
-========================================================================================
-RiceChem Train (Q1, Q2, Q3)             964 responses       7,076 rows
-RiceChem Test (Q4)                      300 responses       1,800 rows
-RiceChem Total Subtotal               1,264 responses       8,876 rows
-----------------------------------------------------------------------------------------
-DSA-RubricEval Train (NQ001–NQ009)       45 responses         225 rows
-DSA-RubricEval Test (NQ010–NQ012)        15 responses          75 rows
-DSA-RubricEval Total Subtotal            60 responses         300 rows
-----------------------------------------------------------------------------------------
-COMBINED CRITERION TRAINING SET       1,009 responses       7,301 rows
-COMBINED CRITERION TEST SET             315 responses       1,875 rows
-TOTAL COMBINED CANONICAL PAIRS        1,324 responses       9,176 rows
-========================================================================================
+========================================================================================================================
+DATASET ARTIFACT            CANONICAL ROWS   UNLABELED S-GRADES   EMPTY RESPONSES   USABLE SUPERVISED PAIRS   UNIQUE RESPONSES
+========================================================================================================================
+RiceChem Train (Q1, Q2, Q3)     7,076              1,424                132                 5,520                   750
+RiceChem Test (Q4)              1,800                360                  6                 1,434                   239
+DSA-RubricEval Train (NQ1–9)      225                  0                  0                   225                    45
+DSA-RubricEval Test (NQ10–12)      75                  0                  0                    75                    15
+------------------------------------------------------------------------------------------------------------------------
+COMBINED SUPERVISED TRAIN       7,301              1,424                132                 5,745                   795
+COMBINED SUPERVISED TEST        1,875                360                  6                 1,509                   254
+TOTAL SUPERVISED CORPUS         9,176              1,784                138                 7,254                 1,049
+========================================================================================================================
+Independent Benchmarks (Excluded from criterion classification training):
+- Medly English Benchmark: 240 double-marked typed essays (GCSE holistic marks, mean 274.3 words)
+- Medly Maths Benchmark:   240 double-marked handwritten canvases (GCSE holistic marks)
+========================================================================================================================
 ```
 
-*(Note: Domain-specific test metrics must be evaluated and reported separately: Chemistry test on RiceChem Q4 [1,800 pairs]; Computer Science test on DSA-RubricEval test [75 pairs]; English essay holistic benchmark on Medly [240 essays]).*
+### Explanation of Missing / Blank Source Annotations:
+1. **Unlabeled Upstream Rows (1,424 Train, 360 Test):**
+   - In the raw RiceChem repository (`nlpatunt/rice_chem`), the S-GRADES benchmark creators intentionally stripped all ground-truth labels from `test.csv` in every question folder (`Q1/`–`Q4/`) to create a competitive evaluation partition.
+   - **Handling:** These rows are preserved in the canonical CSVs with `original_label=""` and `mapped_label="UNLABELED"`. They are flagged with `is_usable_for_supervised_training=False` and `exclusion_reason="unlabeled_upstream_benchmark"`. They are strictly excluded from supervised training.
+2. **Empty Student Submissions (132 Train, 6 Test Labelled Rows):**
+   - Exactly 24 student response instances across raw RiceChem were genuine blank submissions (student left the exam question completely blank, earning Score = 0 and `False` across all criteria).
+   - **Handling:** Preserved verbatim in the canonical CSVs, but flagged with `is_usable_for_supervised_training=False` and `exclusion_reason="empty_student_response"` so NLP models do not train on empty strings.
 
 ---
 
-## 4. Key Architectural & Provenance Specifications
+## 4. Model Input Format & Sequence-Pair Schema
 
-### 1. RiceChem Split Provenance:
-- In the raw RiceChem repository, each question folder (`Q1/`, `Q2/`, `Q3/`, `Q4/`) contained its own internal `train.csv`, `validation.csv`, and `test.csv` splits created by the original authors.
-- To prevent confusion while retaining complete upstream provenance:
-  - `source_split`: Preserves the upstream author partition (`train`, `validation`, `test`).
-  - `evaluation_split`: Designates the Leave-One-Question-Out partition. All Q1–Q3 rows are explicitly labeled `train`; all Q4 rows are explicitly labeled `test`.
-  - `record_id`: Formatted as `ricechem_{evaluation_split}_{question_id}_{source_split}_{resp_idx}_c{crit_idx}` (e.g. `ricechem_test_Q4_train_0001_c01`), completely eliminating ambiguous cross-split identifiers.
+All canonical CSVs provide standard, pre-formatted sequence-pair columns ready for direct ingestion by HuggingFace `AutoModelForSequenceClassification`:
 
-### 2. Available Model Input Fields by Dataset:
-AutoRubric enforces that **no reference answers are fabricated**:
-- **RiceChem:**
-  - `prompt`: Available (scientific context, sub-questions, data).
-  - `reference_answer`: **NOT AVAILABLE** in raw dataset. The prompt and explicit rubric criteria define target knowledge; no reference answer string exists in the raw CSV.
-  - `criterion_name`: Available (27 conceptual criteria).
-  - `student_response`: Available (verbatim chemistry explanation).
-  - *Inference Form:* $\langle \text{Prompt}, \text{Rubric Criterion}, \text{Student Response} \rangle \longrightarrow \text{Label}$.
-- **DSA-RubricEval:**
-  - `question_id`: Available (`NQ001` to `NQ012`).
-  - `model_answer`: **AVAILABLE** (expert reference solution present in raw CSV).
-  - `rubric_name` / `rubric_id`: Available (5 Bloom-aligned dimensions).
-  - `response_text`: Available (verbatim algorithm explanation).
-  - `bloom_level`: Available (`Remember` to `Create`).
-  - *Inference Form:* $\langle \text{Model Answer}, \text{Rubric Dimension}, \text{Student Response} \rangle \longrightarrow \text{Score/Label}$.
-- **Medly Marking Benchmark:**
-  - `question_text`: Available (literary extract + question prompt).
-  - `markscheme`: Available (official UK GCSE multi-band descriptors and indicative content).
-  - `student_essay_text` / `canvas_image_path`: Available.
-  - `reference_answer`: Multi-band rubric descriptors rather than a single verbatim text string.
-
-### 3. DSA-RubricEval Leakage Prevention & Response Grouping:
-- **Stable Response Identity:** Established as `response_id = dsa_resp_{QID}_{StudentID}` across all 60 student response instances.
-- **Strict Response Grouping:** All 5 rubric evaluations for a given response entity are strictly co-located in the same partition. Zero responses are split across train and test.
-- **Question-Disjoint Property:** Questions `NQ001`–`NQ009` are assigned to train (45 responses, 225 rows); questions `NQ010`–`NQ012` are assigned to test (15 responses, 75 rows). Zero question overlap.
-
-### 4. Independent Benchmark Usage (Medly Marking Benchmark):
-- **Strict Isolation:** Medly is kept in `benchmarks/` and must **never** be mixed into criterion-level training data.
-- **Evaluation Role:** Medly provides double-marked human examiner scores across 4 mark scheme bands. Because it does not contain sentence-level binary criterion flags, it **cannot directly validate criterion-level classification accuracy (Precision/Recall/F1)**.
-- **Appropriate Metrics:** Used exclusively to benchmark the correlation of AutoRubric's aggregated total scores against professional human examiners via:
-  - Quadratic Weighted Kappa (QWK)
-  - Pearson correlation ($r$)
-  - Spearman rank correlation ($\rho$)
-  - Mean Absolute Error (MAE)
-
-### 5. Licensing & Upstream Rights Nuance:
-- Upstream open-source licenses:
-  - RiceChem repository code and data packaging: **MIT License**.
-  - DSA-RubricEval repository: **MIT License**.
-  - Medly Marking Benchmark repository: **CC BY 4.0**.
-- **Important IP Notice:** While the repository frameworks are licensed under MIT and CC BY 4.0, student-submitted exam texts originate from institutional classroom assessments. Anonymization (FERPA/GDPR) has been verified. Commercial production deployment should undergo standard institutional IP review.
+| Column Name | Type | Description |
+| :--- | :--- | :--- |
+| `record_id` | String | Unique identifier: `ricechem_{eval_split}_{q}_{source_split}_{resp:04d}_c{crit:02d}` |
+| `dataset_source` | String | Source tag (`ricechem` or `dsa_rubriceval`) |
+| `question_id` | String | Exam question identifier (`Q1`–`Q4` or `NQ001`–`NQ012`) |
+| `response_id` | String | Stable student response entity ID (`ricechem_resp_{q}_{split}_{id}` or `dsa_resp_{qid}_{student}`) |
+| `criterion_id` | String | Rubric item ID (`c01`–`c09` or `R1`–`R5`) |
+| `criterion_name`| String | Human-readable criterion statement |
+| `source_split` | String | Original author split (`train`, `validation`, `test`) |
+| `evaluation_split` | String | AutoRubric Leave-One-Question-Out split (`train` or `test`) |
+| `original_label` | String | Verbatim raw annotation (`True`/`False`/`""` or `1`–`4`) |
+| `mapped_label` | String | AutoRubric 4-class label (`FULL_CREDIT`, `PARTIAL_CREDIT`, `MISCONCEPTION`, `NO_CREDIT`, `UNLABELED`) |
+| `is_usable_for_supervised_training` | Boolean | Strict filter (`True` or `False`) |
+| `exclusion_reason` | String | Reason if unusable (`none`, `unlabeled_upstream_benchmark`, `empty_student_response`) |
+| `text_a` | String | Pre-formatted condition: `Question: {prompt} \| Rubric Criterion: {criterion_name}` (RiceChem) or `Question ID: {qid} \| Rubric: {rubric} \| Reference: {model_answer}` (DSA) |
+| `text_b` | String | Evidence: verbatim `student_response` |
 
 ---
 
-## 6. RFC 4180 Parsing & Validation
+## 5. Token Length Distributions & Context Window Feasibility
 
-All CSVs in this package were parsed and validated using [validate_submission.py](file:///H:/AutoRubric/autorubric/ml/dataset_audit/submission/validate_submission.py). Full validation output is recorded in [VALIDATION_REPORT.md](file:///H:/AutoRubric/autorubric/ml/dataset_audit/submission/VALIDATION_REPORT.md):
-- **Multiline Parsing:** 100% PASS (multiline quoted student essays parse cleanly without delimiter corruption).
-- **Row Counts:** 100% PASS (RiceChem train: 7,076; RiceChem test: 1,800; DSA: 300; Medly English: 240; Medly Maths: 240).
-- **ID Uniqueness:** 100% PASS (All IDs across all files are strictly unique).
-- **Zero Leakage:** 100% PASS (All 60 DSA responses strictly co-located; zero question overlap).
+Measured using the official `roberta-base` Byte-Level BPE tokenizer (see [TOKEN_LENGTH_REPORT.md](file:///H:/AutoRubric/autorubric/ml/dataset_audit/submission/TOKEN_LENGTH_REPORT.md)):
+
+* **RiceChem Train (`text_a + text_b`):** Median = 354.0 tokens, 95th Percentile = 493.0 tokens. Only 2.85% (202 / 7,076 rows) exceed 512 tokens.
+* **RiceChem Test Q4 (`text_a + text_b`):** Median = 154.0 tokens, Max = 299 tokens. **0.00% exceed 384 tokens (100% fit).**
+* **DSA-RubricEval (`text_a + text_b`):** Student answer alone: Median = 103.5 tokens. Full pair with lengthy reference answer: Median = 772.0 tokens (75% > 512). *Recommendation: Truncate reference model answer prefix if needed.*
+* **Medly English Essays:** Student essay alone: Median = 290.0 tokens, Max = 1,581 tokens. 21.67% exceed 512 tokens. *Recommendation: Proposition extraction (`PropositionExtractor`) is required for long essays.*
+
+---
+
+## 6. Baselines & Training Readiness
+
+The dataset loader and baseline evaluation were executed via `python autorubric/ml/train_classifier.py --smoke`.
+
+On the held-out test set ($N = 1,509$ usable pairs from unseen RiceChem Q4 and DSA NQ010–NQ012):
+* **Majority Class Baseline (`NO_CREDIT`):**
+  - Accuracy: **0.1537** | Macro-F1: **0.0888**
+* **TF-IDF + Balanced Logistic Regression Baseline:**
+  - Accuracy: **0.8257** | Macro-F1: **0.5381** (Full Credit F1: 0.9037, Partial Credit F1: 0.6935)
+
+*Academic Integrity Notice: No transformer model weights are claimed trained until a complete GPU training execution has finished.*
+
+---
+
+## 7. How to Reproduce
+
+Execute from repository root (`H:\AutoRubric`):
+
+```bash
+# 1. Regenerate submission package and canonical CSVs from raw data
+python autorubric/ml/dataset_audit/create_submission_package.py
+
+# 2. Run automated validation suite (23 checks, RFC 4180 parsing, leakage, labels)
+python autorubric/ml/dataset_audit/submission/validate_submission.py
+
+# 3. Profile empirical token length distributions
+python autorubric/ml/dataset_audit/submission/analyze_token_lengths.py
+
+# 4. Verify training data loader, class distributions, and baseline models
+python autorubric/ml/train_classifier.py --smoke
+```

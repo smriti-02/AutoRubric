@@ -31,6 +31,12 @@ This package provides verified, leakage-resistant data for training and evaluati
    - Content is restricted to undergraduate introductory general chemistry (Coulomb's Law, ionization energy, Bohr model, valence bond hybridization). It provides no direct supervision for physics mechanics, organic synthesis, or humanities.
 4. **Imbalanced Misconception Coverage:**
    - While RiceChem is the only public corpus with explicit misconception flags, only Q1 contains a dedicated named misconception column (`Core charge calculation error`). Misconception supervision is absent in Q2, Q3, and Q4.
+5. **Withheld Benchmark Labels in Upstream `test.csv` (1,784 Pairs):**
+   - The S-GRADES benchmark release deliberately removed ground-truth labels from `test.csv` across all questions (Q1: 594, Q2: 396, Q3: 434, Q4: 360 rows).
+   - *Strict Rule:* These are preserved with `original_label=""` and mapped to `UNLABELED`. They are flagged with `is_usable_for_supervised_training=False` and excluded from supervised loss computation.
+6. **Empty Student Responses (138 Pairs Across 24 Responses):**
+   - Exactly 24 response records across raw RiceChem are genuine empty submissions (student skipped question, earning Score 0).
+   - *Strict Rule:* Preserved in canonical CSVs with `is_usable_for_supervised_training=False` and `exclusion_reason='empty_student_response'`. This prevents models from training on empty text strings.
 
 ---
 

@@ -1,6 +1,7 @@
 *.weights
 *.pt
 *.bin
+*.safetensors
 .env
 node_modules/
 __pycache__/

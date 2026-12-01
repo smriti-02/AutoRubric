@@ -1,0 +1,59 @@
+{
+  "dataset_name": "Mohler ASAG (Texas CS)",
+  "domain": "Computer Science (Data Structures)",
+  "educational_level": "Undergraduate",
+  "total_open_ended_records": 2273,
+  "total_unique_questions": 79,
+  "length_stats": {
+    "count": 2273,
+    "mean": 21.05,
+    "median": 18.0,
+    "min": 2,
+    "max": 191,
+    "p25": 11.0,
+    "p75": 27.0,
+    "pct_below_20": 56.09,
+    "pct_20_to_100": 43.64,
+    "pct_100_to_250": 0.26,
+    "pct_above_250": 0.0
+  },
+  "inter_rater_stats": {
+    "mean_diff": 0.95,
+    "exact_agreement_pct": 55.57,
+    "within_1_point_pct": 77.91
+  },
+  "score_avg_stats": {
+    "mean": 4.18,
+    "min": 0.0,
+    "max": 5.0
+  },
+  "sample_records": [
+    {
+      "id": "E01.Q01.A00",
+      "question": "What is the role of a prototype program in problem solving? <STOP>...",
+      "instructor_answer": "To simulate the behaviour of portions of the desired software product. <STOP>...",
+      "student_answer": "High risk problems are address in the prototype program to make sure that the program is feasible. <STOP> A prototype may also be used to show a company that the software can be possibly programmed. <STOP>...",
+      "score_grader_1": 3.0,
+      "score_grader_2": 4.0,
+      "score_avg": 3.5
+    },
+    {
+      "id": "E01.Q01.A01",
+      "question": "What is the role of a prototype program in problem solving? <STOP>...",
+      "instructor_answer": "To simulate the behaviour of portions of the desired software product. <STOP>...",
+      "student_answer": "To simulate portions of the desired final product with a quick and easy program that does a small specific job. <STOP> It is a way to help see what the problem is and how you may solve it in the final project. <STOP>...",
+      "score_grader_1": 5.0,
+      "score_grader_2": 5.0,
+      "score_avg": 5.0
+    },
+    {
+      "id": "E01.Q01.A02",
+      "question": "What is the role of a prototype program in problem solving? <STOP>...",
+      "instructor_answer": "To simulate the behaviour of portions of the desired software product. <STOP>...",
+      "student_answer": "A prototype program simulates the behaviors of portions of the desired software product to allow for error checking. <STOP>...",
+      "score_grader_1": 3.0,
+      "score_grader_2": 5.0,
+      "score_avg": 4.0
+    }
+  ]
+}

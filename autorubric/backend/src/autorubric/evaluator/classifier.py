@@ -152,6 +152,7 @@ def _classify_torch(pairs: List[Union[EvalPair, Candidate]], device: str = "cpu"
 
     batch_size = int(os.environ.get("EVALUATOR_BATCH_SIZE", "16"))
     temperature = float(os.environ.get("EVALUATOR_TEMPERATURE", "1.0"))
+    max_length = int(os.environ.get("EVALUATOR_MAX_LENGTH", "512"))
     results: List[Classification] = []
 
     for i in range(0, len(pairs), batch_size):
@@ -164,12 +165,12 @@ def _classify_torch(pairs: List[Union[EvalPair, Candidate]], device: str = "cpu"
             texts_b,
             padding=True,
             truncation=True,
-            max_length=128,
+            max_length=max_length,
             return_tensors="pt",
         ).to(device)
 
         with torch.no_grad():
-            logits = model(**encodings).logits
+            logits = model(**encodings).logits.float()
             scaled_logits = logits / max(temperature, 1e-4)
             probs = torch.softmax(scaled_logits, dim=-1)
             confidences, preds = torch.max(probs, dim=-1)

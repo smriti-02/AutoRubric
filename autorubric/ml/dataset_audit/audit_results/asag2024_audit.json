@@ -1,0 +1,71 @@
+{
+  "dataset_name": "ASAG2024",
+  "domain": "Multi-domain Short Answer Benchmark (SciEntsBank, Beetle, SAF, Mohler, Stita, CU-NLP)",
+  "educational_level": "Primary to Undergraduate",
+  "total_records": 17089,
+  "train_records": 15190,
+  "test_records": 1899,
+  "constituent_source_overlap_train": {
+    "SciEntsBank": 8611,
+    "SAF": 1974,
+    "Stita": 260,
+    "Beetle": 3179,
+    "Mohler": 512,
+    "DigiKlausur": 517,
+    "CU-NLP": 137
+  },
+  "constituent_source_overlap_test": {
+    "SAF": 263,
+    "Beetle": 388,
+    "SciEntsBank": 1073,
+    "DigiKlausur": 67,
+    "Stita": 33,
+    "Mohler": 63,
+    "CU-NLP": 12
+  },
+  "length_stats": {
+    "count": 17051,
+    "mean": 24.69,
+    "median": 12.0,
+    "min": 0,
+    "max": 551,
+    "p25": 7.0,
+    "p75": 21.5,
+    "pct_below_20": 72.18,
+    "pct_20_to_100": 23.33,
+    "pct_100_to_250": 3.9,
+    "pct_above_250": 0.59
+  },
+  "normalized_grade_stats": {
+    "mean": 0.65,
+    "median": 0.67,
+    "min": 0.0,
+    "max": 1.0
+  },
+  "sample_records": [
+    {
+      "data_source": "SciEntsBank",
+      "question": "Look at the 2 pictures of drops on a flat, waterproof surface. The drop on the left is soapy water and the drop on the right is plain water. What causes the plain water to look like it does?...",
+      "reference_answer": "Surface tension causes the plain water to look like a bead....",
+      "provided_answer": "The plain water looks like it does because plain water is supposed to turn into a dome when it is on a flat surface....",
+      "grade": 0.0,
+      "normalized_grade": 0.0
+    },
+    {
+      "data_source": "SAF",
+      "question": "What is the \u201cDynamic Host Configuration Protocol (DHCP)\u201d? What is it used for? ...",
+      "reference_answer": "The Dynamic Host Configuration Protocol (DHCP) is a network management protocol used in Internet Protocol (IP) networks, whereby a DHCP server dynamically assigns an IP address and other network confi...",
+      "provided_answer": "The Dynamic Host Configuration Protocol (DHCP) is Internet Protocol based on the special server that uses for manually or automatically IP addresses assignment and other network configuration parameters, such as subnet masks and default gateways, to ...",
+      "grade": 1.0,
+      "normalized_grade": 1.0
+    },
+    {
+      "data_source": "SciEntsBank",
+      "question": "Why does the level of the water in the straw go up when the bottle-and-straw thermometer is heated?...",
+      "reference_answer": "Water expands when water is heated....",
+      "provided_answer": "Because the hotter it is the higher it goes up....",
+      "grade": 0.0,
+      "normalized_grade": 0.0
+    }
+  ]
+}

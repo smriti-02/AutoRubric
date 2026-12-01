@@ -1,0 +1,57 @@
+{
+  "dataset_name": "JorGPT",
+  "domain": "Computer Science (Software Eng, TDD, Spring Boot, Java/C)",
+  "educational_level": "Undergraduate",
+  "total_records": 183,
+  "total_questions": 11,
+  "length_stats": {
+    "count": 182,
+    "mean": 84.39,
+    "median": 80.0,
+    "min": 14,
+    "max": 226,
+    "p25": 52.0,
+    "p75": 111.5,
+    "pct_below_20": 1.1,
+    "pct_20_to_100": 64.84,
+    "pct_100_to_250": 34.07,
+    "pct_above_250": 0.0
+  },
+  "teacher_grade_distribution": {
+    "mean": 6.42,
+    "median": 6.0,
+    "min": 2.0,
+    "max": 10.0
+  },
+  "missing_answers": 1,
+  "missing_questions": 0,
+  "sample_records": [
+    {
+      "question_id": "Q004474161",
+      "question_text": "The TDD (Test-Driven Development) cycle consists of three main steps: Red, Green, and Refactor. 1. **Red**: In this initial phase, a developer writes a test for a new feature or functionality that doe...",
+      "ideal_answer": "The TDD cycle consists of three stages: first, a test is written that fails (Red) because the functionality has not yet been implemented. In the second phase (Green), the minimum code necessary for the test to pass is developed. Finally, in the Refac...",
+      "student_answer": "TDD in English is Test-Driven Development, which is a mechanism for independent testing in the project process. First, there is the red test, meaning that the tests are failing because the implementation is not in place. Second, there is the green test, which indicates that the necessary methods hav...",
+      "teacher_grade": "9.0",
+      "teacher_feedback": "You describe the three phases red-green-refactor well and how they work, but the importance is somewhat lacking: you need more ideas on how TDD guides design from the tests and improves quality and safety against errors.",
+      "deepseek_grade": "7.6"
+    },
+    {
+      "question_id": "Q799823558",
+      "question_text": "Compare TDD with a traditional testing approach in software development....",
+      "ideal_answer": "TDD and the traditional testing approach fundamentally differ in their sequence and purpose. In TDD, tests are written before the code, serving as specifications and guides for development. In contrast, in a traditional approach, the code is develope...",
+      "student_answer": "TDD helps us verify that the implementation of the methods in the practice and their usage are correct. Initially, we test that the tests work, meaning they fail because there is no implementation. We then proceed to implement the methods and check their functionality, which means they would pass th...",
+      "teacher_grade": "7.0",
+      "teacher_feedback": "It describes the TDD cycle well and the idea of writing tests first versus writing code first, but the comparison is somewhat shallow and there is confusion when stating that if it fails, the test method is changed instead of the code.",
+      "deepseek_grade": "6.6"
+    },
+    {
+      "question_id": "Q675600740",
+      "question_text": "Test-Driven Development (TDD) is a software development approach that emphasizes writing tests before writing the corresponding code. Here are some best practices in TDD and their impact on software q...",
+      "ideal_answer": "Good practices in TDD include writing only the necessary tests to make them fail, avoiding code duplication, and regularly refactoring. These practices ensure that development remains focused and efficient, reducing code complexity and improving main...",
+      "student_answer": "The good practices of TDD are: * The code for each test must be independent of each other. * The implementation must be clear, with comments explaining what each method does. * The implementation of each test, for each method to verify the test, must be independent of the others. * First, the test w...",
+      "teacher_grade": "6.0",
+      "teacher_feedback": "You mention some good practices (test independence, clarity) and describe the TDD cycle well, but you barely talk about writing only the necessary tests, refactoring to eliminate duplications, and how that improves the maintainability and robustness of the software.",
+      "deepseek_grade": "5.9"
+    }
+  ]
+}

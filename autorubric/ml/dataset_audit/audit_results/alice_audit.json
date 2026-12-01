@@ -1,0 +1,89 @@
+{
+  "dataset_name": "ALICE",
+  "domain": "Physics, Chemistry, Biology, Mathematics (German)",
+  "educational_level": "Secondary / High School",
+  "total_train_records": 10781,
+  "total_unique_questions": 90,
+  "answer_length_stats": {
+    "count": 10781,
+    "mean": 27.41,
+    "median": 21.0,
+    "min": 0,
+    "max": 650,
+    "p25": 11.0,
+    "p75": 35.0,
+    "pct_below_20": 46.76,
+    "pct_20_to_100": 51.41,
+    "pct_100_to_250": 1.72,
+    "pct_above_250": 0.12
+  },
+  "learning_performance_distribution": {
+    "0": 3747,
+    "2": 3229,
+    "1": 3805
+  },
+  "knowledge_elements_distribution": {
+    "0": 10883,
+    "3": 8135,
+    "1": 1566,
+    "2": 3399
+  },
+  "skills_distribution": {
+    "0": 3442,
+    "2": 7646,
+    "1": 554
+  },
+  "sample_records": [
+    {
+      "id": "train_1",
+      "question_id": "physik_5",
+      "subject": "physik",
+      "prompt": "In dem Video siehst du die abstrakte Funktionsweise eines klassischen Gaskraftwerks.\nBeschreibe die Funktionsweise in eigenen Worten....",
+      "solution": "In den Dampfkessel wird \u00fcber die Wasserzufuhr Wasser eingeleitet. Der Dampfkessel wird \u00fcber eine Gas-angetriebene W\u00e4rmequelle erhitzt und das Wasser verdampft. Durch den erh\u00f6hten Druck str\u00f6mt das Gas ...",
+      "student_answer": "Das Wasser flie\u00dft durch die Wasserzufuhr in den Dampfkessel und wird erhitzt .\nDadurch steigt der Dampf und geht durch die Dampfd\u00fcse in die Dampfturbine und treibt sie dadurch an ....",
+      "learning_performance_score": "2",
+      "knowledge_element_scores": {
+        "Elektrische Energie": "0",
+        "Chemische Energie": "0",
+        "Thermische Energie": "3",
+        "Kinetische Energie": "3",
+        "Umwandlung": "1"
+      },
+      "skills_scores": {
+        "Beschreiben die vorliegenden Daten": "2"
+      }
+    },
+    {
+      "id": "train_2",
+      "question_id": "physik_29",
+      "subject": "physik",
+      "prompt": "Beschreibe den Versuch in eigenen Worten und notiere die Ergebnisse der Strahlungsleistungsmessung....",
+      "solution": "Es sind drei Lampen zu sehen: eine Energiesparlampe, eine Gl\u00fchlampe und eine LED. Au\u00dferdem haben wir ein Strahlungsleistungsmessger\u00e4t zur Verf\u00fcgung. Nun schalten wir die Lampen nacheinander einzeln an...",
+      "student_answer": "Alles leuchtet gleich viel und ben\u00f6tigt gleich viel Watt...",
+      "learning_performance_score": "2",
+      "knowledge_element_scores": {
+        "Strahlungsenergie": "3"
+      },
+      "skills_scores": {
+        "Beschreiben den Experimentieraufbau": "0",
+        "Beschreiben die vorliegenden Daten": "0",
+        "Formulieren erste Zusammenh\u00e4nge, Muster und Strukturen in den Daten": "2"
+      }
+    },
+    {
+      "id": "train_5",
+      "question_id": "physik_8",
+      "subject": "physik",
+      "prompt": "Beschreibe die Bedeutung des Wirkungsgrades f\u00fcr Energieumwandlungen....",
+      "solution": "Der Wirkungsgrad beschreibt, welcher Anteil der zugef\u00fchrten, elektrischen Energie, in die gew\u00fcnschte Energieform, Strahlungsenergie, umgewandelt wird. Ein hoher Wirkungsgrad bedeutet, dass viel Elektr...",
+      "student_answer": "Mit dem Wirkungsgrad wird die Effizienz , der Energieumwandlungen beschrieben ....",
+      "learning_performance_score": "1",
+      "knowledge_element_scores": {
+        "Umwandlung": "1"
+      },
+      "skills_scores": {
+        "Reasoning": "2"
+      }
+    }
+  ]
+}

@@ -1,0 +1,979 @@
+{
+  "rice_chem": {
+    "metadata": {
+      "dataset_key": "rice_chem",
+      "official_name": "RiceChem (Automated Long Answer Grading)",
+      "source_url": "https://huggingface.co/datasets/nlpatunt/D_Rice_Chem",
+      "original_repo": "https://github.com/luffycodes/Automated-Long-Answer-Grading",
+      "paper_citation": "Sonkar et al. (AIED 2024), 'Automated Long Answer Grading with RiceChem Dataset'",
+      "license": "Verified Permissive (MIT License)",
+      "commercial_use_allowed": true,
+      "language": "English",
+      "dataset_type": "TYPE A (Student answers with fine-grained criterion-level human grades)",
+      "training_suitability": "Primary training candidate",
+      "total_student_answers": 1264,
+      "total_questions": 4,
+      "total_conceptual_criteria": 27,
+      "total_raw_rubric_columns": 36,
+      "total_criterion_evaluation_pairs": 8876,
+      "suitability_reason": "Contains authentic long answers (mean 124.8 words, max 386 words) with 27 conceptual criteria across 4 questions, evaluated with binary presence/absence flags and explicit misconception flags by college instructors (8,876 usable training pairs).",
+      "local_path": "autorubric/ml/dataset_audit/raw_data/rice_chem"
+    },
+    "audit_statistics": {
+      "dataset_name": "RiceChem",
+      "domain": "Chemistry (College-level General Chemistry)",
+      "educational_level": "Undergraduate",
+      "total_records": 1264,
+      "total_questions": 4,
+      "total_rubric_criteria": 35,
+      "criteria_list": [
+        "3rd and 4th electrons ionized feel same core charge",
+        "3rd and 4th electrons ionized from n=3 shell and have same radius",
+        "5th electron ionized from n=2 shell and feels higher core charge",
+        "5th electron ionized from n=2 shell and has smaller radius",
+        "Blank",
+        "Combine to form compounds",
+        "Core charge calculation error",
+        "Correct response",
+        "Correctly states that frequency is proportional to energy of light",
+        "Explaining sentence 1: FULLY explains energy/frequency absorbed must equal the difference in energy levels in an electron",
+        "Explaining sentence 1: PARTIALLY explains energy/frequency absorbed must equal the difference in energy levels in an electron",
+        "Explaining sentence 1: energy levels of an electron in an atom are quantized",
+        "Explaining sentence 2: a minimum amount of energy is needed to eject an electron",
+        "Explaining sentence 2: any additional energy becomes kinetic energy",
+        "Fixed mass of one element",
+        "Incorrect",
+        "Incorrect statement included",
+        "Incorrect/Blank response",
+        "Indivisible unit of mass = atom",
+        "Integer/whole number ratio",
+        "Mass data in LoMP",
+        "Sentence 1 is correct. Valence bond theory describes that atomic orbitals must be half-filled to participate in covalent bonding.",
+        "Sentence 2: Correct number of hybrid orbitals. In this molecule, carbon must form three hybrid orbitals to form three electron domains.",
+        "Sentence 2: Correct type of hybrid orbitals. Carbon must form sp2 hybrid orbitals (from using a 2s and two 2p orbitals)",
+        "Sentence 3: Correct description of hybrid orbital bonds in nitrogen. Two sp2 orbitals form two sigma bonds.",
+        "Sentence 3: Correct description of unhybridized orbital bonds in nitrogen. Unhybridized p orbital forms pi bond",
+        "Sentence 3: Correct type of hybridization. Nitrogen is sp2 hybridized to form 3 electron domains",
+        "Sentence 3: Correctly states that nitrogen is hybridized",
+        "Whole numbers mean indivisible/discrete",
+        "correctly cites decreased electron electron repulsion",
+        "correctly explains relationship of potential energy to ionization energy",
+        "incorrect/misleading statement",
+        "incorrect/missing answer",
+        "partially explains relationship between potential energy and ionization energy",
+        "relates decreased electron electron repulsion to decreased potential energy"
+      ],
+      "length_stats": {
+        "count": 1240,
+        "mean": 124.8,
+        "median": 115.0,
+        "min": 2,
+        "max": 386,
+        "p25": 79.0,
+        "p75": 160.0,
+        "pct_below_20": 1.21,
+        "pct_20_to_100": 40.32,
+        "pct_100_to_250": 54.68,
+        "pct_above_250": 3.79
+      },
+      "score_distribution": {
+        "mean_score": 4.92,
+        "min_score": 0.0,
+        "max_score": 9.0
+      },
+      "missing_answers": 24,
+      "missing_prompts": 0,
+      "sample_records": [
+        {
+          "question_id": "Q1",
+          "prompt": "416344: When studying the emission sources within the Milky Way, a satellite detected interplanetary clouds containing silicon atoms that have lost five electrons.\nb) The ionization energies correspon...",
+          "student_response": "Coulomb's Law ([LaTeX: V\\left(r\\right)=\\frac{q_1q_2}{r}] (/equation_images/V%255Cleft(r%255Cright)%253D%255Cfrac%257Bq_1q_2%257D%257Br%257D)) takes into consideration really three things: electron-electron repulsion, nuclear charge ([LaTeX: Z_{eff_{ }}] (/equation_images/Z_%257Beff_%257B%2520%257D%2...",
+          "score": "5",
+          "criteria_evaluations": {
+            "correctly cites decreased electron electron repulsion": "True",
+            "relates decreased electron electron repulsion to decreased potential energy": "True",
+            "3rd and 4th electrons ionized feel same core charge": "True",
+            "3rd and 4th electrons ionized from n=3 shell and have same radius": "True",
+            "5th electron ionized from n=2 shell and feels higher core charge": "False",
+            "5th electron ionized from n=2 shell and has smaller radius": "False",
+            "correctly explains relationship of potential energy to ionization energy": "False",
+            "Core charge calculation error": "False",
+            "partially explains relationship between potential energy and ionization energy": "True"
+          },
+          "comments": ""
+        },
+        {
+          "question_id": "Q1",
+          "prompt": "416344: When studying the emission sources within the Milky Way, a satellite detected interplanetary clouds containing silicon atoms that have lost five electrons.\nb) The ionization energies correspon...",
+          "student_response": "The removal of each additional electron requires more energy because as electrons are being taken away, the electrons in the valence shell are experiencing a\u00c2\u00a0 higher core charge. For example, the third and fourth electrons to be removed feel a core charge of 14-10=4 while the fifth experiences a co...",
+          "score": "6.5",
+          "criteria_evaluations": {
+            "correctly cites decreased electron electron repulsion": "True",
+            "relates decreased electron electron repulsion to decreased potential energy": "True",
+            "3rd and 4th electrons ionized feel same core charge": "True",
+            "3rd and 4th electrons ionized from n=3 shell and have same radius": "False",
+            "5th electron ionized from n=2 shell and feels higher core charge": "True",
+            "5th electron ionized from n=2 shell and has smaller radius": "True",
+            "correctly explains relationship of potential energy to ionization energy": "True",
+            "Core charge calculation error": "True",
+            "partially explains relationship between potential energy and ionization energy": "False"
+          },
+          "comments": ""
+        },
+        {
+          "question_id": "Q1",
+          "prompt": "416344: When studying the emission sources within the Milky Way, a satellite detected interplanetary clouds containing silicon atoms that have lost five electrons.\nb) The ionization energies correspon...",
+          "student_response": "The removal of each additional electron requires more energy than the removal of the previous electron due to a decrease in electron-electron repulsion. In Si, the electrons experience positive attraction to the nucleus and electron-repulsion from each other that can be modeled with Coulomb's Law (q...",
+          "score": "6",
+          "criteria_evaluations": {
+            "correctly cites decreased electron electron repulsion": "True",
+            "relates decreased electron electron repulsion to decreased potential energy": "True",
+            "3rd and 4th electrons ionized feel same core charge": "True",
+            "3rd and 4th electrons ionized from n=3 shell and have same radius": "True",
+            "5th electron ionized from n=2 shell and feels higher core charge": "True",
+            "5th electron ionized from n=2 shell and has smaller radius": "True",
+            "correctly explains relationship of potential energy to ionization energy": "False",
+            "Core charge calculation error": "False",
+            "partially explains relationship between potential energy and ionization energy": "False"
+          },
+          "comments": ""
+        }
+      ]
+    }
+  },
+  "jorgpt": {
+    "metadata": {
+      "dataset_key": "jorgpt",
+      "official_name": "JorGPT (Multilingual CS Student Answers & Grading Dataset)",
+      "source_url": "https://zenodo.org/records/18981627",
+      "original_repo": "https://github.com/UFV-INGINF/JorGPT",
+      "paper_citation": "Sanchez-Soriano et al. (2026), 'A Multilingual Dataset of Student Answers, Human Grading, and Multi-LLM Evaluations for Automated Assessment Research using JorGPT'",
+      "license": "Attribution Required (CC BY 4.0)",
+      "commercial_use_allowed": true,
+      "language": "English & Spanish",
+      "dataset_type": "TYPE B (Student answers with overall human grades + qualitative feedback)",
+      "training_suitability": "Supplementary / Validation candidate",
+      "total_student_answers": "183 local slice (3,041 in full Zenodo archive)",
+      "total_questions": 10,
+      "suitability_reason": "Contains authentic college-level computer science responses (mean 84.4 words, max 226 words). Downloaded local slice has 183 student responses across 10 questions with teacher grades (0-10) and qualitative feedback. Best suited for holistic validation and feedback gap analysis.",
+      "local_path": "autorubric/ml/dataset_audit/raw_data/jorgpt"
+    },
+    "audit_statistics": {
+      "dataset_name": "JorGPT",
+      "domain": "Computer Science (Software Eng, TDD, Spring Boot, Java/C)",
+      "educational_level": "Undergraduate",
+      "total_records": 183,
+      "total_questions": 11,
+      "length_stats": {
+        "count": 182,
+        "mean": 84.39,
+        "median": 80.0,
+        "min": 14,
+        "max": 226,
+        "p25": 52.0,
+        "p75": 111.5,
+        "pct_below_20": 1.1,
+        "pct_20_to_100": 64.84,
+        "pct_100_to_250": 34.07,
+        "pct_above_250": 0.0
+      },
+      "teacher_grade_distribution": {
+        "mean": 6.42,
+        "median": 6.0,
+        "min": 2.0,
+        "max": 10.0
+      },
+      "missing_answers": 1,
+      "missing_questions": 0,
+      "sample_records": [
+        {
+          "question_id": "Q004474161",
+          "question_text": "The TDD (Test-Driven Development) cycle consists of three main steps: Red, Green, and Refactor. 1. **Red**: In this initial phase, a developer writes a test for a new feature or functionality that doe...",
+          "ideal_answer": "The TDD cycle consists of three stages: first, a test is written that fails (Red) because the functionality has not yet been implemented. In the second phase (Green), the minimum code necessary for the test to pass is developed. Finally, in the Refac...",
+          "student_answer": "TDD in English is Test-Driven Development, which is a mechanism for independent testing in the project process. First, there is the red test, meaning that the tests are failing because the implementation is not in place. Second, there is the green test, which indicates that the necessary methods hav...",
+          "teacher_grade": "9.0",
+          "teacher_feedback": "You describe the three phases red-green-refactor well and how they work, but the importance is somewhat lacking: you need more ideas on how TDD guides design from the tests and improves quality and safety against errors.",
+          "deepseek_grade": "7.6"
+        },
+        {
+          "question_id": "Q799823558",
+          "question_text": "Compare TDD with a traditional testing approach in software development....",
+          "ideal_answer": "TDD and the traditional testing approach fundamentally differ in their sequence and purpose. In TDD, tests are written before the code, serving as specifications and guides for development. In contrast, in a traditional approach, the code is develope...",
+          "student_answer": "TDD helps us verify that the implementation of the methods in the practice and their usage are correct. Initially, we test that the tests work, meaning they fail because there is no implementation. We then proceed to implement the methods and check their functionality, which means they would pass th...",
+          "teacher_grade": "7.0",
+          "teacher_feedback": "It describes the TDD cycle well and the idea of writing tests first versus writing code first, but the comparison is somewhat shallow and there is confusion when stating that if it fails, the test method is changed instead of the code.",
+          "deepseek_grade": "6.6"
+        },
+        {
+          "question_id": "Q675600740",
+          "question_text": "Test-Driven Development (TDD) is a software development approach that emphasizes writing tests before writing the corresponding code. Here are some best practices in TDD and their impact on software q...",
+          "ideal_answer": "Good practices in TDD include writing only the necessary tests to make them fail, avoiding code duplication, and regularly refactoring. These practices ensure that development remains focused and efficient, reducing code complexity and improving main...",
+          "student_answer": "The good practices of TDD are: * The code for each test must be independent of each other. * The implementation must be clear, with comments explaining what each method does. * The implementation of each test, for each method to verify the test, must be independent of the others. * First, the test w...",
+          "teacher_grade": "6.0",
+          "teacher_feedback": "You mention some good practices (test independence, clarity) and describe the TDD cycle well, but you barely talk about writing only the necessary tests, refactoring to eliminate duplications, and how that improves the maintainability and robustness of the software.",
+          "deepseek_grade": "5.9"
+        }
+      ]
+    }
+  },
+  "dsa_rubriceval": {
+    "metadata": {
+      "dataset_key": "dsa_rubriceval",
+      "official_name": "DSA-RubricEval",
+      "source_url": "https://github.com/javedkhansheikh-ship-it/DSA-RubricEval",
+      "original_repo": "https://github.com/javedkhansheikh-ship-it/DSA-RubricEval",
+      "paper_citation": "Sheikh et al. (2025/2026), 'DSA-RubricEval: Pedagogically Grounded Rubric Assessment for Data Structures & Algorithms'",
+      "license": "Verified Permissive (MIT License)",
+      "commercial_use_allowed": true,
+      "language": "English",
+      "dataset_type": "TYPE A (Student answers with criterion-level human grades)",
+      "training_suitability": "Primary training candidate",
+      "total_student_answers": "60 responses (59 unique response texts across 5 students)",
+      "total_questions": 12,
+      "total_rubric_dimensions": 5,
+      "total_rubric_criteria": 60,
+      "total_criterion_evaluation_pairs": 300,
+      "suitability_reason": "Evaluates technical long answers in DSA across 5 distinct rubric dimensions (Explanation, Comparison, Terminology, Logical Flow, Use Case) aligned with Bloom's taxonomy, evaluated on a 1-4 ordinal scale (300 evaluation records in NLP CSV).",
+      "local_path": "autorubric/ml/dataset_audit/raw_data/dsa_rubriceval"
+    },
+    "audit_statistics": {
+      "dataset_name": "DSA-RubricEval",
+      "domain": "Computer Science (Data Structures & Algorithms)",
+      "educational_level": "Undergraduate",
+      "total_records": 300,
+      "total_questions": 0,
+      "total_students": 5,
+      "total_rubric_criteria": 60,
+      "rubric_dimensions": [
+        "Access and Traversal Differences",
+        "Advantages & Disadvantages",
+        "Clarity and Coherence",
+        "Clarity and Formatting",
+        "Clarity and Presentation",
+        "Code Quality and Syntax",
+        "Comparison",
+        "Comparison of Memory Allocation",
+        "Conceptual Explanation of Traversal",
+        "Conclusion / Justification of Preference",
+        "Correct Definition of Arrays and Linked Lists",
+        "Correct Post-order Output",
+        "Correct Stack Behavior",
+        "Correct Understanding of Traversals",
+        "Correctness of Algorithm",
+        "Correctness of Algorithm Logic",
+        "Correctness of Logic (All 3 Cases)",
+        "Data Structures Used",
+        "Definition of Pointers",
+        "Depth of Reasoning",
+        "Evaluation / Recommendation",
+        "Example / Illustration",
+        "Example Clarity and Relevance",
+        "Explanation",
+        "Explanation of Call by Reference",
+        "Explanation of Call by Value",
+        "Explanation of Stack Concept",
+        "Final Stack Content",
+        "Identification of both implementations",
+        "Insertion and Deletion Analysis",
+        "Logical Flow",
+        "Logical Steps Shown",
+        "Optional Example or Illustration",
+        "Presentation / Clarity",
+        "Presentation and Clarity",
+        "Real-world Relevance / Contextual Application",
+        "Sequential Access Advantage",
+        "Significance of Pointers",
+        "Stability and Relevance to Patient Data",
+        "Step-by-Step Reasoning",
+        "Structural Comparison (Approach)",
+        "Syntax and Structure (if code is required)",
+        "Terminology",
+        "Terminology Usage",
+        "Time and Space Complexity",
+        "Time and Space Complexity Analysis",
+        "Tree Reconstruction Accuracy",
+        "Understanding of External Sorting Context",
+        "Understanding of LIFO Principle",
+        "Understanding of Linked List Concept",
+        "Understanding of Recursive Behavior",
+        "Understanding of Structural Differences",
+        "Use Case",
+        "Use Cases / Application Scenarios",
+        "Use of Correct Terminology",
+        "Use of Examples / Clarity",
+        "Use of Pointers and Memory Handling",
+        "Use of Proper Pointers/References"
+      ],
+      "bloom_distribution": {
+        "Remember": 50,
+        "Understand": 50,
+        "Apply": 50,
+        "Analyze": 50,
+        "Evaluate": 50,
+        "Create": 50
+      },
+      "score_distribution": {
+        "1.0": 5.67,
+        "2.0": 47.67,
+        "3.0": 37.0,
+        "4.0": 9.67
+      },
+      "length_stats": {
+        "count": 300,
+        "mean": 99.5,
+        "median": 73.0,
+        "min": 2,
+        "max": 385,
+        "p25": 40.0,
+        "p75": 123.0,
+        "pct_below_20": 10.0,
+        "pct_20_to_100": 55.0,
+        "pct_100_to_250": 25.0,
+        "pct_above_250": 10.0
+      },
+      "missing_answers": 0,
+      "sample_records": [
+        {
+          "question_id": "",
+          "bloom_level": "Remember",
+          "rubric_criterion": "Explanation (NQ001_Expl)",
+          "student_id": "MASKED_STUDENT",
+          "response_text": "A circular list allows for efficient traversal from the last node back to the first, enabling continuous looping without needing extra checks, unlike a doubly linked list....",
+          "model_answer": "A circular linked list offers advantage of efficient traversal from the last to the first node without needing additional checks or pointers, as the last node automatically links back to the first. This structure is ideal for applications requiring c...",
+          "criterion_score": "3"
+        },
+        {
+          "question_id": "",
+          "bloom_level": "Remember",
+          "rubric_criterion": "Explanation (NQ001_Expl)",
+          "student_id": "MASKED_STUDENT",
+          "response_text": "Memmory efficiency,simplified deletion,continues looping,ease traversal etc....",
+          "model_answer": "A circular linked list offers advantage of efficient traversal from the last to the first node without needing additional checks or pointers, as the last node automatically links back to the first. This structure is ideal for applications requiring c...",
+          "criterion_score": "2"
+        },
+        {
+          "question_id": "",
+          "bloom_level": "Remember",
+          "rubric_criterion": "Explanation (NQ001_Expl)",
+          "student_id": "MASKED_STUDENT",
+          "response_text": "circular linked list is more memory efficient than doubly linked list because doubly linked list contains pointers to both next and previous nodes along with data field but whereas circular linked just has data in both previous and next nodes...",
+          "model_answer": "A circular linked list offers advantage of efficient traversal from the last to the first node without needing additional checks or pointers, as the last node automatically links back to the first. This structure is ideal for applications requiring c...",
+          "criterion_score": "3"
+        }
+      ]
+    }
+  },
+  "medly": {
+    "metadata": {
+      "dataset_key": "medly",
+      "official_name": "Medly Marking Benchmark",
+      "source_url": "https://github.com/medlyai/medly-marking-benchmark",
+      "original_repo": "https://github.com/medlyai/medly-marking-benchmark",
+      "paper_citation": "Fox et al. (2026), 'LLM Performance on a Real, Double-Marked GCSE Benchmark'",
+      "license": "Attribution Required (CC BY 4.0)",
+      "commercial_use_allowed": true,
+      "language": "English",
+      "dataset_type": "TYPE B (Multimodal student answers with double human examiner marks & mark schemes)",
+      "training_suitability": "Primary independent evaluation candidate",
+      "total_student_answers": "480 total (240 typed English essays, 240 handwritten math canvases)",
+      "total_questions": 12,
+      "suitability_reason": "Provides 240 full-page GCSE English essays (mean 274.3 words, max 1,333 words) double-marked by 2 senior examiners with full mark schemes; plus 240 handwritten math canvas sheets. Primary independent evaluation benchmark for long-answer scoring.",
+      "local_path": "autorubric/ml/dataset_audit/raw_data/medly"
+    },
+    "audit_statistics": {
+      "dataset_name": "Medly Marking Benchmark",
+      "domain": "English Language & Mathematics",
+      "educational_level": "GCSE (Secondary / High School Grade 10)",
+      "total_records": 480,
+      "typed_english_essays": 240,
+      "handwritten_maths_canvases": 240,
+      "english_essay_length_stats": {
+        "count": 240,
+        "mean": 274.25,
+        "median": 224.5,
+        "min": 1,
+        "max": 1333,
+        "p25": 145.75,
+        "p75": 377.5,
+        "pct_below_20": 4.17,
+        "pct_20_to_100": 12.92,
+        "pct_100_to_250": 39.58,
+        "pct_above_250": 43.33
+      },
+      "inter_examiner_agreement": {
+        "mean_examiner_1": 6.46,
+        "mean_examiner_2": 6.68,
+        "mean_absolute_difference": 1.26,
+        "exact_agreement_pct": 50.62,
+        "within_1_mark_pct": 72.5
+      },
+      "sample_records": [
+        {
+          "answer_id": "eng_0001",
+          "question_id": "english_01",
+          "subject": "english",
+          "modality": "typed",
+          "markmax": "8",
+          "examiner_1_mark": "5",
+          "examiner_2_mark": "5",
+          "question_text": "Look in detail at this extract, from \"Dust drifted through the pale light\" to \"the reason you had come no longer mattered.\": How does the writer use language here to describe the atmosphere of the lib...",
+          "markscheme_sample": "========================================\nASSESSMENT OBJECTIVE\n========================================\nAO2: Explain, comment on and analyse how writers use language and structure to achieve effects and influence readers, using relevant subject termin...",
+          "student_answer_sample": "The writer describes the atmosphere of the library as an old magical place, almost like a labyrinth.\n\nThe writer uses a metaphor to compare the library to a labyrinth, \"the shelves stretched deeper\" and \"losing sense of direction\", \"wandering... no longer mattered\". These suggest the idea of a confu..."
+        },
+        {
+          "answer_id": "eng_0002",
+          "question_id": "english_01",
+          "subject": "english",
+          "modality": "typed",
+          "markmax": "8",
+          "examiner_1_mark": "7",
+          "examiner_2_mark": "7",
+          "question_text": "Look in detail at this extract, from \"Dust drifted through the pale light\" to \"the reason you had come no longer mattered.\": How does the writer use language here to describe the atmosphere of the lib...",
+          "markscheme_sample": "========================================\nASSESSMENT OBJECTIVE\n========================================\nAO2: Explain, comment on and analyse how writers use language and structure to achieve effects and influence readers, using relevant subject termin...",
+          "student_answer_sample": "The writer describes the atmosphere of the library as blissful. This is shown when the author writes that dust \"drifted through the pale light and settled slowly\". This removes motion, noise, and tension. It invites the reader to pause and observe, which mirrors the emotional state of contentment. F..."
+        },
+        {
+          "answer_id": "eng_0003",
+          "question_id": "english_01",
+          "subject": "english",
+          "modality": "typed",
+          "markmax": "8",
+          "examiner_1_mark": "4",
+          "examiner_2_mark": "7",
+          "question_text": "Look in detail at this extract, from \"Dust drifted through the pale light\" to \"the reason you had come no longer mattered.\": How does the writer use language here to describe the atmosphere of the lib...",
+          "markscheme_sample": "========================================\nASSESSMENT OBJECTIVE\n========================================\nAO2: Explain, comment on and analyse how writers use language and structure to achieve effects and influence readers, using relevant subject termin...",
+          "student_answer_sample": "The writer uses zoomorphism to portray the quiet in the library as temporary. This can be implied when it says, \"She slowed without consciously deciding to, careful not to disturb the quiet.\" The verb 'disturb' implies that the quiet is extremely fragile, showing that the peace in the library is har..."
+        }
+      ]
+    }
+  },
+  "alice": {
+    "metadata": {
+      "dataset_key": "alice",
+      "official_name": "ALICE (A Large-Scale German Benchmark for Rubric-Based ASAS)",
+      "source_url": "https://github.com/Szhifan/emnlp2026alice",
+      "original_repo": "https://aclanthology.org/2026.emnlp-main.667/",
+      "paper_citation": "Sun et al. (EMNLP 2026), 'Alice: A Large-Scale German Benchmark for Rubric-Based Multi-Dimensional Automatic Short Answer Scoring'",
+      "license": "Restricted (CC BY-NC-SA 4.0)",
+      "commercial_use_allowed": false,
+      "language": "German",
+      "dataset_type": "TYPE A (Student answers with fine-grained Knowledge Element & Skill rubric scores)",
+      "training_suitability": "Research benchmark only (German)",
+      "total_student_answers": "16,572 total (10,781 in train.json, 2,695 in test_ua.json, 3,096 in test_uq.json)",
+      "total_questions": 112,
+      "suitability_reason": "16,572 student answers across 112 questions from school Physics, Chemistry, Biology, and Math, with explicit Knowledge Element rubrics (0-3). Restricted to non-commercial research by CC BY-NC-SA 4.0 and in German.",
+      "local_path": "autorubric/ml/dataset_audit/raw_data/alice"
+    },
+    "audit_statistics": {
+      "dataset_name": "ALICE",
+      "domain": "Physics, Chemistry, Biology, Mathematics (German)",
+      "educational_level": "Secondary / High School",
+      "total_train_records": 10781,
+      "total_unique_questions": 90,
+      "answer_length_stats": {
+        "count": 10781,
+        "mean": 27.41,
+        "median": 21.0,
+        "min": 0,
+        "max": 650,
+        "p25": 11.0,
+        "p75": 35.0,
+        "pct_below_20": 46.76,
+        "pct_20_to_100": 51.41,
+        "pct_100_to_250": 1.72,
+        "pct_above_250": 0.12
+      },
+      "learning_performance_distribution": {
+        "0": 3747,
+        "2": 3229,
+        "1": 3805
+      },
+      "knowledge_elements_distribution": {
+        "0": 10883,
+        "3": 8135,
+        "1": 1566,
+        "2": 3399
+      },
+      "skills_distribution": {
+        "0": 3442,
+        "2": 7646,
+        "1": 554
+      },
+      "sample_records": [
+        {
+          "id": "train_1",
+          "question_id": "physik_5",
+          "subject": "physik",
+          "prompt": "In dem Video siehst du die abstrakte Funktionsweise eines klassischen Gaskraftwerks.\nBeschreibe die Funktionsweise in eigenen Worten....",
+          "solution": "In den Dampfkessel wird \u00fcber die Wasserzufuhr Wasser eingeleitet. Der Dampfkessel wird \u00fcber eine Gas-angetriebene W\u00e4rmequelle erhitzt und das Wasser verdampft. Durch den erh\u00f6hten Druck str\u00f6mt das Gas ...",
+          "student_answer": "Das Wasser flie\u00dft durch die Wasserzufuhr in den Dampfkessel und wird erhitzt .\nDadurch steigt der Dampf und geht durch die Dampfd\u00fcse in die Dampfturbine und treibt sie dadurch an ....",
+          "learning_performance_score": "2",
+          "knowledge_element_scores": {
+            "Elektrische Energie": "0",
+            "Chemische Energie": "0",
+            "Thermische Energie": "3",
+            "Kinetische Energie": "3",
+            "Umwandlung": "1"
+          },
+          "skills_scores": {
+            "Beschreiben die vorliegenden Daten": "2"
+          }
+        },
+        {
+          "id": "train_2",
+          "question_id": "physik_29",
+          "subject": "physik",
+          "prompt": "Beschreibe den Versuch in eigenen Worten und notiere die Ergebnisse der Strahlungsleistungsmessung....",
+          "solution": "Es sind drei Lampen zu sehen: eine Energiesparlampe, eine Gl\u00fchlampe und eine LED. Au\u00dferdem haben wir ein Strahlungsleistungsmessger\u00e4t zur Verf\u00fcgung. Nun schalten wir die Lampen nacheinander einzeln an...",
+          "student_answer": "Alles leuchtet gleich viel und ben\u00f6tigt gleich viel Watt...",
+          "learning_performance_score": "2",
+          "knowledge_element_scores": {
+            "Strahlungsenergie": "3"
+          },
+          "skills_scores": {
+            "Beschreiben den Experimentieraufbau": "0",
+            "Beschreiben die vorliegenden Daten": "0",
+            "Formulieren erste Zusammenh\u00e4nge, Muster und Strukturen in den Daten": "2"
+          }
+        },
+        {
+          "id": "train_5",
+          "question_id": "physik_8",
+          "subject": "physik",
+          "prompt": "Beschreibe die Bedeutung des Wirkungsgrades f\u00fcr Energieumwandlungen....",
+          "solution": "Der Wirkungsgrad beschreibt, welcher Anteil der zugef\u00fchrten, elektrischen Energie, in die gew\u00fcnschte Energieform, Strahlungsenergie, umgewandelt wird. Ein hoher Wirkungsgrad bedeutet, dass viel Elektr...",
+          "student_answer": "Mit dem Wirkungsgrad wird die Effizienz , der Energieumwandlungen beschrieben ....",
+          "learning_performance_score": "1",
+          "knowledge_element_scores": {
+            "Umwandlung": "1"
+          },
+          "skills_scores": {
+            "Reasoning": "2"
+          }
+        }
+      ]
+    }
+  },
+  "asap_plus_plus": {
+    "metadata": {
+      "dataset_key": "asap_plus_plus",
+      "official_name": "ASAP++ (Attribute-Enriched Essay Scoring)",
+      "source_url": "https://huggingface.co/datasets/nlpatunt/D_ASAP_plus_plus",
+      "original_repo": "https://sandeepmathias.github.io/asap_plus_plus/",
+      "paper_citation": "Mathias & Bhattacharyya (LREC 2018), 'ASAP++: Enriching the ASAP Automated Essay Grading Dataset with Essay Attribute Scores'",
+      "license": "Restricted (Kaggle Research Derived)",
+      "commercial_use_allowed": false,
+      "language": "English",
+      "dataset_type": "TYPE D (Long essays with trait-level writing quality scores)",
+      "training_suitability": "Not suitable for answer checker (Writing traits)",
+      "total_student_answers": 7480,
+      "suitability_reason": "Contains 7,480 essays scored across 6 writing traits (Content, Organization, Word Choice, Fluency, Conventions, Prompt Adherence). Measures writing quality rather than conceptual correctness.",
+      "local_path": "autorubric/ml/dataset_audit/raw_data/asap_plus_plus"
+    },
+    "audit_statistics": {
+      "dataset_name": "ASAP++",
+      "domain": "English Language Arts (Persuasive, Narrative, Expository Essays)",
+      "educational_level": "Middle / High School (Grades 7-10)",
+      "total_records_analyzed": 7480,
+      "length_stats": {
+        "count": 7479,
+        "mean": 206.96,
+        "median": 157.0,
+        "min": 2,
+        "max": 1033,
+        "p25": 94.0,
+        "p75": 292.0,
+        "pct_below_20": 0.86,
+        "pct_20_to_100": 26.7,
+        "pct_100_to_250": 43.47,
+        "pct_above_250": 28.97
+      },
+      "trait_score_summary": {
+        "Content": {
+          "mean": 2.23,
+          "min": 0.0,
+          "max": 6.0
+        },
+        "Organization": {
+          "mean": 3.36,
+          "min": 0.0,
+          "max": 6.0
+        },
+        "Word Choice": {
+          "mean": 3.38,
+          "min": 1.0,
+          "max": 6.0
+        },
+        "Sentence Fluency": {
+          "mean": 3.54,
+          "min": 1.0,
+          "max": 6.0
+        },
+        "Conventions": {
+          "mean": 3.42,
+          "min": 1.0,
+          "max": 6.0
+        },
+        "Prompt Adherence": {
+          "mean": 1.6,
+          "min": 0.0,
+          "max": 4.0
+        }
+      },
+      "sample_records": [
+        {
+          "essay_id": "4656",
+          "essay_set": "2",
+          "essay_sample": "I think there should be no books taken off the shelfs. Somethings might be offisive to some people but other people might need those books for a research, projects,etc. People need to read to understand why some people think that somethings are offensive toward other people. Every book should be on ...",
+          "traits": {
+            "Content": "3.0",
+            "Organization": "3.0",
+            "Word Choice": "3.0",
+            "Sentence Fluency": "3.0",
+            "Conventions": "3.0",
+            "Prompt Adherence": ""
+          }
+        },
+        {
+          "essay_id": "6029",
+          "essay_set": "3",
+          "essay_sample": "The features of the selling effect the cyclist a lot. One factor that would effect the cyclist would be the heat. Also, because of this factor, he\u0092s pobably suffering from lack of water. He\u0092s probably really hot seeing he\u0092s the only one cut in the middle of nowhere for what looks like miles. Another...",
+          "traits": {
+            "Content": "1.0",
+            "Organization": "",
+            "Word Choice": "",
+            "Sentence Fluency": "",
+            "Conventions": "",
+            "Prompt Adherence": "1.0"
+          }
+        },
+        {
+          "essay_id": "10576",
+          "essay_set": "4",
+          "essay_sample": "The author concludes the story with this paragraph to show @CAPS1 strength and encouragement. When she\u0092s willing and able she will take the test again with more confidence. Saeng says this to herself to help her get through until she can drive. She\u0092s saying by next spring she\u0092ll take her test. By ne...",
+          "traits": {
+            "Content": "2.0",
+            "Organization": "",
+            "Word Choice": "",
+            "Sentence Fluency": "",
+            "Conventions": "",
+            "Prompt Adherence": "2.0"
+          }
+        }
+      ]
+    }
+  },
+  "asap_aes": {
+    "metadata": {
+      "dataset_key": "asap_aes",
+      "official_name": "ASAP-AES (Hewlett Foundation Automated Essay Scoring)",
+      "source_url": "https://www.kaggle.com/c/asap-aes",
+      "original_repo": "https://huggingface.co/datasets/nlpatunt/D_ASAP-AES",
+      "paper_citation": "Shermis & Hamner (2012), 'Contrasting State-of-the-Art Automated Scoring of Essays: Analysis'",
+      "license": "Restricted (Kaggle Competition Rules)",
+      "commercial_use_allowed": false,
+      "language": "English",
+      "dataset_type": "TYPE D (Long essays with holistic writing-quality scores)",
+      "training_suitability": "Not suitable for answer checker (Writing quality)",
+      "total_student_answers": "12,976 total (9,083 in train.csv, 2,595 in validation.csv, 1,300 in test.csv)",
+      "suitability_reason": "Contains 12,976 essays across 8 prompts. Focuses strictly on holistic writing proficiency without reference answer verification or criterion-level conceptual grading.",
+      "local_path": "autorubric/ml/dataset_audit/raw_data/asap_aes"
+    },
+    "audit_statistics": {
+      "dataset_name": "ASAP-AES",
+      "domain": "English Essays (Hewlett Foundation)",
+      "educational_level": "Middle / High School (Grades 7-10)",
+      "total_records_analyzed": 9083,
+      "essay_set_counts": {
+        "8": 506,
+        "5": 1264,
+        "7": 1098,
+        "6": 1260,
+        "4": 1239,
+        "3": 1208,
+        "2": 1260,
+        "1": 1248
+      },
+      "length_stats": {
+        "count": 9083,
+        "mean": 225.88,
+        "median": 166.0,
+        "min": 4,
+        "max": 1069,
+        "p25": 100.0,
+        "p75": 311.0,
+        "pct_below_20": 0.65,
+        "pct_20_to_100": 24.49,
+        "pct_100_to_250": 43.7,
+        "pct_above_250": 31.17
+      },
+      "score_stats": {
+        "mean": 6.79,
+        "min": 0.0,
+        "max": 55.0
+      },
+      "sample_records": [
+        {
+          "essay_id": "21193",
+          "essay_set": "8",
+          "essay_sample": "For a year and two months I'd devoted my life to horses, school, and @CAPS1. We started off as friends in @CAPS2 grade, and it escalated to a relationship in @LOCATION1 grade. We ended up breaking up later on that year, but we continued to remain 'friends'. Obviously I still cared for @CAPS1, but I ...",
+          "domain1_score": "40",
+          "rater1_domain1": "15",
+          "rater2_domain1": "20"
+        },
+        {
+          "essay_id": "12541",
+          "essay_set": "5",
+          "essay_sample": "The author of this story created quite a mood in these few paragraphs. As I read this I could feel a warm welcoming from home. The mood would have to be greatful and happy. Feelings of which we are expected to feel on @CAPS1. The author talks about his kind parents and loving family. About how his p...",
+          "domain1_score": "2",
+          "rater1_domain1": "2",
+          "rater2_domain1": "2"
+        },
+        {
+          "essay_id": "19369",
+          "essay_set": "7",
+          "essay_sample": "Once I went to @CAPS1 world and we were waiting for about @NUM1 hours to get on this stupid rude. I was they because I had my @ORGANIZATION1 so I played that but on to an hour I got bored. I picked on my sisters and it was on watching them get mad. Then I got bored with that so I just sat down on th...",
+          "domain1_score": "15",
+          "rater1_domain1": "8",
+          "rater2_domain1": "7"
+        }
+      ]
+    }
+  },
+  "csee": {
+    "metadata": {
+      "dataset_key": "csee",
+      "official_name": "CSEE (Chinese Student English Essays)",
+      "source_url": "https://huggingface.co/datasets/nlpatunt/D_CSEE",
+      "original_repo": "https://huggingface.co/datasets/Xiaochr/Chinese-Student-English-Essay",
+      "paper_citation": "Xiao et al. (LAK 2025), 'Human-AI Collaborative Essay Scoring: A Dual-Process Framework with LLMs'",
+      "license": "Restricted (CC BY-NC 4.0)",
+      "commercial_use_allowed": false,
+      "language": "English (Chinese EFL High School)",
+      "dataset_type": "TYPE D (Student essays with broad linguistic dimension scores)",
+      "training_suitability": "Not suitable for answer checker (Writing quality)",
+      "total_student_answers": "500 sample analyzed (2,500 total corpus)",
+      "suitability_reason": "Contains high school English writing essays scored on Content, Language, and Structure. Lacks factual reference answers and subject-matter conceptual criteria.",
+      "local_path": "autorubric/ml/dataset_audit/raw_data/csee"
+    },
+    "audit_statistics": {
+      "dataset_name": "CSEE (Chinese Student English Essays)",
+      "domain": "English (ESL / EFL High School)",
+      "educational_level": "High School (Grades 10-12)",
+      "total_records_analyzed": 500,
+      "length_stats": {
+        "count": 500,
+        "mean": 135.65,
+        "median": 135.0,
+        "min": 35,
+        "max": 251,
+        "p25": 117.75,
+        "p75": 153.5,
+        "pct_below_20": 0.0,
+        "pct_20_to_100": 10.0,
+        "pct_100_to_250": 89.8,
+        "pct_above_250": 0.2
+      },
+      "score_stats": {
+        "overall_mean": 10.84,
+        "overall_max": 17.5,
+        "content_mean": 4.11,
+        "language_mean": 4.16,
+        "structure_mean": 2.58
+      },
+      "sample_records": [
+        {
+          "essay_id": "11292706",
+          "prompt": "Suppose you are Li Hua, a senior high school student at Hongxing High School. Recently, you received a letter from your British friend Jim, learning that his plan to go on a bike trip with friends for...",
+          "essay_sample": "Dear Jim,\nI'm sad to hear that your plan of traveling by bike for a week are not accept by your parents. I'm writing to comfort your feelings and give you some suggestion.\nFirst of all, don't be sad about it. It's commen that parents don't agree with your thoughts. I know you just want to have some ...",
+          "overall_score": "11.5",
+          "content_score": "4.5",
+          "language_score": "4.5",
+          "structure_score": "2.5"
+        },
+        {
+          "essay_id": "11129660",
+          "prompt": "Suppose you are Li Hua, a senior student at Hongxing High School. Your school is currently soliciting ideas for the senior graduation ceremony. You are interested in participating and have formed some...",
+          "essay_sample": "Dear Jim,\nOur school is collecting activity plans for the graduation ceremony. I'd like to share my plan with you.\nIn my plan, at the beginning of the ceremony, the headmaster will make a conclusion of years on behalf of all teachers. The headmaster will also show the expectations of the students. A...",
+          "overall_score": "12.5",
+          "content_score": "5",
+          "language_score": "4.5",
+          "structure_score": "3"
+        },
+        {
+          "essay_id": "11035433",
+          "prompt": "Suppose you are Li Hua, a senior student at Hongxing High School. Your school is currently soliciting ideas for the senior graduation ceremony. You are interested in participating and have formed some...",
+          "essay_sample": "Dear Jim,\nI am glad to write to you to listen to your opinion of my idea. I hope you can generously tell me about your suggestion of Graduation Program.\nFirst, all the students and their teachers is going to take a group photo in their gorgeous clothes. Then, they will exchange the graduation handbo...",
+          "overall_score": "12",
+          "content_score": "4.5",
+          "language_score": "4.5",
+          "structure_score": "3"
+        }
+      ]
+    }
+  },
+  "asag2024": {
+    "metadata": {
+      "dataset_key": "asag2024",
+      "official_name": "ASAG2024 (Automated Short Answer Grading Benchmark)",
+      "source_url": "https://huggingface.co/datasets/Meyerger/ASAG2024",
+      "original_repo": "https://github.com/GeroVanMi/ASAG2024",
+      "paper_citation": "Meyer et al. (SIGCSE-Virtual 2024), 'ASAG2024: A Combined Benchmark for Short Answer Grading'",
+      "license": "Restricted (Compound Academic Aggregation)",
+      "commercial_use_allowed": false,
+      "language": "English",
+      "dataset_type": "TYPE B & C (Short answers with holistic normalized grades)",
+      "training_suitability": "Supplementary transfer candidate",
+      "total_student_answers": "17,089 total (15,190 in train.parquet, 1,899 in test.parquet)",
+      "suitability_reason": "Aggregates 7 historical benchmarks (SciEntsBank, Beetle, SAF, Mohler, Stita, CU-NLP, DigiKlausur). 72.2% of answers are under 20 words (mean 24.7 words). Excellent for semantic alignment, but cannot train long-answer models alone.",
+      "local_path": "autorubric/ml/dataset_audit/raw_data/asag2024"
+    },
+    "audit_statistics": {
+      "dataset_name": "ASAG2024",
+      "domain": "Multi-domain Short Answer Benchmark (SciEntsBank, Beetle, SAF, Mohler, Stita, CU-NLP)",
+      "educational_level": "Primary to Undergraduate",
+      "total_records": 17089,
+      "train_records": 15190,
+      "test_records": 1899,
+      "constituent_source_overlap_train": {
+        "SciEntsBank": 8611,
+        "SAF": 1974,
+        "Stita": 260,
+        "Beetle": 3179,
+        "Mohler": 512,
+        "DigiKlausur": 517,
+        "CU-NLP": 137
+      },
+      "constituent_source_overlap_test": {
+        "SAF": 263,
+        "Beetle": 388,
+        "SciEntsBank": 1073,
+        "DigiKlausur": 67,
+        "Stita": 33,
+        "Mohler": 63,
+        "CU-NLP": 12
+      },
+      "length_stats": {
+        "count": 17051,
+        "mean": 24.69,
+        "median": 12.0,
+        "min": 0,
+        "max": 551,
+        "p25": 7.0,
+        "p75": 21.5,
+        "pct_below_20": 72.18,
+        "pct_20_to_100": 23.33,
+        "pct_100_to_250": 3.9,
+        "pct_above_250": 0.59
+      },
+      "normalized_grade_stats": {
+        "mean": 0.65,
+        "median": 0.67,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "sample_records": [
+        {
+          "data_source": "SciEntsBank",
+          "question": "Look at the 2 pictures of drops on a flat, waterproof surface. The drop on the left is soapy water and the drop on the right is plain water. What causes the plain water to look like it does?...",
+          "reference_answer": "Surface tension causes the plain water to look like a bead....",
+          "provided_answer": "The plain water looks like it does because plain water is supposed to turn into a dome when it is on a flat surface....",
+          "grade": 0.0,
+          "normalized_grade": 0.0
+        },
+        {
+          "data_source": "SAF",
+          "question": "What is the \u201cDynamic Host Configuration Protocol (DHCP)\u201d? What is it used for? ...",
+          "reference_answer": "The Dynamic Host Configuration Protocol (DHCP) is a network management protocol used in Internet Protocol (IP) networks, whereby a DHCP server dynamically assigns an IP address and other network confi...",
+          "provided_answer": "The Dynamic Host Configuration Protocol (DHCP) is Internet Protocol based on the special server that uses for manually or automatically IP addresses assignment and other network configuration parameters, such as subnet masks and default gateways, to ...",
+          "grade": 1.0,
+          "normalized_grade": 1.0
+        },
+        {
+          "data_source": "SciEntsBank",
+          "question": "Why does the level of the water in the straw go up when the bottle-and-straw thermometer is heated?...",
+          "reference_answer": "Water expands when water is heated....",
+          "provided_answer": "Because the hotter it is the higher it goes up....",
+          "grade": 0.0,
+          "normalized_grade": 0.0
+        }
+      ]
+    }
+  },
+  "mohler": {
+    "metadata": {
+      "dataset_key": "mohler",
+      "official_name": "Mohler ASAG (Texas Computer Science)",
+      "source_url": "https://huggingface.co/datasets/nkazi/MohlerASAG",
+      "original_repo": "https://aclanthology.org/P11-1076/",
+      "paper_citation": "Mohler et al. (ACL 2011), 'Learning to Grade Short Answer Questions using Semantic Similarity Measures and Dependency Graph Alignments'",
+      "license": "Attribution Required (CC BY 4.0)",
+      "commercial_use_allowed": true,
+      "language": "English",
+      "dataset_type": "TYPE B (Short student answers with holistic 0-5 scores from 2 raters)",
+      "training_suitability": "Supplementary transfer candidate",
+      "total_student_answers": "2,273 open-ended responses across 79 questions",
+      "suitability_reason": "Contains 2,273 CS responses across 79 questions, but average length is only 21.1 words (56.1% under 20 words). Ingested already inside ASAG2024.",
+      "local_path": "autorubric/ml/dataset_audit/raw_data/mohler"
+    },
+    "audit_statistics": {
+      "dataset_name": "Mohler ASAG (Texas CS)",
+      "domain": "Computer Science (Data Structures)",
+      "educational_level": "Undergraduate",
+      "total_open_ended_records": 2273,
+      "total_unique_questions": 79,
+      "length_stats": {
+        "count": 2273,
+        "mean": 21.05,
+        "median": 18.0,
+        "min": 2,
+        "max": 191,
+        "p25": 11.0,
+        "p75": 27.0,
+        "pct_below_20": 56.09,
+        "pct_20_to_100": 43.64,
+        "pct_100_to_250": 0.26,
+        "pct_above_250": 0.0
+      },
+      "inter_rater_stats": {
+        "mean_diff": 0.95,
+        "exact_agreement_pct": 55.57,
+        "within_1_point_pct": 77.91
+      },
+      "score_avg_stats": {
+        "mean": 4.18,
+        "min": 0.0,
+        "max": 5.0
+      },
+      "sample_records": [
+        {
+          "id": "E01.Q01.A00",
+          "question": "What is the role of a prototype program in problem solving? <STOP>...",
+          "instructor_answer": "To simulate the behaviour of portions of the desired software product. <STOP>...",
+          "student_answer": "High risk problems are address in the prototype program to make sure that the program is feasible. <STOP> A prototype may also be used to show a company that the software can be possibly programmed. <STOP>...",
+          "score_grader_1": 3.0,
+          "score_grader_2": 4.0,
+          "score_avg": 3.5
+        },
+        {
+          "id": "E01.Q01.A01",
+          "question": "What is the role of a prototype program in problem solving? <STOP>...",
+          "instructor_answer": "To simulate the behaviour of portions of the desired software product. <STOP>...",
+          "student_answer": "To simulate portions of the desired final product with a quick and easy program that does a small specific job. <STOP> It is a way to help see what the problem is and how you may solve it in the final project. <STOP>...",
+          "score_grader_1": 5.0,
+          "score_grader_2": 5.0,
+          "score_avg": 5.0
+        },
+        {
+          "id": "E01.Q01.A02",
+          "question": "What is the role of a prototype program in problem solving? <STOP>...",
+          "instructor_answer": "To simulate the behaviour of portions of the desired software product. <STOP>...",
+          "student_answer": "A prototype program simulates the behaviors of portions of the desired software product to allow for error checking. <STOP>...",
+          "score_grader_1": 3.0,
+          "score_grader_2": 5.0,
+          "score_avg": 4.0
+        }
+      ]
+    }
+  }
+}

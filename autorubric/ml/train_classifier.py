@@ -404,7 +404,8 @@ def run_torch_training(args: argparse.Namespace) -> Dict[str, Any]:
         num_labels=len(LABEL_LIST),
         id2label=ID2LABEL,
         label2id=LABEL2ID,
-    ).to(device)
+    ).float().to(device)
+    print(f"Model parameter dtype: {next(model.parameters()).dtype}")
 
     train_encoded, train_trunc_stats = profile_and_encode_pairs(
         tokenizer, train_data, args.max_length, "train"
@@ -467,7 +468,7 @@ def run_torch_training(args: argparse.Namespace) -> Dict[str, Any]:
 
             with torch.amp.autocast("cuda", enabled=use_fp16):
                 logits = model(**input_batch).logits
-                raw_loss = loss_fn(logits, labels)
+                raw_loss = loss_fn(logits.float(), labels)
                 loss = raw_loss / args.grad_accum_steps
 
             scaler.scale(loss).backward()
@@ -499,7 +500,7 @@ def run_torch_training(args: argparse.Namespace) -> Dict[str, Any]:
                 input_batch = {k: v.to(device) for k, v in batch.items()}
                 with torch.amp.autocast("cuda", enabled=use_fp16):
                     logits = model(**input_batch).logits
-                    v_loss = loss_fn(logits, labels)
+                    v_loss = loss_fn(logits.float(), labels)
                 total_val_loss += v_loss.item()
                 val_preds.extend(torch.argmax(logits, dim=-1).cpu().tolist())
                 val_targets.extend(labels.cpu().tolist())
@@ -596,7 +597,7 @@ def run_held_out_test_eval(args: argparse.Namespace) -> Dict[str, Any]:
 
     test_data = load_held_out_test(Path(args.data_dir))
     tokenizer = AutoTokenizer.from_pretrained(ckpt_dir)
-    model = AutoModelForSequenceClassification.from_pretrained(ckpt_dir).to(device)
+    model = AutoModelForSequenceClassification.from_pretrained(ckpt_dir).float().to(device)
     model.eval()
 
     test_encoded, test_trunc_stats = profile_and_encode_pairs(

@@ -58,8 +58,30 @@ Until now, the backend only had a keyword-matching `mock` mode, and the training
 
 ---
 
-## Upcoming Phases
-- **Phase 2:** Run the 5 experiments on Google Colab T4 GPU and select the best checkpoint by Validation Macro-F1.
-- **Phase 3:** Run one-time evaluation on the 1,509 held-out test examples and export error cases.
-- **Phase 4:** Plug the trained checkpoint into `autorubric/backend/src/autorubric/evaluator/classifier.py` (replacing `mock` mode).
-- **Phase 5:** Write the final experiment & error analysis report.
+## Phase 2: Colab T4 GPU Training & Experiments (Done)
+- Trained **`microsoft/deberta-v3-base`** on Google Colab (`Tesla T4`, 14.56 GB VRAM) across 5 controlled runs (`seed=42`, `max_length=512`, `truncation="only_first"`):
+  - Fixed two Colab/DeBERTa quirks along the way: falling back to `longest_first` when a student answer alone exceeded `509` tokens, and casting the loaded model with `.float()` so `torch.float32` weights work cleanly with `--fp16` `GradScaler`.
+- **Best run on Validation (`N = 881`):** `exp2_unweighted_lr2e5_bs8_ep4_wd001` (`lr=2e-5`, effective `batch_size=8`, `weight_decay=0.01`, unweighted loss, best at Epoch 3, `1,154.39s`):
+  - **Validation Accuracy:** `0.7923` (vs. TF-IDF `0.6742`)
+  - **Validation Macro-F1:** `0.5136` (`FULL_CREDIT` F1 `0.8126`, `NO_CREDIT` F1 `0.8010`, `PARTIAL_CREDIT` F1 `0.4407`, `MISCONCEPTION` F1 `0.0000` with only 5 val samples)
+
+---
+
+## Phase 3: One-Time Held-Out Test Evaluation (Done)
+- Evaluated the winning `exp2` checkpoint **once** on the `1,509` held-out test pairs (`test_metrics.json`, `test_errors.csv`):
+  - **Student-answer truncation:** `0.0%` (`0 / 1,509` `text_b` trimmed).
+  - **Test Accuracy:** `0.1829` | **Test Macro-F1:** `0.1831`.
+  - **Key Finding:** `1,185` of `1,233` errors were `FULL_CREDIT -> NO_CREDIT` on unseen RiceChem Question Q4 (Leave-One-Question-Out domain shift when training on only 3 RiceChem questions).
+
+---
+
+## Phase 4: Backend Integration (Done)
+- Extracted the winning DeBERTa-v3-base checkpoint into `autorubric/ml/checkpoint/` and organized all 5 experiment logs under `autorubric/ml/experiments/`.
+- Updated `autorubric/backend/src/autorubric/evaluator/classifier.py` to support `EVALUATOR_MAX_LENGTH` (defaulting to `512` instead of hardcoded `128`) and `.float()` logits before softmax.
+- Verified `model_info()` with `EVALUATOR_BACKEND=cpu` detects `"weights_present": true` at `autorubric/ml/checkpoint/`.
+- Added `*.zip` to `.gitignore` (alongside existing `*.safetensors` / `*.bin`) so large model binaries stay out of git.
+
+---
+
+## Phase 5: Final Experiment Report (Done)
+- Created `autorubric/ml/DEBERTA_EXPERIMENT_REPORT.md` with full tables (truncation stats, 5-run comparison, epoch loss/F1 curves, per-class metrics, confusion matrices, error analysis, and next steps).

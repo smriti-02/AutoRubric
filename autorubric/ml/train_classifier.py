@@ -244,28 +244,20 @@ def profile_and_encode_pairs(
 
         if len(ids_a) + len(ids_b) > budget:
             if len(ids_b) >= budget:
-                # Even student answer alone exceeds budget; trim both (text_a dropped, text_b trimmed)
+                # Student answer alone exceeds budget; trim both to fit max_length
                 text_a_truncated += 1
                 text_b_truncated += 1
             else:
                 text_a_truncated += 1
 
+        trunc_mode = "longest_first" if len(ids_b) > budget else "only_first"
         enc = tokenizer(
             r["criterion"],
             r["response"],
-            truncation="only_first",
+            truncation=trunc_mode,
             max_length=max_length,
             padding=False,
         )
-        # Fallback if text_b alone exceeded max_length and only_first couldn't fit
-        if len(enc["input_ids"]) > max_length:
-            enc = tokenizer(
-                r["criterion"],
-                r["response"],
-                truncation=True,
-                max_length=max_length,
-                padding=False,
-            )
 
         encoded_items.append(
             {

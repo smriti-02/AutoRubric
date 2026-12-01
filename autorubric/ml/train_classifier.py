@@ -404,6 +404,7 @@ def run_torch_training(args: argparse.Namespace) -> Dict[str, Any]:
         num_labels=len(LABEL_LIST),
         id2label=ID2LABEL,
         label2id=LABEL2ID,
+        torch_dtype=torch.float32,
     ).to(device)
 
     train_encoded, train_trunc_stats = profile_and_encode_pairs(

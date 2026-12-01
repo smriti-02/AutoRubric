@@ -404,7 +404,6 @@ def run_torch_training(args: argparse.Namespace) -> Dict[str, Any]:
         num_labels=len(LABEL_LIST),
         id2label=ID2LABEL,
         label2id=LABEL2ID,
-        torch_dtype=torch.float32,
     ).to(device)
 
     train_encoded, train_trunc_stats = profile_and_encode_pairs(
@@ -481,6 +480,13 @@ def run_torch_training(args: argparse.Namespace) -> Dict[str, Any]:
                 scaler.update()
                 scheduler.step()
                 optimizer.zero_grad()
+
+            if step % 200 == 0 or step == len(train_loader):
+                print(
+                    f"  Epoch {epoch}/{args.epochs} - Step {step}/{len(train_loader)} "
+                    f"- Avg Loss: {total_train_loss / step:.4f}",
+                    flush=True,
+                )
 
         # Validation
         model.eval()

@@ -26,12 +26,16 @@ export type Criterion = z.infer<typeof CriterionSchema>;
 export const RubricSchema = z.object({
   id: z.string(),
   title: z.string().min(1, "Title is required"),
+  question: z.string().optional(),
+  reference_answer: z.string().optional(),
   criteria: z.array(CriterionSchema),
 });
 export type Rubric = z.infer<typeof RubricSchema>;
 
 export const CreateRubricRequestSchema = z.object({
   title: z.string().min(1, "Title is required"),
+  question: z.string().optional(),
+  reference_answer: z.string().optional(),
   criteria: z.array(CriterionSchema),
 });
 export type CreateRubricRequest = z.infer<typeof CreateRubricRequestSchema>;

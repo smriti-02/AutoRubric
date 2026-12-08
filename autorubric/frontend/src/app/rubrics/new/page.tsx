@@ -5,12 +5,14 @@ import { useRouter } from 'next/navigation';
 import { useMutation } from '@tanstack/react-query';
 import { createRubric } from '@/lib/api';
 import { Criterion } from '@/lib/api/schemas';
-import { Plus, Trash2, ChevronLeft, ArrowRight, Layers } from 'lucide-react';
+import { Plus, Trash2, ChevronLeft, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
 export default function NewRubricPage() {
   const router = useRouter();
   const [title, setTitle] = useState('');
+  const [question, setQuestion] = useState('');
+  const [referenceAnswer, setReferenceAnswer] = useState('');
   const [criteria, setCriteria] = useState<Criterion[]>([
     { id: 'c1', description: '', weight: 1.0, depends_on: [] }
   ]);
@@ -63,6 +65,7 @@ export default function NewRubricPage() {
       if (!c.id) return 'Criterion ID cannot be empty';
       if (ids.has(c.id)) return `Duplicate ID: ${c.id}`;
       ids.add(c.id);
+      if (!c.description.trim()) return `Description is required for ${c.id}`;
       if (c.weight <= 0) return `Weight must be positive for ${c.id}`;
     }
 
@@ -86,7 +89,12 @@ export default function NewRubricPage() {
       setError(valError);
       return;
     }
-    mutation.mutate({ title, criteria });
+    mutation.mutate({
+      title,
+      ...(question.trim() ? { question: question.trim() } : {}),
+      ...(referenceAnswer.trim() ? { reference_answer: referenceAnswer.trim() } : {}),
+      criteria
+    });
   };
 
   const addCriterion = () => {
@@ -139,6 +147,30 @@ export default function NewRubricPage() {
               value={title} 
               onChange={e => setTitle(e.target.value)} 
               required
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-medium text-zinc-600 mb-1.5 ml-1">
+              Exam Question <span className="text-zinc-400 font-normal">(Optional)</span>
+            </label>
+            <textarea
+              className="w-full px-4 py-2.5 rounded-xl bg-white/70 border border-black/[0.08] text-sm text-zinc-900 placeholder:text-zinc-400 focus:bg-white focus:border-zinc-900 focus:ring-4 focus:ring-zinc-900/5 outline-none transition-all duration-200 h-20 resize-y"
+              placeholder="e.g. Describe the mechanism of photosynthesis in green plants."
+              value={question}
+              onChange={e => setQuestion(e.target.value)}
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-medium text-zinc-600 mb-1.5 ml-1">
+              Reference / Ideal Answer <span className="text-zinc-400 font-normal">(Optional)</span>
+            </label>
+            <textarea
+              className="w-full px-4 py-2.5 rounded-xl bg-white/70 border border-black/[0.08] text-sm text-zinc-900 placeholder:text-zinc-400 focus:bg-white focus:border-zinc-900 focus:ring-4 focus:ring-zinc-900/5 outline-none transition-all duration-200 h-20 resize-y"
+              placeholder="Ideal answer used as grading context..."
+              value={referenceAnswer}
+              onChange={e => setReferenceAnswer(e.target.value)}
             />
           </div>
 

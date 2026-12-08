@@ -87,17 +87,42 @@ export default function RubricDetailPage() {
   return (
     <div className="max-w-4xl mx-auto p-6 bg-white shadow rounded border">
       <Link href="/" className="text-blue-600 hover:underline mb-4 inline-block">&larr; Back to Dashboard</Link>
-      <div className="flex items-center justify-between mb-6 pb-4 border-b">
+      <div className="flex items-center justify-between mb-6 pb-4 border-b gap-3 flex-wrap">
         <h1 className="text-3xl font-bold">{rubric.title}</h1>
-        <button
-          onClick={handleDelete}
-          disabled={isDeleting}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-rose-600 bg-rose-50 hover:bg-rose-100 transition-colors disabled:opacity-50"
-        >
-          <Trash2 className="w-3.5 h-3.5" />
-          <span>{isDeleting ? "Deleting..." : "Delete Rubric"}</span>
-        </button>
+        <div className="flex items-center gap-2">
+          <Link
+            href={`/upload?rubric_id=${encodeURIComponent(rubric.id)}`}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium text-white bg-zinc-900 hover:bg-black transition-colors"
+          >
+            Upload Student PDF
+          </Link>
+          <button
+            onClick={handleDelete}
+            disabled={isDeleting}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-rose-600 bg-rose-50 hover:bg-rose-100 transition-colors disabled:opacity-50"
+          >
+            <Trash2 className="w-3.5 h-3.5" />
+            <span>{isDeleting ? "Deleting..." : "Delete Rubric"}</span>
+          </button>
+        </div>
       </div>
+
+      {(rubric.question || rubric.reference_answer) && (
+        <div className="mb-6 space-y-3 p-4 rounded-xl bg-gray-50 border">
+          {rubric.question && (
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">Question</span>
+              <p className="text-sm text-gray-800 mt-1">{rubric.question}</p>
+            </div>
+          )}
+          {rubric.reference_answer && (
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">Reference Answer</span>
+              <p className="text-sm text-gray-700 mt-1">{rubric.reference_answer}</p>
+            </div>
+          )}
+        </div>
+      )}
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div>

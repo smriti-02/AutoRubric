@@ -122,7 +122,15 @@ def track_stage(stage_name: str, new_status: JobStatus):
 @track_stage("extract", JobStatus.EXTRACTING)
 def node_extract(state: PipelineState):
     from autorubric.extraction import extract
-    state["tokens"] = extract(state["pdf_bytes"])
+    from autorubric.core.errors import PermanentError
+
+    tokens = extract(state["pdf_bytes"])
+    if not tokens or not any(t.text and t.text.strip() for t in tokens):
+        raise PermanentError(
+            "No readable text could be extracted from this PDF. "
+            "Please upload a PDF containing selectable digital text."
+        )
+    state["tokens"] = tokens
     return state
 
 
@@ -193,178 +201,235 @@ class EvalPairAdapter:
 
 @track_stage("evaluate", JobStatus.EVALUATING)
 def node_evaluate(state: PipelineState):
-    # If Groq backend is selected, run fast LLM evaluation
-    if config.EVALUATOR_BACKEND == "groq" or os.environ.get("EVALUATOR_BACKEND") == "groq":
-        try:
-            from autorubric.evaluator.groq_evaluator import evaluate_submission_with_groq
-            from autorubric.contracts import Classification
-            import fitz
+    from autorubric.evaluator import classify_with_provenance, model_info
+    from autorubric.evaluator.classifier import get_evaluator_backend
+    from autorubric.contracts import Classification, EvalPair, Proposition, BBox
+    import re
 
-            full_text = ""
-            if state.get("pdf_bytes"):
-                try:
-                    doc = fitz.open(stream=state["pdf_bytes"], filetype="pdf")
-                    full_text = "\n".join(page.get_text() for page in doc).strip()
-                except Exception:
-                    pass
-            if not full_text and state.get("tokens"):
-                full_text = " ".join(t.text for t in state["tokens"]).strip()
+    backend = get_evaluator_backend()
+    rubric_meta = state.get("rubric_metadata") or {}
+    question_text = (rubric_meta.get("question") or "").strip()
+    reference_answer = (rubric_meta.get("reference_answer") or "").strip()
 
-            groq_evals = _run_sync(evaluate_submission_with_groq(full_text, state["rubric"]))
-            classifications = []
-            evidence_quotes = {}
-            prop_dict = {p.id: p for p in state.get("propositions", [])}
-            import re
+    # If Groq backend is explicitly configured, evaluate visible text only (never raw hidden tokens)
+    if backend == "groq":
+        from autorubric.evaluator.groq_evaluator import evaluate_submission_with_groq
 
-            if "propositions" not in state or state["propositions"] is None:
-                state["propositions"] = []
+        visible_tokens = [t.text for t in state.get("tokens", []) if not t.is_hidden]
+        visible_text = " ".join(visible_tokens).strip()
+        if not visible_text:
+            raise ValueError("No visible student answer text found for evaluation.")
 
-            for i, ev in enumerate(groq_evals):
-                cid = ev["criterion_id"]
-                quote = (ev.get("evidence_quote") or "").strip()
-                if quote:
-                    evidence_quotes[cid] = quote
+        prompt_prefix_parts = []
+        if question_text:
+            prompt_prefix_parts.append(f"Question: {question_text}")
+        if reference_answer:
+            prompt_prefix_parts.append(f"Reference Answer: {reference_answer}")
+        eval_text = ("\n".join(prompt_prefix_parts) + "\n\nStudent Answer:\n" + visible_text) if prompt_prefix_parts else visible_text
 
-                # Match against segmented propositions in state["propositions"]
-                matched_prop = None
-                best_overlap = 0
-                q_words = set(re.findall(r"\w+", quote.lower())) if quote else set()
+        groq_evals = _run_sync(evaluate_submission_with_groq(eval_text, state["rubric"]))
+        classifications = []
+        evidence_quotes: dict[str, str] = {}
+        criterion_feedback: dict[str, str] = {}
+        prop_dict = {p.id: p for p in state.get("propositions", [])}
+        used_heuristic_fallback = False
 
-                for p in state.get("propositions", []):
-                    p_lower = p.text.lower()
-                    if quote and (quote.lower() in p_lower or p_lower in quote.lower()):
+        if "propositions" not in state or state["propositions"] is None:
+            state["propositions"] = []
+
+        for i, ev in enumerate(groq_evals):
+            cid = ev["criterion_id"]
+            quote = (ev.get("evidence_quote") or "").strip()
+            reasoning = (ev.get("reasoning") or "").strip()
+            if quote:
+                evidence_quotes[cid] = quote
+            if reasoning:
+                criterion_feedback[cid] = reasoning
+                if reasoning.startswith("Heuristic overlap score:"):
+                    used_heuristic_fallback = True
+
+            matched_prop = None
+            best_overlap = 0
+            q_words = set(re.findall(r"\w+", quote.lower())) if quote else set()
+
+            for p in state.get("propositions", []):
+                if p.from_hidden_text:
+                    continue
+                p_lower = p.text.lower()
+                if quote and (quote.lower() in p_lower or p_lower in quote.lower()):
+                    matched_prop = p
+                    break
+                if q_words:
+                    p_words = set(re.findall(r"\w+", p_lower))
+                    overlap = len(q_words.intersection(p_words))
+                    if overlap > best_overlap:
+                        best_overlap = overlap
                         matched_prop = p
+
+            if not matched_prop and state.get("candidates"):
+                for cand in state["candidates"]:
+                    if cand.criterion_id == cid and cand.prop_id in prop_dict:
+                        matched_prop = prop_dict[cand.prop_id]
                         break
-                    if q_words:
-                        p_words = set(re.findall(r"\w+", p_lower))
-                        overlap = len(q_words.intersection(p_words))
-                        if overlap > best_overlap:
-                            best_overlap = overlap
-                            matched_prop = p
 
-                # Fallback to candidates from retrieval
-                if not matched_prop and state.get("candidates"):
-                    for cand in state["candidates"]:
-                        if cand.criterion_id == cid and cand.prop_id in prop_dict:
-                            matched_prop = prop_dict[cand.prop_id]
-                            break
+            if not matched_prop:
+                visible_props = [p for p in state.get("propositions", []) if not p.from_hidden_text]
+                if visible_props:
+                    matched_prop = visible_props[min(i, len(visible_props) - 1)]
 
-                # Fallback to existing proposition
-                if not matched_prop and state.get("propositions"):
-                    idx = min(i, len(state["propositions"]) - 1)
-                    matched_prop = state["propositions"][idx]
+            if not matched_prop:
+                matched_prop = Proposition(
+                    id=f"p_{cid}_{i}",
+                    doc_id=state.get("doc_id", "unknown"),
+                    text=quote or f"Assessment evidence for {cid}",
+                    token_ids=[],
+                    page=1,
+                    bboxes=[BBox(x=50.0, y=72.0 + i * 30.0, w=400.0, h=18.0, page=1)]
+                )
+                state["propositions"].append(matched_prop)
+                prop_dict[matched_prop.id] = matched_prop
 
-                # Fallback: synthesize a proposition so Critic finds it
-                if not matched_prop:
-                    from autorubric.contracts import Proposition, BBox
-                    matched_prop = Proposition(
-                        id=f"p_{cid}_{i}",
-                        doc_id=state.get("doc_id", "unknown"),
-                        text=quote or f"Assessment evidence for {cid}",
-                        token_ids=[],
-                        page=1,
-                        bboxes=[BBox(x=50.0, y=72.0 + i * 30.0, w=400.0, h=18.0, page=1)]
-                    )
-                    state["propositions"].append(matched_prop)
-                    prop_dict[matched_prop.id] = matched_prop
+            classifications.append(Classification(
+                id=f"cls_{cid}_{i}",
+                prop_id=matched_prop.id,
+                criterion_id=cid,
+                label=ev["label"],
+                confidence=ev["confidence"]
+            ))
 
-                classifications.append(Classification(
-                    id=f"cls_{cid}_{i}",
-                    prop_id=matched_prop.id,
-                    criterion_id=cid,
-                    label=ev["label"],
-                    confidence=ev["confidence"]
-                ))
+        info = model_info()
+        state["classifications"] = classifications
+        state["groq_evidence_quotes"] = evidence_quotes
+        state["criterion_feedback"] = criterion_feedback
+        state["evaluator_provenance"] = {
+            **info,
+            "actual_evaluator": "heuristic_mock" if used_heuristic_fallback else "groq_llm",
+            "fallback_used": used_heuristic_fallback,
+        }
+        return state
 
-            state["classifications"] = classifications
-            state["groq_evidence_quotes"] = evidence_quotes
-            return state
-        except Exception as e:
-            import logging
-            logging.getLogger(__name__).warning(f"Groq evaluation failed, continuing with standard evaluator: {e}")
-
-    # Standard / original ML evaluator flow (preserved intact)
-    prop_dict = {p.id: p for p in state.get("propositions", [])}
+    # Standard / ML transformer or explicit test mock evaluator flow
+    props = state.get("propositions", [])
+    prop_dict = {p.id: p for p in props}
     crit_dict = {c.id: c for c in state["rubric"].criteria}
-    
+    candidates = state.get("candidates", [])
+
+    # Preserve retrieved candidate pairs; also ensure each criterion has an anchor pair if visible answer exists
     eval_pairs = []
-    eval_pairs_dict = []
-    for cand in state.get("candidates", []):
+    seen_crit_ids = set()
+    for cand in candidates:
         p_text = prop_dict[cand.prop_id].text if cand.prop_id in prop_dict else ""
         c_text = crit_dict[cand.criterion_id].description if cand.criterion_id in crit_dict else ""
-        eval_pairs_dict.append({
-            "prop_id": cand.prop_id,
-            "criterion_id": cand.criterion_id,
-            "proposition_text": p_text,
-            "criterion_text": c_text,
-            "similarity": cand.similarity
-        })
-        from autorubric.contracts import EvalPair
+        seen_crit_ids.add(cand.criterion_id)
         eval_pairs.append(EvalPair(
             prop_id=cand.prop_id,
             criterion_id=cand.criterion_id,
             proposition_text=p_text,
             criterion_text=c_text,
+            question_text=question_text,
+            reference_answer=reference_answer,
             similarity=cand.similarity
         ))
-        
-    try:
+
+    visible_props = [p for p in props if not p.from_hidden_text and p.text.strip()]
+    if visible_props:
+        full_visible_passage = " ".join(p.text.strip() for p in visible_props)
+        anchor_prop = visible_props[0]
+        for crit in state["rubric"].criteria:
+            if crit.id not in seen_crit_ids:
+                eval_pairs.append(EvalPair(
+                    prop_id=anchor_prop.id,
+                    criterion_id=crit.id,
+                    proposition_text=full_visible_passage if backend in ("cpu", "gpu") else anchor_prop.text,
+                    criterion_text=crit.description,
+                    question_text=question_text,
+                    reference_answer=reference_answer,
+                    similarity=0.0,
+                ))
+
+    if os.environ.get("USE_CELERY_GPU_QUEUE", "false").lower() == "true":
         from autorubric.workers.tasks import evaluate_task
         from celery.result import allow_join_result
-        from autorubric.contracts import Classification
-        
+
+        eval_pairs_dict = [ep.model_dump() for ep in eval_pairs]
         with allow_join_result():
-            result_json = evaluate_task.delay(eval_pairs_dict).get(timeout=5)
+            result_json = evaluate_task.delay(eval_pairs_dict).get(timeout=30)
             classifications = [Classification.model_validate(c) for c in result_json]
-    except Exception:
-        from autorubric.evaluator import classify
-        classifications = classify(eval_pairs)
-        
+        provenance = {**model_info(), "actual_evaluator": f"celery_{backend}", "fallback_used": False}
+    else:
+        classifications, provenance = classify_with_provenance(eval_pairs)
+
     state["classifications"] = classifications
+    state["evaluator_provenance"] = provenance
     return state
 
 
 @track_stage("audit", JobStatus.AUDITING)
 def node_audit(state: PipelineState):
     from autorubric.audit import audit
-    state["verdicts"] = audit(state.get("classifications", []), state.get("tokens", []), state.get("propositions", []))
+    state["verdicts"] = audit(
+        state.get("classifications", []),
+        state.get("tokens", []),
+        state.get("propositions", []),
+        candidates=state.get("candidates", []),
+    )
     return state
 
 
 @track_stage("score", JobStatus.SCORING)
 def node_score(state: PipelineState):
+    from autorubric.contracts import Label, BBox
+
+    classifications = state.get("classifications", [])
+    verdicts = state.get("verdicts", [])
+    propositions = state.get("propositions", [])
+    rubric = state["rubric"]
+
     state["audit_bundle"] = {
-        "rubric": state["rubric"].model_dump(),
-        "classifications": [c.model_dump() for c in state.get("classifications", [])],
-        "verdicts": [v.model_dump() for v in state.get("verdicts", [])],
+        "rubric": rubric.model_dump(),
+        "classifications": [c.model_dump() for c in classifications],
+        "verdicts": [v.model_dump() for v in verdicts],
         "scorer_version": SCORER_VERSION
     }
-    
-    score_res = score(state.get("classifications", []), state["rubric"], state.get("verdicts", []), propositions=state.get("propositions", []))
+
+    score_res = score(classifications, rubric, verdicts, propositions=propositions)
     score_res.doc_id = state.get("doc_id", "unknown")
 
     # Locate evidence bounding boxes directly on the PDF for visual annotation
-    groq_quotes = state.get("groq_evidence_quotes", {})
-    prop_by_id = {p.id: p for p in state.get("propositions", [])}
-    crit_prop_map = {c.criterion_id: prop_by_id.get(c.prop_id) for c in state.get("classifications", [])}
+    rubric_meta = state.get("rubric_metadata") or {}
+    groq_quotes = state.get("groq_evidence_quotes") or {}
+    criterion_feedback = state.get("criterion_feedback") or {}
+    prop_by_id = {p.id: p for p in propositions}
+    crit_by_id = {c.id: c for c in rubric.criteria}
+    verdict_by_cls = {v.classification_id: v for v in verdicts}
+
+    # Determine best classification per criterion for evidence/confidence/feedback attachment
+    best_cls_by_crit = {}
+    for c in classifications:
+        credit_val = float(getattr(rubric.credit_map, c.label.name))
+        prev = best_cls_by_crit.get(c.criterion_id)
+        if prev is None:
+            best_cls_by_crit[c.criterion_id] = c
+        else:
+            prev_credit = float(getattr(rubric.credit_map, prev.label.name))
+            if (credit_val, c.confidence) > (prev_credit, prev.confidence):
+                best_cls_by_crit[c.criterion_id] = c
 
     if state.get("pdf_bytes"):
         import fitz
-        from autorubric.contracts import BBox
         try:
             doc = fitz.open(stream=state["pdf_bytes"], filetype="pdf")
             for crit in score_res.per_criterion:
-                # 1. From matched proposition
-                matched_p = crit_prop_map.get(crit.criterion_id)
-                if matched_p and matched_p.bboxes:
+                best_c = best_cls_by_crit.get(crit.criterion_id)
+                matched_p = prop_by_id.get(best_c.prop_id) if best_c else None
+                if matched_p and matched_p.bboxes and crit.trusted:
                     crit.evidence_bboxes = [
                         BBox(x=round(b.x, 2), y=round(b.y, 2), w=round(b.w, 2), h=round(b.h, 2), page=b.page)
                         for b in matched_p.bboxes
                     ]
 
-                # 2. Or from PDF text search for the evidence quote
                 quote = groq_quotes.get(crit.criterion_id, "").strip()
-                if quote and not crit.evidence_bboxes:
+                if quote and not crit.evidence_bboxes and crit.trusted:
                     search_candidates = [quote[:60]]
                     words = quote.split()
                     if len(words) >= 3:
@@ -389,8 +454,85 @@ def node_score(state: PipelineState):
         except Exception:
             pass
 
+    # Build enriched payload for DB & UI without breaking ScoreResult contract schema
+    score_data = score_res.model_dump()
+    review_reasons: list[str] = []
+    crit_res_map = {cr.criterion_id: cr for cr in score_res.per_criterion}
+
+    for crit_entry in score_data.get("per_criterion", []):
+        cid = crit_entry["criterion_id"]
+        crit_def = crit_by_id.get(cid)
+        best_c = best_cls_by_crit.get(cid)
+        matched_p = prop_by_id.get(best_c.prop_id) if best_c else None
+        crit_cls = [c for c in classifications if c.criterion_id == cid]
+
+        flags_list = []
+        seen_flag_codes = set()
+        for c in crit_cls:
+            v = verdict_by_cls.get(c.id)
+            if v:
+                for code in v.flags:
+                    if code not in seen_flag_codes:
+                        seen_flag_codes.add(code)
+                        flags_list.append({"code": code, "reason": v.reason})
+                if not v.trusted:
+                    review_reasons.append(f"Criterion {cid}: {v.reason or 'Untrusted classification'}")
+
+        expected_un_capped = (
+            float(getattr(rubric.credit_map, best_c.label.name))
+            if best_c is not None and crit_entry["trusted"]
+            else crit_entry["credit"]
+        )
+        is_capped = bool(
+            crit_entry["trusted"]
+            and best_c is not None
+            and crit_entry["credit"] < expected_un_capped - 1e-6
+        )
+
+        ev_text = (groq_quotes.get(cid) or (matched_p.text if matched_p else "") or "").strip()
+        fb_text = criterion_feedback.get(cid, "").strip()
+        if not fb_text:
+            lbl = crit_entry["label"]
+            desc = crit_def.description if crit_def else cid
+            if not crit_entry["trusted"]:
+                fb_text = "Flagged for manual review by security audit; marks withheld pending verification."
+            elif is_capped:
+                fb_text = (
+                    f"Matched evidence \"{ev_text[:180]}\", but marks were capped at PARTIAL_CREDIT "
+                    f"because prerequisite criterion ({', '.join(crit_def.depends_on if crit_def else [])}) was not satisfied."
+                )
+            elif lbl == Label.FULL_CREDIT.value:
+                fb_text = f"Full credit awarded. Evidence: \"{ev_text[:180]}\"" if ev_text else "Full credit awarded."
+            elif lbl == Label.PARTIAL_CREDIT.value:
+                fb_text = (
+                    f"Partial credit awarded based on \"{ev_text[:180]}\"; some details required by '{desc}' were incomplete."
+                    if ev_text else f"Partial credit awarded for '{desc}'."
+                )
+            elif lbl == Label.MISCONCEPTION.value:
+                fb_text = (
+                    f"Misconception detected in \"{ev_text[:180]}\" relative to '{desc}'."
+                    if ev_text else f"Misconception detected relative to '{desc}'."
+                )
+            else:
+                fb_text = f"No sufficient evidence found in the submission for: {desc}"
+
+        crit_entry["criterion_description"] = crit_def.description if crit_def else cid
+        crit_entry["weight"] = crit_def.weight if crit_def else 0.0
+        crit_entry["confidence"] = best_c.confidence if best_c else 0.0
+        crit_entry["capped"] = is_capped
+        crit_entry["evidence_text"] = ev_text
+        crit_entry["feedback"] = fb_text
+        crit_entry["flags"] = flags_list
+
+    if score_res.needs_review and not review_reasons:
+        review_reasons.append("One or more criteria require manual verification.")
+
+    score_data["review_reasons"] = review_reasons
+    score_data["rubric_title"] = rubric.title
+    score_data["question"] = rubric_meta.get("question", "")
+    state["enriched_score_data"] = score_data
     state["score"] = score_res
-    
+
     if score_res.needs_review:
         state["status"] = JobStatus.NEEDS_REVIEW
     return state

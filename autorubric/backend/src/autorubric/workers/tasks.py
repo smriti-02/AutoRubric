@@ -53,11 +53,16 @@ def execute_pipeline_sync(job_id: str, rubric_dict: dict, pdf_bytes: bytes, doc_
 
     graph = build_graph()
     rubric = Rubric.model_validate(rubric_dict)
+    rubric_metadata = {
+        "question": rubric_dict.get("question", "") if isinstance(rubric_dict, dict) else "",
+        "reference_answer": rubric_dict.get("reference_answer", "") if isinstance(rubric_dict, dict) else "",
+    }
 
     initial_state = {
         "job_id": job_id,
         "doc_id": real_doc_id,
         "rubric": rubric,
+        "rubric_metadata": rubric_metadata,
         "pdf_bytes": pdf_bytes,
         "status": JobStatus.QUEUED
     }
@@ -103,7 +108,7 @@ def execute_pipeline_sync(job_id: str, rubric_dict: dict, pdf_bytes: bytes, doc_
                         "audit": os.environ.get("STAGE_AUDIT_MODE", "real"),
                         "annotation": os.environ.get("STAGE_ANNOTATION_MODE", "real"),
                     }
-                    score_data = score_res.model_dump()
+                    score_data = result.get("enriched_score_data") or score_res.model_dump()
                     if "propositions" in result and result["propositions"] is not None:
                         score_data["propositions"] = [
                             p.model_dump() if hasattr(p, "model_dump") else p
@@ -111,7 +116,7 @@ def execute_pipeline_sync(job_id: str, rubric_dict: dict, pdf_bytes: bytes, doc_
                         ]
                     from autorubric.evaluator import model_info
                     score_data["provenance"] = {
-                        "evaluator": model_info(),
+                        "evaluator": result.get("evaluator_provenance") or model_info(),
                         "stage_modes": stage_modes,
                         "fixture_data_used": any(mode == "stub" for mode in stage_modes.values()),
                     }

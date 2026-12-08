@@ -15,6 +15,7 @@ from autorubric.contracts.rubric import Criterion, CreditMap
 from autorubric.core.config import config
 from autorubric.core.db import AsyncSessionLocal, RubricModel
 from autorubric.core.security import decode_access_token
+from autorubric.nlp.compiler import compile_rubric
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
@@ -35,18 +36,36 @@ def get_optional_user(token: Optional[str] = Depends(oauth2_scheme_optional)) ->
 
 # In-memory store for fast lookup and fallback
 _rubrics: Dict[str, Rubric] = {}
+_rubric_metadata: Dict[str, Dict[str, str]] = {}
+
+
+def _serialize_rubric_with_meta(rubric: Rubric, meta: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    out = rubric.model_dump()
+    m = meta or _rubric_metadata.get(rubric.id, {})
+    if m.get("question"):
+        out["question"] = m["question"]
+    if m.get("reference_answer"):
+        out["reference_answer"] = m["reference_answer"]
+    return out
 
 
 @router.get("")
-async def list_rubrics(current_user: Optional[Dict[str, Any]] = Depends(get_optional_user)) -> List[Rubric]:
-    rubric_map = dict(_rubrics)
+async def list_rubrics(current_user: Optional[Dict[str, Any]] = Depends(get_optional_user)) -> List[Dict[str, Any]]:
+    rubric_map: Dict[str, Dict[str, Any]] = {
+        rid: _serialize_rubric_with_meta(r) for rid, r in _rubrics.items()
+    }
     try:
         async with AsyncSessionLocal() as session:
             stmt = select(RubricModel)
             db_rubrics = (await session.execute(stmt)).scalars().all()
             for r in db_rubrics:
                 if r.data:
-                    rubric_map[r.id] = Rubric.model_validate(r.data)
+                    validated = Rubric.model_validate(r.data)
+                    meta = {
+                        "question": r.data.get("question", ""),
+                        "reference_answer": r.data.get("reference_answer", ""),
+                    }
+                    rubric_map[r.id] = _serialize_rubric_with_meta(validated, meta)
     except Exception as e:
         logger.warning(f"Could not query DB for rubrics list: {e}")
 
@@ -57,7 +76,7 @@ async def list_rubrics(current_user: Optional[Dict[str, Any]] = Depends(get_opti
             if fixture_path.exists():
                 with open(fixture_path, encoding="utf-8") as f:
                     default_rubric = Rubric.model_validate(json.load(f))
-                    rubric_map[default_rubric.id] = default_rubric
+                    rubric_map[default_rubric.id] = _serialize_rubric_with_meta(default_rubric)
         except Exception:
             pass
 
@@ -68,10 +87,14 @@ async def list_rubrics(current_user: Optional[Dict[str, Any]] = Depends(get_opti
 async def create_rubric(
     payload: Union[Rubric, Dict[str, Any]] = Body(...),
     current_user: Optional[Dict[str, Any]] = Depends(get_optional_user)
-) -> Rubric:
+) -> Dict[str, Any]:
+    question = ""
+    reference_answer = ""
     if isinstance(payload, dict):
         rubric_id = payload.get("id") or f"r_{uuid.uuid4().hex[:8]}"
         title = payload.get("title", "Untitled Rubric")
+        question = str(payload.get("question") or "").strip()
+        reference_answer = str(payload.get("reference_answer") or "").strip()
         raw_criteria = payload.get("criteria", [])
         criteria = [Criterion.model_validate(c) for c in raw_criteria]
 
@@ -85,46 +108,64 @@ async def create_rubric(
         if abs(total_weight - max_score) > 1e-4:
             max_score = total_weight
 
-        rubric = Rubric(
-            id=rubric_id,
-            title=title,
-            criteria=criteria,
-            credit_map=credit_map,
-            max_score=max_score,
-        )
+        raw_for_compile = {
+            "id": rubric_id,
+            "title": title,
+            "criteria": [c.model_dump() for c in criteria],
+            "credit_map": credit_map.model_dump(),
+            "max_score": max_score,
+        }
+        try:
+            rubric = compile_rubric(raw_for_compile)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
     else:
         rubric = payload
+        try:
+            compile_rubric(rubric.model_dump())
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     _rubrics[rubric.id] = rubric
+    _rubric_metadata[rubric.id] = {
+        "question": question,
+        "reference_answer": reference_answer,
+    }
+    stored_data = _serialize_rubric_with_meta(rubric, _rubric_metadata[rubric.id])
     try:
         async with AsyncSessionLocal() as session:
-            model = RubricModel(id=rubric.id, title=rubric.title, data=rubric.model_dump())
+            model = RubricModel(id=rubric.id, title=rubric.title, data=stored_data)
             await session.merge(model)
             await session.commit()
     except Exception as e:
         logger.warning(f"Could not persist rubric {rubric.id} to DB: {e}")
 
-    return rubric
+    return stored_data
 
 
 @router.get("/{rubric_id}")
 async def get_rubric(
     rubric_id: str,
     current_user: Optional[Dict[str, Any]] = Depends(get_optional_user)
-) -> Rubric:
+) -> Dict[str, Any]:
     try:
         async with AsyncSessionLocal() as session:
             res = await session.execute(select(RubricModel).where(RubricModel.id == rubric_id))
             row = res.scalar_one_or_none()
             if row and row.data:
                 rubric = Rubric.model_validate(row.data)
+                meta = {
+                    "question": row.data.get("question", ""),
+                    "reference_answer": row.data.get("reference_answer", ""),
+                }
                 _rubrics[rubric_id] = rubric
-                return rubric
+                _rubric_metadata[rubric_id] = meta
+                return _serialize_rubric_with_meta(rubric, meta)
     except Exception as e:
         logger.warning(f"Could not query DB for rubric {rubric_id}: {e}")
 
     if rubric_id in _rubrics:
-        return _rubrics[rubric_id]
+        return _serialize_rubric_with_meta(_rubrics[rubric_id])
 
     try:
         fixture_path = Path(__file__).parents[4] / "tests" / "fixtures" / "rubrics" / "rubric.json"

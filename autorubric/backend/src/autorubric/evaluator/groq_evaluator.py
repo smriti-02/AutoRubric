@@ -77,8 +77,13 @@ async def evaluate_submission_with_groq(
     """
     key = api_key or get_groq_api_key()
     if not key:
-        logger.warning("GROQ_API_KEY not found. Falling back to heuristic classification.")
-        return _heuristic_evaluation(pdf_text, rubric)
+        if os.environ.get("EVALUATOR_ALLOW_MOCK_FALLBACK", "false").lower() == "true":
+            logger.warning("GROQ_API_KEY not found. Falling back to heuristic classification (EVALUATOR_ALLOW_MOCK_FALLBACK=true).")
+            return _heuristic_evaluation(pdf_text, rubric)
+        raise RuntimeError(
+            "EVALUATOR_BACKEND=groq is selected, but GROQ_API_KEY is not configured. "
+            "Set GROQ_API_KEY or switch EVALUATOR_BACKEND."
+        )
 
     criteria_summary = "\n".join([
         f"- ID: {c.id} | Description: {c.description} | Weight: {c.weight}"
@@ -160,8 +165,11 @@ async def evaluate_submission_with_groq(
                     logger.warning(f"Request failed with model {model_name}: {ex}")
 
             if not resp or resp.status_code != 200:
-                logger.error("All candidate LLM models failed. Falling back to heuristic.")
-                return _heuristic_evaluation(pdf_text, rubric)
+                err_detail = f"{resp.status_code}: {resp.text[:300]}" if resp is not None else "no response"
+                if os.environ.get("EVALUATOR_ALLOW_MOCK_FALLBACK", "false").lower() == "true":
+                    logger.error(f"All candidate LLM models failed ({err_detail}). Falling back to heuristic.")
+                    return _heuristic_evaluation(pdf_text, rubric)
+                raise RuntimeError(f"Groq LLM evaluation failed across candidate models ({err_detail}).")
 
             data = resp.json()
             raw_content = data["choices"][0]["message"]["content"]
@@ -204,8 +212,10 @@ async def evaluate_submission_with_groq(
             return results
 
     except Exception as e:
-        logger.error(f"Groq evaluation call failed: {e}. Falling back to heuristic.")
-        return _heuristic_evaluation(pdf_text, rubric)
+        if os.environ.get("EVALUATOR_ALLOW_MOCK_FALLBACK", "false").lower() == "true":
+            logger.error(f"Groq evaluation call failed: {e}. Falling back to heuristic.")
+            return _heuristic_evaluation(pdf_text, rubric)
+        raise RuntimeError(f"Groq LLM evaluation failed: {e}") from e
 
 
 def _heuristic_evaluation(pdf_text: str, rubric: Rubric) -> List[Dict[str, Any]]:

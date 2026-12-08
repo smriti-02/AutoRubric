@@ -1,6 +1,13 @@
+import os
 import pytest
 from autorubric.workers.celery_app import celery_app
 from unittest.mock import AsyncMock, patch
+
+@pytest.fixture(autouse=True)
+def default_test_evaluator_backend(monkeypatch):
+    """Use mock evaluator in automated tests unless a test explicitly sets another backend."""
+    if "EVALUATOR_BACKEND" not in os.environ:
+        monkeypatch.setenv("EVALUATOR_BACKEND", "mock")
 
 @pytest.fixture(autouse=True)
 def celery_eager():

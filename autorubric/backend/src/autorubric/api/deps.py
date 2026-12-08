@@ -38,18 +38,12 @@ async def get_current_user(token: str = Depends(oauth2_scheme), session = Depend
         result = await session.execute(stmt)
         user = result.scalar_one_or_none()
     except Exception as e:
-        import logging, os
+        import logging
         logging.getLogger(__name__).warning(f"Could not fetch user from DB in get_current_user: {e}")
-        admin_email = os.environ.get("ADMIN_EMAIL", "admin@example.com").lower()
-        if payload.get("email", "").lower() == admin_email:
-            import uuid
-            return User(
-                id=target_id if hasattr(target_id, "hex") else uuid.uuid4(),
-                email=admin_email,
-                role="admin",
-                is_active=True
-            )
-        raise credentials_exception
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Authentication database unavailable",
+        )
     
     if user is None or not user.is_active:
         raise credentials_exception

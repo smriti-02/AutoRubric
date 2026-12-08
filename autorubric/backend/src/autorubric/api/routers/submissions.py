@@ -67,17 +67,10 @@ async def process_upload(
         logger.warning(f"Error fetching rubric from DB: {e}")
 
     if not rubric_dict:
-        from .rubrics import _rubrics
+        from .rubrics import _rubrics, _rubric_metadata
         if rubric_id in _rubrics:
             rubric_dict = _rubrics[rubric_id].model_dump()
-
-    if not rubric_dict:
-        import json
-        from pathlib import Path
-        fixture_path = Path(__file__).parents[4] / "tests" / "fixtures" / "rubrics" / "rubric.json"
-        if fixture_path.exists():
-            with open(fixture_path, encoding="utf-8") as f:
-                rubric_dict = json.load(f)
+            rubric_dict.update(_rubric_metadata.get(rubric_id, {}))
 
     if not rubric_dict:
         raise HTTPException(status_code=404, detail=f"Rubric '{rubric_id}' not found")

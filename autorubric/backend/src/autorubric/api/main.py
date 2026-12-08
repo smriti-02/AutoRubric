@@ -70,15 +70,6 @@ async def lifespan(app: FastAPI):
     logger.info(f"Stage Modes - Retrieval: {config.STAGE_RETRIEVAL_MODE}, Evaluation: {config.STAGE_EVALUATION_MODE}")
     logger.info(f"Stage Modes - Audit: {config.STAGE_AUDIT_MODE}, Annotation: {config.STAGE_ANNOTATION_MODE}")
     logger.info(f"Evaluator Backend: {config.EVALUATOR_BACKEND}")
-    
-    # Initialize DB schema if connection is available
-    try:
-        from autorubric.core.db import engine, Base
-        async with engine.begin() as conn:
-            await conn.run_sync(Base.metadata.create_all)
-        logger.info("Database schema verified/created successfully.")
-    except Exception as e:
-        logger.warning(f"Note: Database not reachable yet on startup: {e}")
         
     yield
 
@@ -137,31 +128,47 @@ async def health_check():
 
 @app.get("/health/ready")
 async def health_ready():
-    # Check Postgres
+    # Check DB (Postgres or SQLite)
     try:
         async with AsyncSessionLocal() as session:
             await session.execute(text("SELECT 1"))
     except Exception as e:
-        return {"status": "unhealthy", "reason": f"Postgres: {e}"}
+        return {"status": "unhealthy", "reason": f"Database: {e}"}
     
-    # Check Redis
+    # Check Redis (required only when Celery worker queue is required)
+    redis_status = "ok"
     try:
-        r = redis.from_url(config.REDIS_URL)
+        r = redis.from_url(config.REDIS_URL, socket_connect_timeout=0.5, socket_timeout=0.5)
         await r.ping()
         await r.close()
     except Exception as e:
-        return {"status": "unhealthy", "reason": f"Redis: {e}"}
-        
-    # Check model files
-    if config.EVALUATOR_BACKEND in ("cpu", "gpu"):
-        allow_fallback = os.environ.get("EVALUATOR_ALLOW_MOCK_FALLBACK", "false").lower() == "true"
-        if not allow_fallback and not os.path.exists("/app/models") and not os.path.exists("../models") and not os.path.exists("models"):
-            return {"status": "unhealthy", "reason": "Model files missing"}
+        if os.environ.get("REQUIRE_REDIS", "false").lower() == "true":
+            return {"status": "unhealthy", "reason": f"Redis: {e}"}
+        redis_status = "unavailable (using in-process background execution)"
+
+    info = model_info()
+    backend = info["backend"]
+    if backend in ("cpu", "gpu"):
+        if not info.get("weights_present") and not config.EVALUATOR_ALLOW_MOCK_FALLBACK:
+            return {
+                "status": "unhealthy",
+                "reason": info.get("checkpoint_error") or "Model weights missing or incompatible",
+                "provenance": {"evaluator": info},
+            }
+    elif backend == "groq":
+        from autorubric.evaluator.groq_evaluator import get_groq_api_key
+        if not get_groq_api_key() and not config.EVALUATOR_ALLOW_MOCK_FALLBACK:
+            return {
+                "status": "unhealthy",
+                "reason": "EVALUATOR_BACKEND=groq requires GROQ_API_KEY.",
+                "provenance": {"evaluator": info},
+            }
             
     return {
         "status": "ready",
+        "redis": redis_status,
         "provenance": {
-            "evaluator": model_info(),
+            "evaluator": info,
             "stage_modes": {
                 "extraction": config.STAGE_EXTRACTION_MODE,
                 "segmentation": config.STAGE_SEGMENTATION_MODE,

@@ -32,10 +32,10 @@ export default function JobPage() {
   if (error) return <div className="p-6 text-red-500">Failed to load job</div>;
 
   const currentStatus = job?.status || 'QUEUED';
-  const currentStageIdx = STAGES.indexOf(currentStatus);
   const isFailed = currentStatus === 'FAILED';
   const needsReview = currentStatus === 'NEEDS_REVIEW';
   const isDone = currentStatus === 'DONE';
+  const currentStageIdx = (isDone || needsReview) ? STAGES.length - 1 : STAGES.indexOf(currentStatus);
 
   return (
     <div className="max-w-2xl mx-auto p-6 bg-white shadow rounded border">

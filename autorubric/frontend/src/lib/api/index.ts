@@ -35,6 +35,8 @@ export async function createRubric(data: CreateRubricRequest): Promise<Rubric> {
   const fullPayload = {
     id: `r-${Date.now().toString(36)}`,
     title: data.title,
+    ...(data.question?.trim() ? { question: data.question.trim() } : {}),
+    ...(data.reference_answer?.trim() ? { reference_answer: data.reference_answer.trim() } : {}),
     criteria: data.criteria,
     credit_map: {
       FULL_CREDIT: 1.0,

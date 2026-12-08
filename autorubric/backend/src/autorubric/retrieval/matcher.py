@@ -16,13 +16,18 @@ _CRITERION_CACHE: Dict[Tuple[str, str], np.ndarray] = {}
 
 
 def _get_model():
-    """Lazily load the sentence-transformers model once per process."""
+    """Lazily load the embedding model once per process via transformers AutoModel."""
     global _MODEL
     if _MODEL is None:
         try:
-            from sentence_transformers import SentenceTransformer
-            _MODEL = SentenceTransformer(_MODEL_NAME)
-        except Exception as exc:
+            import torch
+            from transformers import AutoTokenizer, AutoModel
+
+            tokenizer = AutoTokenizer.from_pretrained(_MODEL_NAME)
+            model = AutoModel.from_pretrained(_MODEL_NAME)
+            model.eval()
+            _MODEL = (tokenizer, model)
+        except Exception:
             # Documented fallback if network/weights are unavailable
             _MODEL = "fallback"
     return _MODEL
@@ -59,11 +64,28 @@ def _encode_texts(texts: List[str]) -> np.ndarray:
     if not texts:
         return np.empty((0, 384), dtype=np.float32)
 
-    model = _get_model()
-    if model != "fallback":
+    model_bundle = _get_model()
+    if model_bundle != "fallback":
         try:
-            embeddings = model.encode(texts, convert_to_numpy=True, normalize_embeddings=True)
-            return embeddings.astype(np.float32)
+            import torch
+
+            tokenizer, model = model_bundle
+            encoded = tokenizer(
+                texts,
+                padding=True,
+                truncation=True,
+                max_length=256,
+                return_tensors="pt",
+            )
+            with torch.no_grad():
+                outputs = model(**encoded)
+                token_embeddings = outputs.last_hidden_state
+                mask = encoded["attention_mask"].unsqueeze(-1).expand(token_embeddings.size()).float()
+                sum_embeddings = torch.sum(token_embeddings * mask, dim=1)
+                sum_mask = torch.clamp(mask.sum(dim=1), min=1e-9)
+                pooled = sum_embeddings / sum_mask
+                normalized = torch.nn.functional.normalize(pooled, p=2, dim=1)
+                return normalized.cpu().numpy().astype(np.float32)
         except Exception:
             pass
 

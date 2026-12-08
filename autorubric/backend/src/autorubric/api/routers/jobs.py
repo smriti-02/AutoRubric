@@ -1,10 +1,13 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, BackgroundTasks
 from ..deps import get_current_user
 from autorubric.contracts import JobStatus
-from autorubric.core.db import AsyncSessionLocal, Job, JobEvent
+from autorubric.core.config import config
+from autorubric.core.db import AsyncSessionLocal, Job, JobEvent, Submission, RubricModel
+from autorubric.workers.tasks import execute_pipeline_sync
 from sqlalchemy import select
 from datetime import datetime
 import logging
+import os
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
@@ -45,15 +48,42 @@ async def get_job_status(job_id: str, current_user: dict = Depends(get_current_u
     raise HTTPException(status_code=404, detail="Job not found")
 
 @router.post("/{job_id}/retry")
-async def retry_job(job_id: str, current_user: dict = Depends(get_current_user)):
-    try:
-        async with AsyncSessionLocal() as session:
-            job = await session.get(Job, job_id)
-            if job:
-                job.status = JobStatus.QUEUED
-                job.error = None
-                await session.commit()
-    except Exception as e:
-        logger.warning(f"Could not retry job in DB: {e}")
+async def retry_job(
+    job_id: str,
+    background_tasks: BackgroundTasks,
+    current_user: dict = Depends(get_current_user),
+):
+    async with AsyncSessionLocal() as session:
+        job = await session.get(Job, job_id)
+        if not job:
+            raise HTTPException(status_code=404, detail="Job not found")
 
-    return {"message": "Job requeued", "job_id": job_id}
+        sub = await session.get(Submission, job.submission_id)
+        if not sub:
+            raise HTTPException(status_code=404, detail="Submission record not found")
+
+        r_model = await session.get(RubricModel, sub.rubric_id)
+        if not r_model or not r_model.data:
+            raise HTTPException(status_code=404, detail=f"Rubric '{sub.rubric_id}' not found")
+
+        pdf_path = os.path.join(config.UPLOADS_DIR, f"{sub.id}.pdf")
+        if not os.path.exists(pdf_path):
+            raise HTTPException(status_code=404, detail="Uploaded PDF file not found on disk")
+
+        with open(pdf_path, "rb") as f:
+            pdf_bytes = f.read()
+
+        rubric_dict = r_model.data
+        doc_id = sub.id
+        job.status = JobStatus.QUEUED
+        job.error = None
+        await session.commit()
+
+    def _safe_retry():
+        try:
+            execute_pipeline_sync(job_id, rubric_dict, pdf_bytes, doc_id=doc_id)
+        except Exception as exc:
+            logger.error(f"Retry execution failed for job {job_id}: {exc}", exc_info=True)
+
+    background_tasks.add_task(_safe_retry)
+    return {"message": "Job requeued", "job_id": job_id, "status": "QUEUED"}

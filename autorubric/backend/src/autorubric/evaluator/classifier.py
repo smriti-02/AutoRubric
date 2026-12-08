@@ -12,36 +12,146 @@ from __future__ import annotations
 import os
 import re
 import json
+import struct
 import logging
 from pathlib import Path
-from typing import List, Dict, Any, Optional, Union
+from typing import List, Dict, Any, Optional, Tuple, Union
 
 from autorubric.contracts import Label, Classification, Candidate, EvalPair
+from autorubric.core.config import config
 
 logger = logging.getLogger(__name__)
 
 _LOADED_MODEL = None
 _LOADED_TOKENIZER = None
 _LABEL_MAP = None
+_LOADED_MODEL_DIR = None
 
 
 def get_evaluator_backend() -> str:
-    return os.environ.get("EVALUATOR_BACKEND", "mock").lower()
+    return os.environ.get("EVALUATOR_BACKEND", config.EVALUATOR_BACKEND).lower()
+
+
+def _default_model_path() -> str:
+    env_path = os.environ.get("EVALUATOR_MODEL_PATH") or config.EVALUATOR_MODEL_PATH
+    if env_path:
+        return env_path
+    return str(Path(__file__).resolve().parents[4] / "ml" / "checkpoint")
+
+
+def inspect_checkpoint(model_dir: Optional[str] = None) -> Dict[str, Any]:
+    """Verify whether a model directory contains valid, compatible weights."""
+    target_dir = Path(model_dir or _default_model_path())
+    info: Dict[str, Any] = {
+        "model_path": str(target_dir),
+        "weights_present": False,
+        "weights_compatible": False,
+        "weight_file": None,
+        "architecture": None,
+        "model_type": None,
+        "checkpoint_error": None,
+    }
+
+    if not target_dir.is_dir():
+        info["checkpoint_error"] = f"Checkpoint directory not found: {target_dir}"
+        return info
+
+    cfg_path = target_dir / "config.json"
+    if not cfg_path.exists():
+        info["checkpoint_error"] = f"Missing config.json in {target_dir}"
+        return info
+
+    try:
+        cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        info["checkpoint_error"] = f"Invalid config.json in {target_dir}: {exc}"
+        return info
+
+    archs = cfg.get("architectures") or []
+    info["architecture"] = archs[0] if archs else None
+    info["model_type"] = cfg.get("model_type")
+    expected_hidden = cfg.get("hidden_size")
+
+    safetensors_path = target_dir / "model.safetensors"
+    bin_path = target_dir / "pytorch_model.bin"
+
+    if safetensors_path.exists() and safetensors_path.stat().st_size > 1024:
+        info["weight_file"] = safetensors_path.name
+        try:
+            with open(safetensors_path, "rb") as f:
+                header_len = struct.unpack("<Q", f.read(8))[0]
+                if header_len > 64 * 1024 * 1024:
+                    raise ValueError("Safetensors header unexpectedly large")
+                header = json.loads(f.read(header_len).decode("utf-8"))
+        except Exception as exc:
+            info["checkpoint_error"] = f"Corrupt model.safetensors header: {exc}"
+            return info
+
+        tensor_keys = [k for k in header.keys() if k != "__metadata__"]
+        if not tensor_keys:
+            info["checkpoint_error"] = "model.safetensors contains no tensors."
+            return info
+
+        expected_prefix = {
+            "deberta-v2": "deberta.",
+            "deberta": "deberta.",
+            "roberta": "roberta.",
+            "bert": "bert.",
+            "distilbert": "distilbert.",
+        }.get(str(info["model_type"] or "").lower())
+
+        if expected_prefix and not any(k.startswith(expected_prefix) for k in tensor_keys):
+            found_prefixes = sorted({k.split(".", 1)[0] for k in tensor_keys if "." in k})
+            info["checkpoint_error"] = (
+                f"Checkpoint architecture mismatch: config.json expects '{info['model_type']}' "
+                f"({expected_prefix}*) but {safetensors_path.name} contains {found_prefixes}."
+            )
+            return info
+
+        if expected_hidden is not None:
+            cls_w = header.get("classifier.weight") or header.get("classifier.out_proj.weight")
+            if cls_w and isinstance(cls_w.get("shape"), list) and len(cls_w["shape"]) == 2:
+                actual_hidden = cls_w["shape"][1]
+                if actual_hidden != expected_hidden:
+                    info["checkpoint_error"] = (
+                        f"Checkpoint hidden_size mismatch: config.json expects {expected_hidden} "
+                        f"but {safetensors_path.name} classifier has {actual_hidden}."
+                    )
+                    return info
+
+        info["weights_present"] = True
+        info["weights_compatible"] = True
+        return info
+
+    if bin_path.exists() and bin_path.stat().st_size > 1024:
+        info["weight_file"] = bin_path.name
+        info["weights_present"] = True
+        info["weights_compatible"] = True
+        return info
+
+    info["checkpoint_error"] = (
+        f"No model weight file (model.safetensors or pytorch_model.bin) found in {target_dir}. "
+        "Only config/tokenizer metadata is present."
+    )
+    return info
 
 
 def model_info() -> Dict[str, Any]:
     backend = get_evaluator_backend()
-    model_path = os.environ.get("EVALUATOR_MODEL_PATH", str(Path(__file__).resolve().parents[4] / "ml" / "checkpoint"))
-    has_weights = os.path.isdir(model_path) and any(os.scandir(model_path))
+    ckpt = inspect_checkpoint()
     return {
         "backend": backend,
         "display_name": {
-            "mock": "heuristic mock",
+            "mock": "heuristic mock (test-only)",
             "cpu": "fine-tuned transformer (CPU)",
             "gpu": "fine-tuned transformer (GPU)",
+            "groq": "Groq LLM evaluator",
         }.get(backend, backend),
-        "model_path": model_path,
-        "weights_present": has_weights,
+        "model_path": ckpt["model_path"],
+        "weights_present": ckpt["weights_present"],
+        "weights_compatible": ckpt["weights_compatible"],
+        "architecture": ckpt["architecture"],
+        "checkpoint_error": ckpt["checkpoint_error"],
         "version": "1.0.0",
         "taxonomy": ["FULL_CREDIT", "PARTIAL_CREDIT", "MISCONCEPTION", "NO_CREDIT"],
     }
@@ -111,20 +221,22 @@ def _classify_mock(pairs: List[Union[EvalPair, Candidate]]) -> List[Classificati
 
 
 def _load_transformer_model(device: str):
-    global _LOADED_MODEL, _LOADED_TOKENIZER, _LABEL_MAP
-    if _LOADED_MODEL is not None:
+    global _LOADED_MODEL, _LOADED_TOKENIZER, _LABEL_MAP, _LOADED_MODEL_DIR
+    model_dir = _default_model_path()
+    if _LOADED_MODEL is not None and _LOADED_MODEL_DIR == model_dir:
         return _LOADED_MODEL, _LOADED_TOKENIZER, _LABEL_MAP
 
-    model_dir = os.environ.get("EVALUATOR_MODEL_PATH", str(Path(__file__).resolve().parents[4] / "ml" / "checkpoint"))
-
-    if not os.path.isdir(model_dir) or not (Path(model_dir) / "config.json").exists():
+    ckpt = inspect_checkpoint(model_dir)
+    if not ckpt["weights_present"] or not ckpt["weights_compatible"]:
         allow_fallback = os.environ.get("EVALUATOR_ALLOW_MOCK_FALLBACK", "false").lower() == "true"
-        if allow_fallback:
-            logger.warning(f"Model checkpoint not found at {model_dir}. Falling back to mock backend.")
-            return None, None, None
-        raise FileNotFoundError(
-            f"Evaluator weights not found at {model_dir}. Set EVALUATOR_BACKEND=mock or provide model weights."
+        err_msg = (
+            f"Evaluator weights not found or incompatible at {model_dir}: "
+            f"{ckpt['checkpoint_error']} Set EVALUATOR_BACKEND=mock for tests or provide compatible weights."
         )
+        if allow_fallback:
+            logger.warning(f"{err_msg} Falling back to mock backend.")
+            return None, None, None
+        raise FileNotFoundError(err_msg)
 
     import torch
     from transformers import AutoTokenizer, AutoModelForSequenceClassification
@@ -138,36 +250,68 @@ def _load_transformer_model(device: str):
         _LABEL_MAP = {0: "FULL_CREDIT", 1: "PARTIAL_CREDIT", 2: "MISCONCEPTION", 3: "NO_CREDIT"}
 
     _LOADED_TOKENIZER = AutoTokenizer.from_pretrained(model_dir)
-    _LOADED_MODEL = AutoModelForSequenceClassification.from_pretrained(model_dir).to(device)
+    _LOADED_MODEL = AutoModelForSequenceClassification.from_pretrained(model_dir).float().to(device)
     _LOADED_MODEL.eval()
+    _LOADED_MODEL_DIR = model_dir
     return _LOADED_MODEL, _LOADED_TOKENIZER, _LABEL_MAP
 
 
-def _classify_torch(pairs: List[Union[EvalPair, Candidate]], device: str = "cpu") -> List[Classification]:
+def _format_text_a(pair: Union[EvalPair, Candidate]) -> str:
+    crit = (getattr(pair, "criterion_text", "") or "").strip()
+    q = (getattr(pair, "question_text", "") or "").strip()
+    ref = (getattr(pair, "reference_answer", "") or "").strip()
+    parts = []
+    if q:
+        parts.append(f"Question: {q}")
+    if crit:
+        parts.append(f"Rubric Criterion: {crit}" if q or ref else crit)
+    if ref:
+        parts.append(f"Reference Answer: {ref}")
+    return " | ".join(parts)
+
+
+def _classify_torch(
+    pairs: List[Union[EvalPair, Candidate]], device: str = "cpu"
+) -> Tuple[List[Classification], bool]:
     model, tokenizer, id2label = _load_transformer_model(device)
     if model is None:
-        return _classify_mock(pairs)
+        return _classify_mock(pairs), True
 
     import torch
 
     batch_size = int(os.environ.get("EVALUATOR_BATCH_SIZE", "16"))
     temperature = float(os.environ.get("EVALUATOR_TEMPERATURE", "1.0"))
     max_length = int(os.environ.get("EVALUATOR_MAX_LENGTH", "512"))
+    num_special = tokenizer.num_special_tokens_to_add(pair=True)
+    budget = max(16, max_length - num_special)
     results: List[Classification] = []
 
     for i in range(0, len(pairs), batch_size):
         batch = pairs[i : i + batch_size]
-        texts_a = [getattr(p, "criterion_text", "") or "" for p in batch]
-        texts_b = [getattr(p, "proposition_text", "") or "" for p in batch]
+        encoded_features = []
+        for p in batch:
+            text_a = _format_text_a(p)
+            text_b = (getattr(p, "proposition_text", "") or "").strip()
+            if not text_a or not text_b:
+                raise ValueError(
+                    f"Evaluator requires proposition_text and criterion_text "
+                    f"for {p.prop_id}/{p.criterion_id}; similarity alone cannot determine a label."
+                )
+            ids_b = tokenizer.encode(text_b, add_special_tokens=False)
+            trunc_mode = "longest_first" if len(ids_b) > budget else "only_first"
+            enc = tokenizer(
+                text_a,
+                text_b,
+                truncation=trunc_mode,
+                max_length=max_length,
+                padding=False,
+            )
+            feat = {"input_ids": enc["input_ids"], "attention_mask": enc["attention_mask"]}
+            if enc.get("token_type_ids") is not None:
+                feat["token_type_ids"] = enc["token_type_ids"]
+            encoded_features.append(feat)
 
-        encodings = tokenizer(
-            texts_a,
-            texts_b,
-            padding=True,
-            truncation=True,
-            max_length=max_length,
-            return_tensors="pt",
-        ).to(device)
+        encodings = tokenizer.pad(encoded_features, padding=True, return_tensors="pt").to(device)
 
         with torch.no_grad():
             logits = model(**encodings).logits.float()
@@ -187,7 +331,45 @@ def _classify_torch(pairs: List[Union[EvalPair, Candidate]], device: str = "cpu"
                 )
             )
 
-    return results
+    return results, False
+
+
+def classify_with_provenance(
+    pairs: List[Union[EvalPair, Candidate]],
+) -> Tuple[List[Classification], Dict[str, Any]]:
+    """Evaluate pairs and return both classifications and honest runtime provenance."""
+    info = model_info()
+    backend = info["backend"]
+    provenance = {
+        **info,
+        "actual_evaluator": backend,
+        "fallback_used": False,
+    }
+    if not pairs:
+        return [], provenance
+
+    if backend == "mock":
+        provenance["actual_evaluator"] = "heuristic_mock"
+        return _classify_mock(pairs), provenance
+    elif backend in ("cpu", "gpu"):
+        device = "cuda" if backend == "gpu" else "cpu"
+        try:
+            classifications, used_fallback = _classify_torch(pairs, device=device)
+            if used_fallback:
+                provenance["actual_evaluator"] = "heuristic_mock"
+                provenance["fallback_used"] = True
+            else:
+                provenance["actual_evaluator"] = f"transformer_{backend}"
+            return classifications, provenance
+        except FileNotFoundError:
+            if os.environ.get("EVALUATOR_ALLOW_MOCK_FALLBACK", "false").lower() == "true":
+                logger.warning("Evaluator weights missing; falling back to heuristic mock because EVALUATOR_ALLOW_MOCK_FALLBACK=true.")
+                provenance["actual_evaluator"] = "heuristic_mock"
+                provenance["fallback_used"] = True
+                return _classify_mock(pairs), provenance
+            raise
+    else:
+        raise ValueError(f"Unknown evaluator backend for classifier.classify: {backend!r}. Choose 'mock', 'cpu', or 'gpu'.")
 
 
 def classify(pairs: List[Union[EvalPair, Candidate]]) -> List[Classification]:
@@ -199,19 +381,5 @@ def classify(pairs: List[Union[EvalPair, Candidate]]) -> List[Classification]:
     - Confidence score between 0.0 and 1.0.
     - Empty input returns empty list.
     """
-    if not pairs:
-        return []
-
-    backend = get_evaluator_backend()
-    if backend in ("mock", "groq"):
-        return _classify_mock(pairs)
-    elif backend in ("cpu", "gpu"):
-        device = "cuda" if backend == "gpu" else "cpu"
-        try:
-            return _classify_torch(pairs, device=device)
-        except FileNotFoundError:
-            if os.environ.get("EVALUATOR_ALLOW_MOCK_FALLBACK", "false").lower() == "true":
-                return _classify_mock(pairs)
-            raise
-    else:
-        raise ValueError(f"Unknown evaluator backend: {backend!r}. Choose 'mock', 'cpu', 'gpu', or 'groq'.")
+    classifications, _ = classify_with_provenance(pairs)
+    return classifications

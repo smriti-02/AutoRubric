@@ -40,7 +40,13 @@ def _normalize_redis_url(url: str) -> str:
 
 class Config:
     APP_ENV = os.environ.get("APP_ENV", "dev").lower()
-    DATABASE_URL = _normalize_db_url(os.environ.get("DATABASE_URL", "postgresql+asyncpg://postgres:postgres@localhost:5432/autorubric"))
+    _default_sqlite_path = _current_file.parents[3] / "autorubric.db"
+    _default_db_url = (
+        f"sqlite+aiosqlite:///{_default_sqlite_path.as_posix()}"
+        if APP_ENV == "dev" and _default_sqlite_path.exists()
+        else "postgresql+asyncpg://postgres:postgres@localhost:5432/autorubric"
+    )
+    DATABASE_URL = _normalize_db_url(os.environ.get("DATABASE_URL", _default_db_url))
     REDIS_URL = _normalize_redis_url(os.environ.get("REDIS_URL", "redis://localhost:6379/0"))
     SECRET_KEY = os.environ.get("SECRET_KEY", "supersecret")
     JWT_SECRET = os.environ.get("JWT_SECRET", "jwtsecret")
@@ -55,12 +61,17 @@ class Config:
     STAGE_AUDIT_MODE = os.environ.get("STAGE_AUDIT_MODE", "real")
     STAGE_ANNOTATION_MODE = os.environ.get("STAGE_ANNOTATION_MODE", "real")
     
-    EVALUATOR_BACKEND = os.environ.get("EVALUATOR_BACKEND", "groq").lower() # mock, cpu, gpu, groq
+    EVALUATOR_BACKEND = os.environ.get("EVALUATOR_BACKEND", "cpu").lower() # cpu, gpu, groq, mock
     GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "")
     EVALUATOR_ALLOW_MOCK_FALLBACK = os.environ.get("EVALUATOR_ALLOW_MOCK_FALLBACK", "false").lower() == "true"
-    ALLOW_MOCK_EVALUATOR = os.environ.get("ALLOW_MOCK_EVALUATOR", "true").lower() == "true"
+    ALLOW_MOCK_EVALUATOR = os.environ.get("ALLOW_MOCK_EVALUATOR", "false").lower() == "true"
     EVALUATOR_MODEL_PATH = os.environ.get("EVALUATOR_MODEL_PATH", "")
-    UPLOADS_DIR = os.environ.get("UPLOADS_DIR", "/app/uploads")
+    _default_uploads_dir = (
+        str(_current_file.parents[3] / "uploads")
+        if os.name == "nt" or not Path("/app").exists()
+        else "/app/uploads"
+    )
+    UPLOADS_DIR = os.environ.get("UPLOADS_DIR", _default_uploads_dir)
 
 
 config = Config()

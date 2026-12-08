@@ -25,11 +25,11 @@ from autorubric.nlp.compiler import compile_rubric
 from autorubric.extraction import extract
 from autorubric.nlp import segment
 from autorubric.retrieval import match
-from autorubric.evaluator import classify
+from autorubric.evaluator import classify, model_info
 from autorubric.audit import audit
 from autorubric.scorer import score
 from autorubric.annotation import annotate
-from autorubric.contracts import Rubric
+from autorubric.contracts import Rubric, EvalPair
 
 
 def run_demo():
@@ -73,7 +73,22 @@ def run_demo():
 
     # 5. Semantic Evaluation / Classification
     print(f"\n[5/7] Evaluating & Classifying Criteria Credit...")
-    classifications = classify(candidates)
+    info = model_info()
+    print(f"      Evaluator: {info['display_name']} (backend={info['backend']}, weights_present={info['weights_present']})")
+    prop_map = {p.id: p for p in propositions}
+    crit_map = {c.id: c for c in rubric.criteria}
+    eval_pairs = [
+        EvalPair(
+            prop_id=c.prop_id,
+            criterion_id=c.criterion_id,
+            proposition_text=prop_map[c.prop_id].text,
+            criterion_text=crit_map[c.criterion_id].description,
+            similarity=c.similarity,
+        )
+        for c in candidates
+        if c.prop_id in prop_map and c.criterion_id in crit_map
+    ]
+    classifications = classify(eval_pairs)
     for c in classifications:
         print(f"      - Criterion [{c.criterion_id}]: {c.label.value} (conf={c.confidence:.2f})")
 

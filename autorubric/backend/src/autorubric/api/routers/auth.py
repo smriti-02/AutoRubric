@@ -169,26 +169,10 @@ async def login(request: Request, session: AsyncSession = Depends(get_db_session
         user = (await session.execute(stmt)).scalar_one_or_none()
     except Exception as exc:
         logger.error(f"Database error during login query: {exc}")
-        admin_email = os.environ.get("ADMIN_EMAIL", "admin@example.com").lower()
-        admin_pass = os.environ.get("ADMIN_PASS", os.environ.get("ADMIN_PASSWORD", "admin"))
-        if email_lower == admin_email and password == admin_pass:
-            logger.info("Database unavailable; authenticating via default admin credentials fallback")
-            token = create_access_token({
-                "sub": "00000000-0000-0000-0000-000000000001",
-                "email": admin_email,
-                "role": "admin"
-            })
-            return TokenResponse(
-                access_token=token,
-                token_type="bearer",
-                user=UserResponse(
-                    id="00000000-0000-0000-0000-000000000001",
-                    email=admin_email,
-                    full_name="Default Administrator",
-                    role="admin"
-                )
-            )
-        raise invalid_creds
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Authentication database service temporarily unavailable",
+        )
     
     if not user:
         verify_password(password, "$argon2id$v=19$m=65536,t=3,p=4$dummy$dummy")

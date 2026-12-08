@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useSyncExternalStore } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useQuery, useMutation } from '@tanstack/react-query';
@@ -16,9 +16,16 @@ export default function UploadPage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   
   const [files, setFiles] = useState<File[]>([]);
-  const [rubricId, setRubricId] = useState('');
+  const [selectedRubricId, setSelectedRubricId] = useState<string | null>(null);
   const [cohortName, setCohortName] = useState('');
   const [error, setError] = useState<string | null>(null);
+
+  const preselectedRubricId = useSyncExternalStore(
+    () => () => {},
+    () => new URLSearchParams(window.location.search).get('rubric_id') ?? '',
+    () => ''
+  );
+  const rubricId = selectedRubricId ?? preselectedRubricId;
 
   const { data: rubrics, isLoading: isLoadingRubrics } = useQuery({ queryKey: ['rubrics'], queryFn: getRubrics });
 
@@ -122,7 +129,7 @@ export default function UploadPage() {
             <select 
               className="w-full px-4 py-2.5 rounded-xl bg-white/70 border border-black/[0.08] text-sm text-zinc-900 focus:bg-white focus:border-zinc-900 focus:ring-4 focus:ring-zinc-900/5 outline-none transition-all duration-200 cursor-pointer disabled:opacity-50"
               value={rubricId} 
-              onChange={e => setRubricId(e.target.value)}
+              onChange={e => setSelectedRubricId(e.target.value)}
               disabled={isLoadingRubrics}
             >
               <option value="">-- Select Rubric --</option>

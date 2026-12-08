@@ -24,6 +24,8 @@ class EvalPair(BaseModel):
     criterion_id: str
     proposition_text: str = ""
     criterion_text: str = ""
+    question_text: str = ""
+    reference_answer: str = ""
     similarity: float = 0.0
 
     model_config = {

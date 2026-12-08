@@ -15,7 +15,7 @@ export function ProtectedRoute({ children }: { children: React.ReactNode }) {
     setMounted(true);
   }, []);
 
-  const isPublicRoute = pathname === '/login' || pathname === '/register';
+  const isPublicRoute = pathname === '/' || pathname === '/login' || pathname === '/register';
 
   useEffect(() => {
     if (mounted && !isPublicRoute) {
@@ -26,10 +26,14 @@ export function ProtectedRoute({ children }: { children: React.ReactNode }) {
     }
   }, [mounted, token, pathname, isPublicRoute, router]);
 
-  if (!mounted) return null; // Avoid hydration mismatch
+  if (isPublicRoute) {
+    return <>{children}</>;
+  }
+
+  if (!mounted) return null; // Avoid hydration mismatch on protected routes
 
   const hasToken = token || (typeof window !== 'undefined' && (sessionStorage.getItem('token') || localStorage.getItem('token')));
-  if (!hasToken && !isPublicRoute) {
+  if (!hasToken) {
     return null; // Wait for redirect
   }
 

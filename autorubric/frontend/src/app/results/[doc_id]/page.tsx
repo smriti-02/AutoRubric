@@ -78,7 +78,7 @@ export default function ResultPage() {
     <div className="max-w-5xl mx-auto py-6">
       <div className="flex items-center justify-between mb-6">
         <Link 
-          href="/" 
+          href="/dashboard" 
           className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400 hover:text-zinc-900 transition-colors"
         >
           <ChevronLeft className="w-3.5 h-3.5" />

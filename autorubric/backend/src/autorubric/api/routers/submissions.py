@@ -1,15 +1,17 @@
-from fastapi import APIRouter, Depends, File, UploadFile, Form, HTTPException, BackgroundTasks
-from typing import Annotated, Optional
+from fastapi import APIRouter, Depends, File, UploadFile, Form, HTTPException, BackgroundTasks, Query
+from typing import Annotated, Any, Dict, List, Optional
 import uuid
 import os
 import fitz  # PyMuPDF
 import logging
 import threading
+from sqlalchemy import select
 
 from ..deps import get_current_user
+from .analytics import _resolve_max_total, _resolve_rubric_title
 from autorubric.workers.tasks import run_pipeline, execute_pipeline_sync
 from autorubric.core.config import config
-from autorubric.core.db import AsyncSessionLocal, Submission, Job, RubricModel
+from autorubric.core.db import AsyncSessionLocal, Submission, Job, Result, RubricModel
 from autorubric.contracts import JobStatus
 
 logger = logging.getLogger(__name__)
@@ -104,6 +106,68 @@ async def process_upload(
         t.start()
     
     return {"filename": file.filename, "doc_id": doc_id, "job_id": job_id, "status": "QUEUED"}
+
+
+@router.get("")
+async def list_submissions(
+    status: Optional[str] = Query(None),
+    rubric_id: Optional[str] = Query(None),
+    limit: int = Query(100, ge=1, le=500),
+    current_user: dict = Depends(get_current_user),
+) -> List[Dict[str, Any]]:
+    try:
+        async with AsyncSessionLocal() as session:
+            sub_stmt = select(Submission).order_by(Submission.created_at.desc())
+            if rubric_id:
+                sub_stmt = sub_stmt.where(Submission.rubric_id == rubric_id)
+            submissions = (await session.execute(sub_stmt)).scalars().all()
+            jobs = (await session.execute(select(Job))).scalars().all()
+            results = (await session.execute(select(Result))).scalars().all()
+            rubrics = (await session.execute(select(RubricModel))).scalars().all()
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"Submission history unavailable: {exc}") from exc
+
+    job_by_sub = {j.submission_id: j for j in jobs}
+    result_by_doc = {r.doc_id: r for r in results}
+    rubric_by_id = {r.id: r for r in rubrics}
+
+    items: List[Dict[str, Any]] = []
+    for sub in submissions:
+        job = job_by_sub.get(sub.id)
+        res = result_by_doc.get(sub.id)
+        status_val = (
+            (job.status.value if hasattr(job.status, "value") else str(job.status))
+            if job
+            else ("DONE" if res else "UNKNOWN")
+        )
+        if status and status_val.upper() != status.strip().upper():
+            continue
+
+        max_marks = _resolve_max_total(res, rubric_by_id) if res else None
+        if max_marks is not None:
+            max_marks = round(max_marks, 2)
+        total_marks = round(float(res.total_score), 2) if res else None
+        pct = round((float(res.total_score) / max_marks) * 100.0, 1) if (res and max_marks and max_marks > 0) else None
+
+        items.append({
+            "doc_id": sub.id,
+            "job_id": job.id if job else None,
+            "filename": sub.filename,
+            "rubric_id": sub.rubric_id,
+            "rubric_title": _resolve_rubric_title(sub.rubric_id, res, rubric_by_id),
+            "cohort_id": sub.cohort_id,
+            "status": status_val,
+            "error": job.error if job else None,
+            "total_marks": total_marks,
+            "max_marks": max_marks,
+            "percentage": pct,
+            "needs_review": bool(res.needs_review) if res else status_val == "NEEDS_REVIEW",
+            "created_at": sub.created_at.isoformat() if sub.created_at else None,
+        })
+        if len(items) >= limit:
+            break
+
+    return items
 
 
 @router.post("")

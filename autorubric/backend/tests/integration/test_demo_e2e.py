@@ -33,11 +33,12 @@ def isolated_app_env(tmp_path, monkeypatch):
     import autorubric.api.routers.rubrics as rubrics_mod
     import autorubric.api.routers.submissions as submissions_mod
     import autorubric.api.routers.jobs as jobs_mod
+    import autorubric.api.routers.analytics as analytics_mod
     import autorubric.api.routers.results as results_mod
     import autorubric.pipeline.nodes as nodes_mod
     import autorubric.workers.tasks as tasks_mod
 
-    for mod in (main_mod, deps_mod, auth_mod, rubrics_mod, submissions_mod, jobs_mod, results_mod, tasks_mod):
+    for mod in (main_mod, deps_mod, auth_mod, rubrics_mod, submissions_mod, jobs_mod, analytics_mod, results_mod, tasks_mod):
         if hasattr(mod, "AsyncSessionLocal"):
             monkeypatch.setattr(mod, "AsyncSessionLocal", test_session_local)
     monkeypatch.setattr(main_mod, "engine", test_engine)
@@ -204,3 +205,85 @@ def test_real_checkpoint_fails_loudly_in_e2e_when_cpu_backend_selected(isolated_
         retried_job = client.get(f"/jobs/{job_id}", headers=headers).json()
         assert retried_job["status"] == "FAILED"
         assert "Evaluator weights not found or incompatible" in (retried_job.get("error") or "")
+
+
+def test_analytics_summary_and_submissions_empty_and_populated(isolated_app_env, monkeypatch):
+    """Analytics summary and submission history return accurate DB aggregations when empty and populated."""
+    monkeypatch.setenv("EVALUATOR_BACKEND", "mock")
+    monkeypatch.setenv("EVALUATOR_ALLOW_MOCK_FALLBACK", "false")
+    pdf_bytes = _build_clean_demo_pdf_bytes()
+
+    with TestClient(isolated_app_env) as client:
+        assert client.get("/analytics/summary").status_code == 401
+        assert client.get("/submissions").status_code == 401
+
+        token = client.post("/auth/login", json={"username": "admin@example.com", "password": "admin"}).json()["access_token"]
+        headers = {"Authorization": f"Bearer {token}"}
+
+        empty_summary = client.get("/analytics/summary", headers=headers)
+        assert empty_summary.status_code == 200, empty_summary.text
+        empty_data = empty_summary.json()
+        assert empty_data["total_evaluated"] == 0
+        assert empty_data["average_score"] is None
+        assert empty_data["needs_review"] == 0
+        assert empty_data["recent_evaluations"] == []
+        assert empty_data["evaluations_over_time"] == []
+        assert empty_data["average_score_trend"] == []
+        assert empty_data["grade_distribution"] == {
+            "FULL_CREDIT": 0,
+            "PARTIAL_CREDIT": 0,
+            "MISCONCEPTION": 0,
+            "NO_CREDIT": 0,
+        }
+        assert client.get("/submissions", headers=headers).json() == []
+
+        rubric_res = client.post(
+            "/rubrics",
+            json={
+                "title": "Photosynthesis Analytics Rubric",
+                "criteria": [
+                    {"id": "c1", "description": "Chlorophyll in chloroplasts absorbs sunlight.", "weight": 4.0, "depends_on": []},
+                    {"id": "c2", "description": "Carbon dioxide and water react to produce glucose and oxygen.", "weight": 6.0, "depends_on": ["c1"]},
+                ],
+            },
+            headers=headers,
+        )
+        assert rubric_res.status_code == 200
+        rubric_json = rubric_res.json()
+        assert rubric_json.get("created_at")
+
+        sub_res = client.post(
+            "/submissions",
+            data={"rubric_id": rubric_json["id"]},
+            files={"file": ("jordan_bio.pdf", pdf_bytes, "application/pdf")},
+            headers=headers,
+        )
+        assert sub_res.status_code == 200
+        job_id = sub_res.json()["job_id"]
+        doc_id = sub_res.json()["doc_id"]
+
+        for _ in range(30):
+            jr = client.get(f"/jobs/{job_id}", headers=headers).json()
+            if jr["status"] in ("DONE", "NEEDS_REVIEW", "FAILED"):
+                break
+            time.sleep(0.2)
+
+        populated = client.get("/analytics/summary", headers=headers).json()
+        assert populated["total_evaluated"] == 1
+        assert populated["total_submissions"] == 1
+        assert populated["average_score"] == 100.0
+        assert populated["total_rubrics"] >= 1
+        assert populated["grade_distribution"]["FULL_CREDIT"] >= 2
+        assert len(populated["evaluations_over_time"]) == 1
+        assert populated["recent_evaluations"][0]["doc_id"] == doc_id
+        assert populated["recent_evaluations"][0]["filename"] == "jordan_bio.pdf"
+        assert populated["recent_evaluations"][0]["rubric_title"] == "Photosynthesis Analytics Rubric"
+        assert populated["recent_rubrics"][0]["title"] == "Photosynthesis Analytics Rubric"
+
+        history = client.get("/submissions", headers=headers).json()
+        assert len(history) == 1
+        assert history[0]["doc_id"] == doc_id
+        assert history[0]["rubric_title"] == "Photosynthesis Analytics Rubric"
+        assert history[0]["total_marks"] == 10.0
+        assert history[0]["max_marks"] == 10.0
+        assert history[0]["percentage"] == 100.0

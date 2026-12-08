@@ -20,11 +20,10 @@ export default function RootLayout({
       <body className="antialiased min-h-screen flex flex-col bg-[#fbfbfd] text-[#1d1d1f]">
         <QueryProvider>
           <MSWProvider>
-            <Navigation />
             <ProtectedRoute>
-              <main className="flex-1 px-4 sm:px-8 py-6">
+              <Navigation>
                 {children}
-              </main>
+              </Navigation>
             </ProtectedRoute>
           </MSWProvider>
         </QueryProvider>

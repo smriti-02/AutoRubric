@@ -12,7 +12,7 @@ export default function LoginPage() {
   
   useEffect(() => {
     if (token) {
-      router.push('/');
+      router.push('/dashboard');
     }
   }, [token, router]);
   const [username, setUsername] = useState('');

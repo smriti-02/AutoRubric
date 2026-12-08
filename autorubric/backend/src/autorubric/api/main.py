@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
 import logging
-from .routers import auth, rubrics, submissions, jobs, results, cohort
+from .routers import analytics, auth, rubrics, submissions, jobs, results, cohort
 from autorubric.core.config import config
 from sqlalchemy import text
 from autorubric.core.db import AsyncSessionLocal, engine, Base
@@ -120,6 +120,7 @@ app.include_router(jobs.router, prefix="/jobs", tags=["jobs"])
 app.include_router(results.router, prefix="/results", tags=["results"])
 app.include_router(cohort.router, prefix="/cohort", tags=["cohort"])
 app.include_router(cohort.router, prefix="/cohorts", tags=["cohorts"])
+app.include_router(analytics.router, prefix="/analytics", tags=["analytics"])
 
 
 @app.get("/health")

@@ -4,7 +4,7 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
 
 export const handlers = [
   http.post(`${API_URL}/auth/register`, async ({ request }) => {
-    const data = await request.json() as any;
+    const data = (await request.json()) as { email?: string; password?: string; full_name?: string };
     if (data.email === "duplicate@example.com") {
       return HttpResponse.json({ detail: "Email already registered" }, { status: 409 });
     }
@@ -23,7 +23,7 @@ export const handlers = [
 
   http.post(`${API_URL}/auth/login`, async ({ request }) => {
     await delay(500);
-    const data = await request.json() as any;
+    const data = (await request.json()) as { username?: string };
     if (data.username === "wrong@example.com") {
       return HttpResponse.json({ detail: "Invalid email or password" }, { status: 401 });
     }
@@ -45,8 +45,86 @@ export const handlers = [
 
   http.get(`${API_URL}/rubrics`, async () => {
     return HttpResponse.json([
-      { id: "r1", title: "Biology Basics", criteria: [] }
+      { id: "r1", title: "Biology Basics", max_score: 4, criteria: [] }
     ])
+  }),
+
+  http.get(`${API_URL}/submissions`, async () => {
+    return HttpResponse.json([
+      {
+        doc_id: "d1",
+        job_id: "j1",
+        filename: "sample_answer.pdf",
+        rubric_id: "r1",
+        rubric_title: "Biology Basics",
+        status: "DONE",
+        total_marks: 3.0,
+        max_marks: 4.0,
+        percentage: 75.0,
+        needs_review: false,
+        created_at: new Date().toISOString(),
+      }
+    ]);
+  }),
+
+  http.get(`${API_URL}/analytics/summary`, async () => {
+    return HttpResponse.json({
+      total_evaluated: 1,
+      total_submissions: 1,
+      average_score: 75.0,
+      average_marks: 3.0,
+      total_rubrics: 1,
+      needs_review: 0,
+      grade_distribution: {
+        FULL_CREDIT: 1,
+        PARTIAL_CREDIT: 1,
+        MISCONCEPTION: 0,
+        NO_CREDIT: 0,
+      },
+      evaluations_over_time: [
+        { date: new Date().toISOString().slice(0, 10), count: 1, average_score: 75.0 }
+      ],
+      average_score_trend: [
+        {
+          doc_id: "d1",
+          filename: "sample_answer.pdf",
+          rubric_title: "Biology Basics",
+          date: new Date().toISOString(),
+          score: 3.0,
+          max_score: 4.0,
+          percentage: 75.0,
+        }
+      ],
+      recent_evaluations: [
+        {
+          doc_id: "d1",
+          job_id: "j1",
+          filename: "sample_answer.pdf",
+          rubric_id: "r1",
+          rubric_title: "Biology Basics",
+          total_marks: 3.0,
+          max_marks: 4.0,
+          percentage: 75.0,
+          needs_review: false,
+          status: "DONE",
+          created_at: new Date().toISOString(),
+        }
+      ],
+      recent_rubrics: [
+        { id: "r1", title: "Biology Basics", criteria_count: 2, max_score: 4.0, created_at: null }
+      ],
+      rubric_breakdown: [
+        {
+          rubric_id: "r1",
+          rubric_title: "Biology Basics",
+          criteria_count: 2,
+          max_score: 4.0,
+          evaluation_count: 1,
+          average_score: 75.0,
+          needs_review_count: 0,
+        }
+      ],
+    });
   }),
 
   http.post(`${API_URL}/rubrics`, async ({ request }) => {

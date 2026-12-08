@@ -1,130 +1,316 @@
 'use client';
 
 import Link from "next/link";
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { getRubrics, deleteRubric } from '@/lib/api';
-import { Plus, BookOpen, ChevronRight, Layers, Trash2 } from 'lucide-react';
-import { useState } from 'react';
+import { useSyncExternalStore } from "react";
+import { useAuth } from "@/hooks/useAuth";
+import {
+  ShieldCheck,
+  ArrowRight,
+  BookOpen,
+  UploadCloud,
+  CheckCircle2,
+  ListChecks,
+  Cpu,
+  Layers,
+  FileSearch,
+  MessageSquareText,
+  ShieldAlert,
+} from "lucide-react";
 
-export default function DashboardPage() {
-  const queryClient = useQueryClient();
-  const { data: rubrics, isLoading, error } = useQuery({ queryKey: ['rubrics'], queryFn: getRubrics });
-  const [deletingId, setDeletingId] = useState<string | null>(null);
+const HOW_IT_WORKS_STEPS = [
+  {
+    step: "01",
+    title: "Create or select a grading rubric.",
+    description:
+      "Define evaluation criteria, point weights, prerequisite dependencies, and optional reference answers tailored to your course.",
+    icon: BookOpen,
+  },
+  {
+    step: "02",
+    title: "Upload a student's answer PDF.",
+    description:
+      "Submit an individual assignment or cohort batch. AutoRubric extracts visible propositions and runs structural security checks.",
+    icon: UploadCloud,
+  },
+  {
+    step: "03",
+    title: "Receive criterion-wise marks, evidence and feedback.",
+    description:
+      "Inspect per-criterion classifications, extracted supporting quotes, weighted scores, and highlighted PDF annotations.",
+    icon: CheckCircle2,
+  },
+];
 
-  const deleteMutation = useMutation({
-    mutationFn: (id: string) => deleteRubric(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['rubrics'] });
-      setDeletingId(null);
-    },
-    onError: (err: Error) => {
-      alert(`Failed to delete rubric: ${err.message}`);
-      setDeletingId(null);
-    }
-  });
+const FEATURES = [
+  {
+    title: "Rubric-based evaluation",
+    description:
+      "Compile structured rubrics with explicit point allocations and prerequisite criterion dependencies before any script is graded.",
+    icon: ListChecks,
+  },
+  {
+    title: "AI-assisted answer assessment",
+    description:
+      "Match student answer segments to relevant rubric criteria and evaluate semantic coverage across descriptive responses.",
+    icon: Cpu,
+  },
+  {
+    title: "Criterion-wise scoring",
+    description:
+      "Compute marks deterministically per criterion from four credit states (Full Credit, Partial Credit, Misconception, No Credit).",
+    icon: Layers,
+  },
+  {
+    title: "Evidence-backed grading",
+    description:
+      "Tie each grading decision directly to supporting student propositions and bounding-box regions inside the submitted PDF.",
+    icon: FileSearch,
+  },
+  {
+    title: "Transparent grading feedback",
+    description:
+      "Surface clear evaluator provenance, per-criterion explanations, and cryptographic score verification against stored audit bundles.",
+    icon: MessageSquareText,
+  },
+  {
+    title: "Review flags for uncertain cases",
+    description:
+      "Automatically quarantine hidden text, prompt-injection attempts, low-similarity matches, or conflicting criteria for instructor review.",
+    icon: ShieldAlert,
+  },
+];
 
-  const handleDelete = (id: string, title: string, e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (confirm(`Are you sure you want to delete the rubric "${title}"?`)) {
-      setDeletingId(id);
-      deleteMutation.mutate(id);
-    }
-  };
+export default function LandingPage() {
+  const { token } = useAuth();
+  const isClient = useSyncExternalStore(() => () => {}, () => true, () => false);
+  const isAuthenticated = isClient && Boolean(token);
+  const primaryHref = isAuthenticated ? "/dashboard" : "/login";
 
   return (
-    <div className="max-w-5xl mx-auto py-4">
-      {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10 pb-6 border-b border-black/[0.05]">
-        <div>
-          <h1 className="text-3xl font-semibold tracking-tight text-zinc-900">Dashboard</h1>
-          <p className="text-xs text-zinc-500 mt-1">Manage assessment rubrics, criteria hierarchies, and grading cohorts.</p>
+    <div className="min-h-screen flex flex-col bg-white text-zinc-900">
+      {/* Top Navbar */}
+      <header className="sticky top-0 z-40 bg-white/85 backdrop-blur border-b border-zinc-200/80">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-2.5 font-semibold text-base tracking-tight text-zinc-900">
+            <div className="w-8 h-8 rounded-xl bg-zinc-900 text-white flex items-center justify-center shadow-sm">
+              <ShieldCheck className="w-4 h-4 stroke-[2]" />
+            </div>
+            <span>AutoRubric</span>
+          </Link>
+
+          <nav className="hidden sm:flex items-center gap-6 text-sm font-medium text-zinc-600">
+            <a href="#how-it-works" className="hover:text-zinc-900 transition-colors">
+              How It Works
+            </a>
+            <a href="#features" className="hover:text-zinc-900 transition-colors">
+              Features
+            </a>
+          </nav>
+
+          <div className="flex items-center gap-3">
+            {isAuthenticated ? (
+              <Link
+                href="/dashboard"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-zinc-900 hover:bg-black text-white text-xs sm:text-sm font-medium transition-colors shadow-sm"
+              >
+                <span>Open Dashboard</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  className="text-xs sm:text-sm font-medium text-zinc-600 hover:text-zinc-900 px-3 py-2 transition-colors"
+                >
+                  Sign In
+                </Link>
+                <Link
+                  href="/login"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-zinc-900 hover:bg-black text-white text-xs sm:text-sm font-medium transition-colors shadow-sm"
+                >
+                  <span>Get Started</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </>
+            )}
+          </div>
         </div>
-        <Link 
-          href="/rubrics/new" 
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-zinc-900 hover:bg-black text-white text-xs font-medium tracking-tight shadow-sm hover:shadow transition-all duration-200 active:scale-[0.98] w-fit"
-        >
-          <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
-          <span>Create New Rubric</span>
-        </Link>
-      </div>
+      </header>
 
-      {/* Rubrics Section */}
-      <div className="mb-6 flex items-center justify-between">
-        <h2 className="text-sm font-semibold uppercase tracking-wider text-zinc-400">Available Rubrics</h2>
-        <span className="text-xs text-zinc-400">{rubrics?.length || 0} Total</span>
-      </div>
+      {/* Hero Section */}
+      <section className="relative overflow-hidden border-b border-zinc-200/70 bg-gradient-to-b from-slate-50/90 via-white to-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-28">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-100 border border-zinc-200 text-xs font-medium text-zinc-700 mb-6">
+              <span>AutoRubric</span>
+              <span className="text-zinc-300">•</span>
+              <span>AI-Powered Academic Assessment Platform</span>
+            </div>
 
-      {isLoading && (
-        <div className="grid gap-3">
-          {[1, 2].map((i) => (
-            <div key={i} className="h-20 rounded-2xl bg-black/[0.03] animate-pulse" />
-          ))}
+            <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold tracking-tight text-zinc-950 leading-[1.1]">
+              Smarter Assessment. Consistent Evaluation.
+            </h1>
+
+            <p className="mt-6 text-base sm:text-lg text-zinc-600 leading-relaxed max-w-2xl">
+              AutoRubric helps professors grade descriptive student answers using structured rubrics,
+              AI-assisted semantic matching, deterministic weighted scoring, and verifiable PDF
+              evidence annotations.
+            </p>
+
+            <div className="mt-9 flex flex-wrap items-center gap-3.5">
+              <Link
+                href={primaryHref}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-zinc-900 hover:bg-black text-white text-sm font-medium shadow-sm transition-colors"
+              >
+                <span>Get Started</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <a
+                href="#how-it-works"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-zinc-50 text-zinc-800 border border-zinc-300 text-sm font-medium transition-colors"
+              >
+                <span>How It Works</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Grounded Workflow Summary Strip */}
+          <div className="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4 pt-8 border-t border-zinc-200/70">
+            <div className="p-4 rounded-xl bg-white border border-zinc-200/80 shadow-xs">
+              <div className="text-xs font-semibold uppercase tracking-wider text-zinc-400">Rubric DAG</div>
+              <div className="mt-1 text-sm font-semibold text-zinc-900">Criterion-by-Criterion Control</div>
+              <p className="mt-1 text-xs text-zinc-500">
+                Explicit point weights and prerequisite rules keep scoring aligned with instructor intent.
+              </p>
+            </div>
+            <div className="p-4 rounded-xl bg-white border border-zinc-200/80 shadow-xs">
+              <div className="text-xs font-semibold uppercase tracking-wider text-zinc-400">Auditability</div>
+              <div className="mt-1 text-sm font-semibold text-zinc-900">Evidence Quotes &amp; PDF Boxes</div>
+              <p className="mt-1 text-xs text-zinc-500">
+                Every criterion grade links back to extracted response propositions and PDF coordinates.
+              </p>
+            </div>
+            <div className="p-4 rounded-xl bg-white border border-zinc-200/80 shadow-xs">
+              <div className="text-xs font-semibold uppercase tracking-wider text-zinc-400">Safety Layer</div>
+              <div className="mt-1 text-sm font-semibold text-zinc-900">Fail-Closed Review Flags</div>
+              <p className="mt-1 text-xs text-zinc-500">
+                Suspicious formatting, hidden text, or uncertain matches trigger manual instructor review.
+              </p>
+            </div>
+          </div>
         </div>
-      )}
+      </section>
 
-      {error && (
-        <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-600 text-xs">
-          Failed to load rubrics.
-        </div>
-      )}
+      {/* How It Works */}
+      <section id="how-it-works" className="py-20 bg-[#f8f9fb] border-b border-zinc-200/70">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="max-w-2xl">
+            <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+              How It Works
+            </span>
+            <h2 className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900">
+              From rubric design to verified student feedback in three steps
+            </h2>
+          </div>
 
-      {!isLoading && !error && (
-        <div className="grid gap-3">
-          {rubrics?.map((r) => (
-            <div
-              key={r.id}
-              className="group flex items-center justify-between p-5 rounded-2xl glass-card-subtle hover:bg-white/90 hover:border-black/[0.1] hover:shadow-md transition-all duration-200"
-            >
-              <Link href={`/rubrics/${r.id}`} className="flex items-center gap-4 flex-1">
-                <div className="w-10 h-10 rounded-xl bg-black/[0.04] group-hover:bg-zinc-900 group-hover:text-white flex items-center justify-center text-zinc-600 transition-colors duration-200">
-                  <BookOpen className="w-4 h-4 stroke-[2]" />
-                </div>
-                <div>
-                  <h3 className="text-sm font-medium text-zinc-900 tracking-tight group-hover:text-black">
-                    {r.title}
-                  </h3>
-                  <div className="flex items-center gap-3 mt-1">
-                    <span className="flex items-center gap-1 text-[11px] text-zinc-400">
-                      <Layers className="w-3 h-3 stroke-[2]" />
-                      {r.criteria?.length || 0} criteria
-                    </span>
-                    <span className="text-[11px] text-zinc-300">•</span>
-                    <span className="text-[11px] text-zinc-400">ID: {r.id}</span>
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+            {HOW_IT_WORKS_STEPS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.step}
+                  className="bg-white rounded-2xl border border-zinc-200/90 p-6 shadow-xs flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-5">
+                      <div className="w-10 h-10 rounded-xl bg-zinc-900 text-white flex items-center justify-center">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <span className="text-xs font-semibold tracking-wider text-zinc-400">
+                        STEP {item.step}
+                      </span>
+                    </div>
+                    <h3 className="text-base font-semibold text-zinc-900 leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-zinc-600 leading-relaxed">
+                      {item.description}
+                    </p>
                   </div>
                 </div>
-              </Link>
-
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={(e) => handleDelete(r.id, r.title, e)}
-                  disabled={deletingId === r.id}
-                  title="Delete Rubric"
-                  className="p-2 rounded-xl text-zinc-400 hover:text-rose-600 hover:bg-rose-50 transition-colors disabled:opacity-50"
-                >
-                  <Trash2 className="w-4 h-4 stroke-[1.75]" />
-                </button>
-                <Link
-                  href={`/rubrics/${r.id}`}
-                  className="flex items-center gap-1 text-xs text-zinc-400 group-hover:text-zinc-600 transition-colors px-2 py-1"
-                >
-                  <span className="hidden sm:inline">View</span>
-                  <ChevronRight className="w-4 h-4 text-zinc-400 group-hover:text-zinc-900 group-hover:translate-x-0.5 transition-all" />
-                </Link>
-              </div>
-            </div>
-          ))}
-
-          {(!rubrics || rubrics.length === 0) && (
-            <div className="p-12 text-center rounded-3xl border border-dashed border-black/[0.08] bg-black/[0.01]">
-              <p className="text-xs text-zinc-400">No rubrics found.</p>
-              <Link href="/rubrics/new" className="inline-block mt-3 text-xs font-medium text-zinc-900 hover:underline">
-                Create your first rubric &rarr;
-              </Link>
-            </div>
-          )}
+              );
+            })}
+          </div>
         </div>
-      )}
+      </section>
+
+      {/* Features */}
+      <section id="features" className="py-20 bg-white border-b border-zinc-200/70">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="max-w-2xl">
+            <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+              Platform Capabilities
+            </span>
+            <h2 className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900">
+              Built for transparent, repeatable academic grading
+            </h2>
+            <p className="mt-2 text-sm text-zinc-600">
+              Designed to assist instructors with structured grading workflows while keeping human oversight in command.
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {FEATURES.map((feat) => {
+              const Icon = feat.icon;
+              return (
+                <div
+                  key={feat.title}
+                  className="rounded-2xl border border-zinc-200/90 p-6 bg-white hover:border-zinc-300 transition-colors"
+                >
+                  <div className="w-9 h-9 rounded-lg bg-zinc-100 text-zinc-800 flex items-center justify-center mb-4">
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <h3 className="text-sm font-semibold text-zinc-900">{feat.title}</h3>
+                  <p className="mt-1.5 text-sm text-zinc-600 leading-relaxed">{feat.description}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className="py-16 sm:py-20 bg-slate-50">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900">
+            Ready to bring structured consistency to your paper grading?
+          </h2>
+          <p className="mt-3 text-sm sm:text-base text-zinc-600 max-w-xl mx-auto">
+            Create your first assessment rubric, upload student PDF responses, and review
+            criterion-wise marks with verifiable evidence.
+          </p>
+          <div className="mt-7 flex justify-center gap-3">
+            <Link
+              href={primaryHref}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-zinc-900 hover:bg-black text-white text-sm font-medium shadow-sm transition-colors"
+            >
+              <span>{isAuthenticated ? "Go to Dashboard" : "Get Started"}</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-8 bg-white border-t border-zinc-200/80">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+          <div className="flex items-center gap-2 font-medium text-zinc-700">
+            <ShieldCheck className="w-4 h-4 text-zinc-900" />
+            <span>AutoRubric</span>
+          </div>
+          <p>AI-assisted academic rubric assessment and evidence verification.</p>
+        </div>
+      </footer>
     </div>
   );
 }

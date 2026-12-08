@@ -39,7 +39,7 @@ export default function JobPage() {
 
   return (
     <div className="max-w-2xl mx-auto p-6 bg-white shadow rounded border">
-      <Link href="/" className="text-blue-600 hover:underline mb-4 inline-block">&larr; Back to Dashboard</Link>
+      <Link href="/dashboard" className="text-blue-600 hover:underline mb-4 inline-block">&larr; Back to Dashboard</Link>
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-2xl font-bold">Job Status: {id}</h1>
         <button 

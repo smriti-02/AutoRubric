@@ -28,7 +28,7 @@ describe('RegisterPage', () => {
       doRegister: mockDoRegister,
     });
     render(<RegisterPage />);
-    expect(mockPush).toHaveBeenCalledWith('/');
+    expect(mockPush).toHaveBeenCalledWith('/dashboard');
   });
 
   it('shows validation messages for empty required fields', async () => {
@@ -90,7 +90,7 @@ describe('RegisterPage', () => {
       });
     });
     
-    // Note: useAuth doRegister internally handles the router.push to '/' in our updated code
+    // Note: useAuth doRegister internally handles the router.push to '/dashboard' in our updated code
     // If the mock resolves, we just assume useAuth did its job. 
   });
 });

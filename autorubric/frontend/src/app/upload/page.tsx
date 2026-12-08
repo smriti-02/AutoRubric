@@ -1,12 +1,12 @@
 'use client';
 
-import { useState, useRef, useSyncExternalStore } from 'react';
+import { useState, useRef, useSyncExternalStore, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { getRubrics, submitSingle, submitBatch } from '@/lib/api';
 import { useAuth } from '@/hooks/useAuth';
-import { UploadCloud, FileText, X, ArrowUpRight } from 'lucide-react';
+import { UploadCloud, FileText, X, ArrowUpRight, BookOpen, Layers } from 'lucide-react';
 
 const MAX_SIZE = 10 * 1024 * 1024; // 10MB
 
@@ -28,6 +28,17 @@ export default function UploadPage() {
   const rubricId = selectedRubricId ?? preselectedRubricId;
 
   const { data: rubrics, isLoading: isLoadingRubrics } = useQuery({ queryKey: ['rubrics'], queryFn: getRubrics });
+
+  const selectedRubric = useMemo(
+    () => (rubrics || []).find((r) => r.id === rubricId) || null,
+    [rubrics, rubricId]
+  );
+
+  const selectedMaxScore = useMemo(() => {
+    if (!selectedRubric) return 0;
+    if (typeof selectedRubric.max_score === 'number') return selectedRubric.max_score;
+    return (selectedRubric.criteria || []).reduce((sum, c) => sum + (c.weight || 0), 0);
+  }, [selectedRubric]);
 
   const singleMutation = useMutation({
     mutationFn: submitSingle,
@@ -101,11 +112,27 @@ export default function UploadPage() {
   const isSubmitting = singleMutation.isPending || batchMutation.isPending;
 
   return (
-    <div className="max-w-2xl mx-auto py-6">
-      <div className="glass-card rounded-3xl p-8 sm:p-10 transition-all duration-300">
-        <div className="mb-8">
-          <h1 className="text-2xl font-semibold tracking-tight text-zinc-900">Upload Submissions</h1>
-          <p className="text-xs text-zinc-500 mt-1">Select an active rubric and upload student PDF assignments for autonomous grading.</p>
+    <div className="space-y-6">
+      <div className="pb-6 border-b border-zinc-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900">Check Papers</h1>
+          <p className="text-sm text-zinc-500 mt-1">
+            Select a grading rubric, inspect its criteria, and upload student PDF assignments for evaluation.
+          </p>
+        </div>
+        <Link
+          href="/rubrics/new"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-zinc-200 bg-white hover:bg-zinc-50 text-xs font-medium text-zinc-800 w-fit"
+        >
+          <span>Create New Rubric</span>
+        </Link>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 items-start">
+      <div className="lg:col-span-3 bg-white rounded-2xl border border-zinc-200/80 shadow-2xs p-6 sm:p-8">
+        <div className="mb-6">
+          <h2 className="text-lg font-semibold tracking-tight text-zinc-900">Upload Submissions</h2>
+          <p className="text-xs text-zinc-500 mt-1">Upload one student PDF for immediate grading or multiple PDFs as a cohort batch.</p>
         </div>
 
         {!token && (
@@ -224,6 +251,79 @@ export default function UploadPage() {
             </button>
           </div>
         </form>
+      </div>
+
+      {/* Selected Rubric Details Sidebar */}
+      <aside className="lg:col-span-2 bg-white rounded-2xl border border-zinc-200/80 shadow-2xs p-6 space-y-4">
+        <div className="flex items-center justify-between border-b border-zinc-200/80 pb-3">
+          <div className="flex items-center gap-2">
+            <BookOpen className="w-4 h-4 text-zinc-500" />
+            <h2 className="text-sm font-semibold text-zinc-900">Selected Rubric Details</h2>
+          </div>
+          {selectedRubric && (
+            <Link
+              href={`/rubrics/${selectedRubric.id}`}
+              className="text-xs font-medium text-zinc-600 hover:text-zinc-900 hover:underline"
+            >
+              Open Rubric
+            </Link>
+          )}
+        </div>
+
+        {!selectedRubric ? (
+          <div className="py-8 text-center rounded-xl border border-dashed border-zinc-200 bg-zinc-50/70 px-4">
+            <p className="text-xs font-medium text-zinc-700">No rubric selected yet</p>
+            <p className="text-[11px] text-zinc-500 mt-1">
+              Choose a rubric from the dropdown to inspect its point weights, exam prompt, and prerequisite criteria.
+            </p>
+          </div>
+        ) : (
+          <div className="space-y-4">
+            <div>
+              <h3 className="text-sm font-semibold text-zinc-900">{selectedRubric.title}</h3>
+              <div className="flex items-center gap-3 mt-1.5 text-xs text-zinc-500">
+                <span className="inline-flex items-center gap-1">
+                  <Layers className="w-3.5 h-3.5" />
+                  {selectedRubric.criteria?.length || 0} criteria
+                </span>
+                <span>•</span>
+                <span>Max Score: {selectedMaxScore}</span>
+              </div>
+            </div>
+
+            {selectedRubric.question && (
+              <div className="p-3 rounded-xl bg-zinc-50 border border-zinc-200/70">
+                <div className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
+                  Question Prompt
+                </div>
+                <p className="text-xs text-zinc-700 mt-1 leading-relaxed">{selectedRubric.question}</p>
+              </div>
+            )}
+
+            <div className="space-y-2 max-h-72 overflow-y-auto pr-1">
+              <div className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
+                Criteria ({selectedRubric.criteria?.length || 0})
+              </div>
+              {(selectedRubric.criteria || []).map((c) => (
+                <div key={c.id} className="p-3 rounded-xl border border-zinc-200/80 bg-zinc-50/50 text-xs">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-semibold text-zinc-900">{c.id}</span>
+                    <span className="px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-700 text-[11px] font-medium">
+                      {c.weight} pts
+                    </span>
+                  </div>
+                  <p className="text-zinc-600 mt-1">{c.description}</p>
+                  {c.depends_on && c.depends_on.length > 0 && (
+                    <p className="text-[11px] text-zinc-400 mt-1">
+                      Depends on: {c.depends_on.join(', ')}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </aside>
       </div>
     </div>
   );

@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { createRubric } from '@/lib/api';
 import { Criterion } from '@/lib/api/schemas';
 import { Plus, Trash2, ChevronLeft, ArrowRight } from 'lucide-react';
@@ -10,6 +10,7 @@ import Link from 'next/link';
 
 export default function NewRubricPage() {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [title, setTitle] = useState('');
   const [question, setQuestion] = useState('');
   const [referenceAnswer, setReferenceAnswer] = useState('');
@@ -21,7 +22,9 @@ export default function NewRubricPage() {
   const mutation = useMutation({
     mutationFn: createRubric,
     onSuccess: () => {
-      router.push('/');
+      queryClient.invalidateQueries({ queryKey: ['rubrics'] });
+      queryClient.invalidateQueries({ queryKey: ['analyticsSummary'] });
+      router.push('/rubrics');
     },
     onError: (err: Error) => {
       setError(err.message || 'Failed to create rubric');
@@ -117,11 +120,11 @@ export default function NewRubricPage() {
   return (
     <div className="max-w-3xl mx-auto py-6">
       <Link 
-        href="/" 
+        href="/rubrics" 
         className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400 hover:text-zinc-900 transition-colors mb-6"
       >
         <ChevronLeft className="w-3.5 h-3.5" />
-        <span>Back to Dashboard</span>
+        <span>Back to Manage Rubrics</span>
       </Link>
 
       <div className="glass-card rounded-3xl p-8 sm:p-10 transition-all duration-300">

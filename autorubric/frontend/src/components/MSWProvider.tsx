@@ -11,11 +11,9 @@ export function MSWProvider({
   const mocksRequested = process.env.NEXT_PUBLIC_USE_MOCKS === 'true'
 
   useEffect(() => {
+    if (!mocksRequested) return;
     async function enableMocking() {
-      if (
-        typeof window !== 'undefined' &&
-        mocksRequested
-      ) {
+      if (typeof window !== 'undefined') {
         const { worker } = await import('../mocks/browser')
         await worker.start()
       }
@@ -23,9 +21,9 @@ export function MSWProvider({
     }
 
     enableMocking()
-  }, [])
+  }, [mocksRequested])
 
-  if (!mockingEnabled) {
+  if (mocksRequested && !mockingEnabled) {
     return null
   }
 

@@ -1,5 +1,12 @@
 import { apiClient } from "./client";
-import { LoginResponse, Rubric, Job, CreateRubricRequest } from "./schemas";
+import {
+  AnalyticsSummary,
+  CreateRubricRequest,
+  EvaluationHistoryItem,
+  Job,
+  LoginResponse,
+  Rubric,
+} from "./schemas";
 
 const API_URL = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000').replace(/\/+$/, '');
 
@@ -153,4 +160,21 @@ export async function getResultPdf(docId: string): Promise<Blob> {
 
 export async function getCollusion(cohortId: string): Promise<unknown> {
   return apiClient<unknown>(`/cohorts/${cohortId}/collusion`);
+}
+
+export async function getAnalyticsSummary(): Promise<AnalyticsSummary> {
+  return apiClient<AnalyticsSummary>("/analytics/summary");
+}
+
+export async function getSubmissions(params?: {
+  status?: string;
+  rubric_id?: string;
+  limit?: number;
+}): Promise<EvaluationHistoryItem[]> {
+  const qs = new URLSearchParams();
+  if (params?.status) qs.set("status", params.status);
+  if (params?.rubric_id) qs.set("rubric_id", params.rubric_id);
+  if (params?.limit) qs.set("limit", String(params.limit));
+  const suffix = qs.toString() ? `?${qs.toString()}` : "";
+  return apiClient<EvaluationHistoryItem[]>(`/submissions${suffix}`);
 }

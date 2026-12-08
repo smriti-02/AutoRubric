@@ -28,6 +28,8 @@ export const RubricSchema = z.object({
   title: z.string().min(1, "Title is required"),
   question: z.string().optional(),
   reference_answer: z.string().optional(),
+  max_score: z.number().optional(),
+  created_at: z.string().optional(),
   criteria: z.array(CriterionSchema),
 });
 export type Rubric = z.infer<typeof RubricSchema>;
@@ -50,3 +52,75 @@ export const JobSchema = z.object({
   events: z.array(z.unknown()),
 });
 export type Job = z.infer<typeof JobSchema>;
+
+export interface EvaluationHistoryItem {
+  doc_id: string;
+  job_id: string | null;
+  filename: string;
+  rubric_id: string;
+  rubric_title: string;
+  cohort_id?: string | null;
+  status: string;
+  error?: string | null;
+  total_marks: number | null;
+  max_marks: number | null;
+  percentage: number | null;
+  needs_review: boolean;
+  created_at: string | null;
+}
+
+export interface GradeDistribution {
+  FULL_CREDIT: number;
+  PARTIAL_CREDIT: number;
+  MISCONCEPTION: number;
+  NO_CREDIT: number;
+}
+
+export interface EvaluationTimePoint {
+  date: string;
+  count: number;
+  average_score: number | null;
+}
+
+export interface ScoreTrendPoint {
+  doc_id: string;
+  filename: string;
+  rubric_title: string;
+  date: string | null;
+  score: number | null;
+  max_score: number | null;
+  percentage: number | null;
+}
+
+export interface RecentRubricItem {
+  id: string;
+  title: string;
+  criteria_count: number;
+  max_score: number;
+  created_at: string | null;
+}
+
+export interface RubricBreakdownItem {
+  rubric_id: string;
+  rubric_title: string;
+  criteria_count: number;
+  max_score: number;
+  evaluation_count: number;
+  average_score: number | null;
+  needs_review_count: number;
+}
+
+export interface AnalyticsSummary {
+  total_evaluated: number;
+  total_submissions: number;
+  average_score: number | null;
+  average_marks: number | null;
+  total_rubrics: number;
+  needs_review: number;
+  grade_distribution: GradeDistribution;
+  evaluations_over_time: EvaluationTimePoint[];
+  average_score_trend: ScoreTrendPoint[];
+  recent_evaluations: EvaluationHistoryItem[];
+  recent_rubrics: RecentRubricItem[];
+  rubric_breakdown: RubricBreakdownItem[];
+}

@@ -52,7 +52,7 @@ export function useAuth() {
       setToken(res.access_token);
       cachedUser = res.user;
       setUser(res.user);
-      router.push('/');
+      router.push('/dashboard');
     } catch (e) {
       console.error('Login failed', e);
       throw e;
@@ -68,7 +68,7 @@ export function useAuth() {
       setToken(res.access_token);
       cachedUser = res.user;
       setUser(res.user);
-      router.push('/');
+      router.push('/dashboard');
     } catch (e) {
       console.error('Registration failed', e);
       throw e;

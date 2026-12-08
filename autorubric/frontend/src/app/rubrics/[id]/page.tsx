@@ -21,7 +21,7 @@ export default function RubricDetailPage() {
   const deleteMutation = useMutation({
     mutationFn: () => deleteRubric(id),
     onSuccess: () => {
-      router.push('/');
+      router.push('/rubrics');
     },
     onError: (err: Error) => {
       alert(`Failed to delete rubric: ${err.message}`);
@@ -86,7 +86,7 @@ export default function RubricDetailPage() {
 
   return (
     <div className="max-w-4xl mx-auto p-6 bg-white shadow rounded border">
-      <Link href="/" className="text-blue-600 hover:underline mb-4 inline-block">&larr; Back to Dashboard</Link>
+      <Link href="/rubrics" className="text-blue-600 hover:underline mb-4 inline-block">&larr; Back to Manage Rubrics</Link>
       <div className="flex items-center justify-between mb-6 pb-4 border-b gap-3 flex-wrap">
         <h1 className="text-3xl font-bold">{rubric.title}</h1>
         <div className="flex items-center gap-2">

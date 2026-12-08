@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from datetime import datetime, timezone
 import json
 import uuid
 import logging
@@ -46,6 +47,8 @@ def _serialize_rubric_with_meta(rubric: Rubric, meta: Optional[Dict[str, Any]] =
         out["question"] = m["question"]
     if m.get("reference_answer"):
         out["reference_answer"] = m["reference_answer"]
+    if m.get("created_at"):
+        out["created_at"] = m["created_at"]
     return out
 
 
@@ -64,6 +67,7 @@ async def list_rubrics(current_user: Optional[Dict[str, Any]] = Depends(get_opti
                     meta = {
                         "question": r.data.get("question", ""),
                         "reference_answer": r.data.get("reference_answer", ""),
+                        "created_at": r.data.get("created_at", ""),
                     }
                     rubric_map[r.id] = _serialize_rubric_with_meta(validated, meta)
     except Exception as e:
@@ -127,9 +131,16 @@ async def create_rubric(
             raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     _rubrics[rubric.id] = rubric
+    existing_created_at = _rubric_metadata.get(rubric.id, {}).get("created_at")
+    created_at = (
+        str(payload.get("created_at")).strip()
+        if isinstance(payload, dict) and payload.get("created_at")
+        else (existing_created_at or datetime.now(timezone.utc).isoformat())
+    )
     _rubric_metadata[rubric.id] = {
         "question": question,
         "reference_answer": reference_answer,
+        "created_at": created_at,
     }
     stored_data = _serialize_rubric_with_meta(rubric, _rubric_metadata[rubric.id])
     try:
@@ -157,6 +168,7 @@ async def get_rubric(
                 meta = {
                     "question": row.data.get("question", ""),
                     "reference_answer": row.data.get("reference_answer", ""),
+                    "created_at": row.data.get("created_at", ""),
                 }
                 _rubrics[rubric_id] = rubric
                 _rubric_metadata[rubric_id] = meta

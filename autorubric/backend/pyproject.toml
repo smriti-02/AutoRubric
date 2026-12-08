@@ -27,7 +27,8 @@ dependencies = [
     "pymupdf",
     "networkx",
     "numpy",
-    "python-dotenv"
+    "python-dotenv",
+    "httpx"
 ]
 requires-python = ">=3.11"
 

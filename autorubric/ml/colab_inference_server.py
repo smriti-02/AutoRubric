@@ -6,8 +6,7 @@ Run in Colab after mounting Google Drive and pointing CHECKPOINT_DIR to your che
     uvicorn colab_inference_server:app --host 0.0.0.0 --port 8000
 """
 
-from __future__ import annotations
-
+import hmac
 import json
 import os
 from pathlib import Path
@@ -46,11 +45,16 @@ class ClassifyRequest(BaseModel):
     pairs: List[RemoteEvalPair]
 
 
+RemoteEvalPair.model_rebuild()
+ClassifyRequest.model_rebuild()
+
+
 def _verify_token(authorization: Optional[str] = Header(None)) -> None:
     expected = os.environ.get("REMOTE_EVALUATOR_TOKEN", "").strip()
     if not expected:
         return
-    if not authorization or authorization != f"Bearer {expected}":
+    expected_header = f"Bearer {expected}"
+    if not authorization or not hmac.compare_digest(authorization, expected_header):
         raise HTTPException(status_code=401, detail="Invalid or missing Bearer token")
 
 
@@ -63,15 +67,19 @@ def _load_model():
     if not ckpt_dir.is_dir():
         raise RuntimeError(f"CHECKPOINT_DIR not found: {ckpt_dir}")
 
+    _TOKENIZER = AutoTokenizer.from_pretrained(str(ckpt_dir))
+    _MODEL = AutoModelForSequenceClassification.from_pretrained(str(ckpt_dir)).float().to(_DEVICE)
+    _MODEL.eval()
+
     label_map_path = ckpt_dir / "label_map.json"
     if label_map_path.exists():
         raw_map = json.loads(label_map_path.read_text(encoding="utf-8")).get("id2label", {})
         if raw_map:
             _ID2LABEL = {int(k): str(v) for k, v in raw_map.items()}
-
-    _TOKENIZER = AutoTokenizer.from_pretrained(str(ckpt_dir))
-    _MODEL = AutoModelForSequenceClassification.from_pretrained(str(ckpt_dir)).float().to(_DEVICE)
-    _MODEL.eval()
+    elif getattr(_MODEL.config, "id2label", None):
+        cfg_map = {int(k): str(v) for k, v in _MODEL.config.id2label.items()}
+        if set(cfg_map.values()) == set(DEFAULT_LABEL_MAP.values()):
+            _ID2LABEL = cfg_map
     return _MODEL, _TOKENIZER, _ID2LABEL
 
 
@@ -91,10 +99,15 @@ def _format_text_a(pair: RemoteEvalPair) -> str:
 
 @app.get("/health")
 def health():
-    model, _, id2label = _load_model()
+    try:
+        model, _, id2label = _load_model()
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
     return {
         "status": "ok",
         "device": _DEVICE,
+        "cuda_available": torch.cuda.is_available(),
+        "checkpoint_dir": os.environ.get("CHECKPOINT_DIR", "./checkpoint"),
         "architecture": model.config.architectures[0] if getattr(model.config, "architectures", None) else None,
         "taxonomy": [id2label[k] for k in sorted(id2label.keys())],
     }
@@ -135,7 +148,8 @@ def classify(req: ClassifyRequest):
                 feat["token_type_ids"] = enc["token_type_ids"]
             encoded_features.append(feat)
 
-        encodings = tokenizer.pad(encoded_features, padding=True, return_tensors="pt").to(_DEVICE)
+        padded = tokenizer.pad(encoded_features, padding=True, return_tensors="pt")
+        encodings = {k: (v.to(_DEVICE) if hasattr(v, "to") else v) for k, v in padded.items()}
         with torch.no_grad():
             logits = model(**encodings).logits.float()
             probs = torch.softmax(logits / max(temperature, 1e-4), dim=-1)

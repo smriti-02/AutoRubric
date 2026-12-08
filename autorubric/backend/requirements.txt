@@ -17,4 +17,5 @@ pymupdf
 networkx
 numpy
 python-dotenv
+httpx
 hatchling

@@ -136,9 +136,24 @@ def inspect_checkpoint(model_dir: Optional[str] = None) -> Dict[str, Any]:
     return info
 
 
+def _get_remote_url() -> str:
+    return (os.environ.get("REMOTE_EVALUATOR_URL") or config.REMOTE_EVALUATOR_URL or "").strip()
+
+
+def _get_remote_token() -> str:
+    return (os.environ.get("REMOTE_EVALUATOR_TOKEN") or config.REMOTE_EVALUATOR_TOKEN or "").strip()
+
+
 def model_info() -> Dict[str, Any]:
     backend = get_evaluator_backend()
-    ckpt = inspect_checkpoint()
+    ckpt = inspect_checkpoint() if backend in ("cpu", "gpu", "mock") else {
+        "model_path": _default_model_path(),
+        "weights_present": False,
+        "weights_compatible": False,
+        "architecture": "DebertaV2ForSequenceClassification",
+        "checkpoint_error": None,
+    }
+    remote_url = _get_remote_url() if backend == "remote" else ""
     return {
         "backend": backend,
         "display_name": {
@@ -146,8 +161,11 @@ def model_info() -> Dict[str, Any]:
             "cpu": "fine-tuned transformer (CPU)",
             "gpu": "fine-tuned transformer (GPU)",
             "groq": "Groq LLM evaluator",
+            "remote": "remote DeBERTa inference (Colab)",
         }.get(backend, backend),
-        "model_path": ckpt["model_path"],
+        "model_path": remote_url or ckpt["model_path"],
+        "remote_url": remote_url or None,
+        "remote_configured": bool(remote_url) if backend == "remote" else None,
         "weights_present": ckpt["weights_present"],
         "weights_compatible": ckpt["weights_compatible"],
         "architecture": ckpt["architecture"],
@@ -334,6 +352,83 @@ def _classify_torch(
     return results, False
 
 
+def _classify_remote(
+    pairs: List[Union[EvalPair, Candidate]],
+) -> Tuple[List[Classification], List[Dict[str, float]]]:
+    import httpx
+
+    remote_url = _get_remote_url()
+    if not remote_url:
+        raise RuntimeError(
+            "EVALUATOR_BACKEND=remote is selected, but REMOTE_EVALUATOR_URL is not configured."
+        )
+
+    payload_pairs = []
+    for p in pairs:
+        prop_text = (getattr(p, "proposition_text", "") or "").strip()
+        crit_text = (getattr(p, "criterion_text", "") or "").strip()
+        if not prop_text or not crit_text:
+            raise ValueError(
+                f"Evaluator requires proposition_text and criterion_text "
+                f"for {p.prop_id}/{p.criterion_id}; similarity alone cannot determine a label."
+            )
+        payload_pairs.append({
+            "prop_id": p.prop_id,
+            "criterion_id": p.criterion_id,
+            "proposition_text": prop_text,
+            "criterion_text": crit_text,
+            "question_text": getattr(p, "question_text", None),
+            "reference_answer": getattr(p, "reference_answer", None),
+        })
+
+    endpoint = f"{remote_url.rstrip('/')}/classify"
+    headers: Dict[str, str] = {"Content-Type": "application/json"}
+    token = _get_remote_token()
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+
+    timeout = float(os.environ.get("REMOTE_EVALUATOR_TIMEOUT", str(config.REMOTE_EVALUATOR_TIMEOUT)))
+    try:
+        with httpx.Client(timeout=timeout) as client:
+            resp = client.post(endpoint, headers=headers, json={"pairs": payload_pairs})
+    except httpx.TimeoutException as exc:
+        raise RuntimeError(f"Remote DeBERTa inference timed out after {timeout}s at {endpoint}: {exc}") from exc
+    except httpx.RequestError as exc:
+        raise RuntimeError(f"Failed to connect to remote DeBERTa inference at {endpoint}: {exc}") from exc
+
+    if resp.status_code != 200:
+        raise RuntimeError(
+            f"Remote DeBERTa inference failed with HTTP {resp.status_code}: {resp.text[:300]}"
+        )
+
+    try:
+        body = resp.json()
+        preds = body["predictions"]
+        if not isinstance(preds, list) or len(preds) != len(pairs):
+            raise ValueError(f"Expected {len(pairs)} predictions, got {len(preds) if isinstance(preds, list) else type(preds).__name__}")
+    except Exception as exc:
+        raise RuntimeError(f"Malformed response from remote DeBERTa inference: {exc}") from exc
+
+    classifications: List[Classification] = []
+    probabilities_list: List[Dict[str, float]] = []
+    for p, item in zip(pairs, preds):
+        lbl = Label(item["label"])
+        conf = round(float(item["confidence"]), 4)
+        classifications.append(
+            Classification(
+                id=f"cls_{p.prop_id}_{p.criterion_id}",
+                prop_id=p.prop_id,
+                criterion_id=p.criterion_id,
+                label=lbl,
+                confidence=conf,
+            )
+        )
+        probs = item.get("probabilities") or {}
+        probabilities_list.append({str(k): float(v) for k, v in probs.items()})
+
+    return classifications, probabilities_list
+
+
 def classify_with_provenance(
     pairs: List[Union[EvalPair, Candidate]],
 ) -> Tuple[List[Classification], Dict[str, Any]]:
@@ -351,6 +446,11 @@ def classify_with_provenance(
     if backend == "mock":
         provenance["actual_evaluator"] = "heuristic_mock"
         return _classify_mock(pairs), provenance
+    elif backend == "remote":
+        classifications, probs = _classify_remote(pairs)
+        provenance["actual_evaluator"] = "remote_deberta"
+        provenance["probabilities"] = probs
+        return classifications, provenance
     elif backend in ("cpu", "gpu"):
         device = "cuda" if backend == "gpu" else "cpu"
         try:

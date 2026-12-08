@@ -287,3 +287,238 @@ def test_analytics_summary_and_submissions_empty_and_populated(isolated_app_env,
         assert history[0]["total_marks"] == 10.0
         assert history[0]["max_marks"] == 10.0
         assert history[0]["percentage"] == 100.0
+
+
+def test_ai_rubric_generation_and_strict_rubric_validation_e2e(isolated_app_env, monkeypatch):
+    """Test /rubrics/generate auth, missing inputs/key, mocked provider preview -> approval -> persistence & invalid rubric rejection."""
+    from unittest.mock import AsyncMock, patch
+    from autorubric.core.config import config
+
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    monkeypatch.delenv("GROK_API_KEY", raising=False)
+    monkeypatch.setattr(config, "GROQ_API_KEY", "")
+
+    with TestClient(isolated_app_env) as client:
+        # Unauthenticated generate must fail 401
+        assert client.post("/rubrics/generate", json={}).status_code == 401
+
+        token = client.post("/auth/login", json={"username": "admin@example.com", "password": "admin"}).json()["access_token"]
+        headers = {"Authorization": f"Bearer {token}"}
+
+        # Missing question / ideal answer -> 422
+        assert client.post(
+            "/rubrics/generate",
+            json={
+                "title": "OS Quiz",
+                "subject": "Operating Systems",
+                "question": "",
+                "reference_answer": "Processes isolate memory.",
+                "total_marks": 10,
+            },
+            headers=headers,
+        ).status_code == 422
+
+        assert client.post(
+            "/rubrics/generate",
+            json={
+                "title": "OS Quiz",
+                "subject": "Operating Systems",
+                "question": "Explain processes vs threads.",
+                "reference_answer": "   ",
+                "total_marks": 10,
+            },
+            headers=headers,
+        ).status_code == 422
+
+        # Missing GROQ_API_KEY fails loudly 503 (never fabricates mock rubric)
+        no_key_res = client.post(
+            "/rubrics/generate",
+            json={
+                "title": "OS Quiz",
+                "subject": "Operating Systems",
+                "question": "Define processes and threads and context switching.",
+                "reference_answer": "A process isolates memory. A thread shares memory. Context switching saves CPU state.",
+                "total_marks": 10,
+            },
+            headers=headers,
+        )
+        assert no_key_res.status_code == 503
+        assert "GROQ_API_KEY" in no_key_res.json()["detail"]
+
+        # Reject invalid rubrics at POST /rubrics (empty criteria & mismatched max_score)
+        assert client.post(
+            "/rubrics",
+            json={"title": "Empty Rubric", "criteria": [], "max_score": 0},
+            headers=headers,
+        ).status_code == 400
+
+        assert client.post(
+            "/rubrics",
+            json={
+                "title": "Mismatched Total",
+                "criteria": [{"id": "c1", "description": "Explains process", "weight": 4.0, "depends_on": []}],
+                "max_score": 10.0,
+            },
+            headers=headers,
+        ).status_code == 400
+
+        # Mocked provider generation -> returns draft preview WITHOUT saving to DB
+        class _FakeProvider:
+            provider_name = "groq"
+
+            async def generate_raw(self, _req):
+                return {
+                    "model": "llama-3.3-70b-versatile",
+                    "payload": {
+                        "criteria": [
+                            {
+                                "id": "c1",
+                                "name": "Process definition",
+                                "description": "Defines process as an independent program in execution with isolated memory.",
+                                "expected_concepts": ["isolated address space", "PCB"],
+                                "weight": 5.0,
+                                "depends_on": [],
+                            },
+                            {
+                                "id": "c2",
+                                "name": "Thread definition and switching",
+                                "description": "Defines thread as shared-memory execution unit and explains context switching.",
+                                "expected_concepts": ["shared memory", "context switching"],
+                                "weight": 5.0,
+                                "depends_on": ["c1"],
+                            },
+                        ]
+                    },
+                }
+
+        with patch("autorubric.nlp.rubric_generator.get_rubric_generator_provider", return_value=_FakeProvider()):
+            gen_res = client.post(
+                "/rubrics/generate",
+                json={
+                    "title": "OS Processes & Threads",
+                    "subject": "Operating Systems",
+                    "question": "Define processes and threads and explain context switching.",
+                    "reference_answer": "A process isolates memory with a PCB. Threads share memory. Context switching swaps CPU state.",
+                    "total_marks": 10,
+                },
+                headers=headers,
+            )
+        assert gen_res.status_code == 200, gen_res.text
+        draft = gen_res.json()
+        assert draft["max_score"] == 10.0
+        assert len(draft["criteria"]) == 2
+        assert not any(r["title"] == "OS Processes & Threads" for r in client.get("/rubrics").json())
+
+        # Approve & persist generated rubric via POST /rubrics (including full client id/credit_map/max_score payload)
+        save_res = client.post(
+            "/rubrics",
+            json={
+                "id": "r-os-approved-1",
+                "title": draft["title"],
+                "subject": draft["subject"],
+                "question": draft["question"],
+                "reference_answer": draft["reference_answer"],
+                "max_score": draft["max_score"],
+                "credit_map": {"FULL_CREDIT": 1.0, "PARTIAL_CREDIT": 0.5, "NO_CREDIT": 0.0, "MISCONCEPTION": 0.0},
+                "criteria": draft["criteria"],
+            },
+            headers=headers,
+        )
+        assert save_res.status_code == 200, save_res.text
+        saved_id = save_res.json()["id"]
+
+        fetched = client.get(f"/rubrics/{saved_id}").json()
+        assert fetched["title"] == "OS Processes & Threads"
+        assert fetched["subject"] == "Operating Systems"
+        assert "context switching" in fetched["question"]
+        assert "PCB" in fetched["reference_answer"]
+        assert fetched["is_valid"] is True
+        assert fetched["criteria"][0]["expected_concepts"] == ["isolated address space", "PCB"]
+
+
+def test_weighted_average_score_and_legacy_invalid_rubric_handling(isolated_app_env):
+    """Analytics weighted average equals sum(awarded)/sum(max)*100 and excludes invalid legacy rubrics."""
+    import asyncio
+    import autorubric.api.routers.analytics as analytics_mod
+    from autorubric.core.db import RubricModel, Submission, Job, Result
+    from autorubric.contracts import JobStatus
+
+    with TestClient(isolated_app_env) as client:
+        token = client.post("/auth/login", json={"username": "admin@example.com", "password": "admin"}).json()["access_token"]
+        headers = {"Authorization": f"Bearer {token}"}
+
+        async def _seed_data():
+            async with analytics_mod.AsyncSessionLocal() as session:
+                session.add(
+                    RubricModel(
+                        id="test_r1",
+                        title="Test Rubric",
+                        data={"id": "test_r1", "title": "Test Rubric", "criteria": [], "max_score": 0},
+                    )
+                )
+                session.add(
+                    RubricModel(
+                        id="r_w1",
+                        title="4-Mark Quiz",
+                        data={
+                            "id": "r_w1",
+                            "title": "4-Mark Quiz",
+                            "criteria": [{"id": "c1", "description": "C1", "weight": 4.0, "depends_on": []}],
+                            "credit_map": {"FULL_CREDIT": 1.0, "PARTIAL_CREDIT": 0.5, "NO_CREDIT": 0.0, "MISCONCEPTION": 0.0},
+                            "max_score": 4.0,
+                        },
+                    )
+                )
+                session.add(
+                    RubricModel(
+                        id="r_w2",
+                        title="6-Mark Quiz",
+                        data={
+                            "id": "r_w2",
+                            "title": "6-Mark Quiz",
+                            "criteria": [{"id": "c1", "description": "C1", "weight": 6.0, "depends_on": []}],
+                            "credit_map": {"FULL_CREDIT": 1.0, "PARTIAL_CREDIT": 0.5, "NO_CREDIT": 0.0, "MISCONCEPTION": 0.0},
+                            "max_score": 6.0,
+                        },
+                    )
+                )
+                session.add_all([
+                    Submission(id="d_a", filename="a.pdf", rubric_id="r_w1"),
+                    Submission(id="d_b", filename="b.pdf", rubric_id="r_w2"),
+                    Submission(id="d_q", filename="pending.pdf", rubric_id="r_w1"),
+                    Job(id="j_a", submission_id="d_a", status=JobStatus.DONE),
+                    Job(id="j_b", submission_id="d_b", status=JobStatus.DONE),
+                    Job(id="j_q", submission_id="d_q", status=JobStatus.QUEUED),
+                    Result(
+                        doc_id="d_a",
+                        rubric_id="r_w1",
+                        total_score=4.0,
+                        needs_review=False,
+                        data={"total": 4.0, "max_total": 4.0, "rubric_title": "4-Mark Quiz", "per_criterion": [{"label": "FULL_CREDIT"}]},
+                    ),
+                    Result(
+                        doc_id="d_b",
+                        rubric_id="r_w2",
+                        total_score=2.0,
+                        needs_review=True,
+                        data={"total": 2.0, "max_total": 6.0, "rubric_title": "6-Mark Quiz", "per_criterion": [{"label": "PARTIAL_CREDIT"}]},
+                    ),
+                ])
+                await session.commit()
+
+        asyncio.run(_seed_data())
+
+        summary = client.get("/analytics/summary", headers=headers).json()
+        assert summary["total_evaluated"] == 2
+        assert summary["total_submissions"] == 3
+        # Weighted average: (4.0 + 2.0) / (4.0 + 6.0) * 100 = 60.0% (not unweighted (100 + 33.3)/2 = 66.7%)
+        assert summary["total_awarded_marks"] == 6.0
+        assert summary["total_max_marks"] == 10.0
+        assert summary["average_score"] == 60.0
+        assert summary["invalid_rubrics_count"] == 1
+        assert all(r["id"] != "test_r1" for r in summary["recent_rubrics"])
+
+        # GET /rubrics still lists legacy invalid rubric gracefully with is_valid=False
+        rubrics_list = client.get("/rubrics").json()
+        legacy = next(r for r in rubrics_list if r["id"] == "test_r1")
+        assert legacy["is_valid"] is False

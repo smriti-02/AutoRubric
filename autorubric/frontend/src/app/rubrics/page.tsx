@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { getRubrics, deleteRubric } from '@/lib/api';
 import { formatShortDate } from '@/components/StatusBadge';
-import { Plus, Trash2, BookOpen, Eye, FileCheck2 } from 'lucide-react';
+import { Plus, Trash2, BookOpen, Eye, FileCheck2, AlertTriangle } from 'lucide-react';
 
 export default function ManageRubricsPage() {
   const queryClient = useQueryClient();
@@ -70,7 +70,7 @@ export default function ManageRubricsPage() {
         </div>
       )}
 
-      <div className="bg-white rounded-2xl border border-zinc-200/80 shadow-2xs overflow-hidden">
+      <div className="bg-white rounded-2xl border border-zinc-200/80 shadow-2xs overflow-hidden min-w-0">
         {isLoading ? (
           <div className="p-6 space-y-3">
             {[1, 2, 3].map((i) => (
@@ -113,10 +113,27 @@ export default function ManageRubricsPage() {
                     typeof r.max_score === 'number'
                       ? r.max_score
                       : (r.criteria || []).reduce((sum, c) => sum + (c.weight || 0), 0);
+                  const isInvalid = r.is_valid === false || criteriaCount === 0 || maxScore <= 0;
                   return (
                     <tr key={r.id} className="hover:bg-zinc-50/80 transition-colors">
                       <td className="py-4 px-5">
-                        <div className="font-semibold text-zinc-900 text-sm">{r.title}</div>
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="font-semibold text-zinc-900 text-sm">{r.title}</span>
+                          {r.subject && (
+                            <span className="px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-600 text-[10px] font-medium">
+                              {r.subject}
+                            </span>
+                          )}
+                          {isInvalid && (
+                            <span
+                              title={r.validation_error || 'Empty or invalid legacy rubric'}
+                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-medium"
+                            >
+                              <AlertTriangle className="w-3 h-3" />
+                              <span>Invalid Legacy Rubric</span>
+                            </span>
+                          )}
+                        </div>
                         <div className="text-[11px] text-zinc-400 mt-0.5">ID: {r.id}</div>
                       </td>
                       <td className="py-4 px-4 text-zinc-700 tabular-nums font-medium">
@@ -130,14 +147,16 @@ export default function ManageRubricsPage() {
                       </td>
                       <td className="py-4 px-5 text-right whitespace-nowrap">
                         <div className="inline-flex items-center gap-2">
-                          <Link
-                            href={`/upload?rubric_id=${encodeURIComponent(r.id)}`}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-zinc-200 text-zinc-700 hover:bg-zinc-100 font-medium transition-colors"
-                            title="Use this rubric to check a paper"
-                          >
-                            <FileCheck2 className="w-3.5 h-3.5" />
-                            <span>Check Paper</span>
-                          </Link>
+                          {!isInvalid && (
+                            <Link
+                              href={`/upload?rubric_id=${encodeURIComponent(r.id)}`}
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-zinc-200 text-zinc-700 hover:bg-zinc-100 font-medium transition-colors"
+                              title="Use this rubric to check a paper"
+                            >
+                              <FileCheck2 className="w-3.5 h-3.5" />
+                              <span>Check Paper</span>
+                            </Link>
+                          )}
                           <Link
                             href={`/rubrics/${r.id}`}
                             className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-zinc-900 text-white hover:bg-black font-medium transition-colors"

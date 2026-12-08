@@ -164,6 +164,13 @@ async def health_ready():
                 "reason": "EVALUATOR_BACKEND=groq requires GROQ_API_KEY.",
                 "provenance": {"evaluator": info},
             }
+    elif backend == "remote":
+        if not info.get("remote_configured"):
+            return {
+                "status": "unhealthy",
+                "reason": "EVALUATOR_BACKEND=remote requires REMOTE_EVALUATOR_URL.",
+                "provenance": {"evaluator": info},
+            }
             
     return {
         "status": "ready",

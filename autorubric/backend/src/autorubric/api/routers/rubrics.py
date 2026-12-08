@@ -11,12 +11,19 @@ from fastapi import APIRouter, Depends, HTTPException, Body
 from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy import select
 
+from ..deps import get_current_user
 from autorubric.contracts import Rubric
 from autorubric.contracts.rubric import Criterion, CreditMap
 from autorubric.core.config import config
 from autorubric.core.db import AsyncSessionLocal, RubricModel
 from autorubric.core.security import decode_access_token
 from autorubric.nlp.compiler import compile_rubric
+from autorubric.nlp.rubric_generator import (
+    GenerateRubricInput,
+    RubricGenerationError,
+    RubricGenerationValidationError,
+    generate_rubric_draft,
+)
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
@@ -40,16 +47,66 @@ _rubrics: Dict[str, Rubric] = {}
 _rubric_metadata: Dict[str, Dict[str, str]] = {}
 
 
-def _serialize_rubric_with_meta(rubric: Rubric, meta: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+def _serialize_rubric_with_meta(
+    rubric: Rubric,
+    meta: Optional[Dict[str, Any]] = None,
+    *,
+    is_valid: bool = True,
+    validation_error: Optional[str] = None,
+) -> Dict[str, Any]:
     out = rubric.model_dump()
     m = meta or _rubric_metadata.get(rubric.id, {})
     if m.get("question"):
         out["question"] = m["question"]
     if m.get("reference_answer"):
         out["reference_answer"] = m["reference_answer"]
+    if m.get("subject"):
+        out["subject"] = m["subject"]
     if m.get("created_at"):
         out["created_at"] = m["created_at"]
+    if isinstance(m.get("criterion_details"), dict):
+        details = m["criterion_details"]
+        for c in out.get("criteria", []):
+            extra = details.get(c["id"])
+            if isinstance(extra, dict):
+                if extra.get("name"):
+                    c["name"] = extra["name"]
+                if isinstance(extra.get("expected_concepts"), list):
+                    c["expected_concepts"] = extra["expected_concepts"]
+    out["is_valid"] = is_valid
+    if validation_error:
+        out["validation_error"] = validation_error
     return out
+
+
+def _extract_meta(data: Dict[str, Any]) -> Dict[str, Any]:
+    criterion_details: Dict[str, Any] = {}
+    for c in data.get("criteria", []) or []:
+        if isinstance(c, dict) and c.get("id"):
+            detail: Dict[str, Any] = {}
+            if isinstance(c.get("name"), str) and c["name"].strip():
+                detail["name"] = c["name"].strip()
+            if isinstance(c.get("expected_concepts"), list):
+                detail["expected_concepts"] = [
+                    str(x).strip() for x in c["expected_concepts"] if str(x).strip()
+                ]
+            if detail:
+                criterion_details[str(c["id"])] = detail
+    return {
+        "question": str(data.get("question") or "").strip(),
+        "reference_answer": str(data.get("reference_answer") or "").strip(),
+        "subject": str(data.get("subject") or "").strip(),
+        "created_at": str(data.get("created_at") or "").strip(),
+        "criterion_details": criterion_details,
+    }
+
+
+def is_valid_rubric_data(data: Dict[str, Any]) -> tuple[bool, Optional[str]]:
+    try:
+        compile_rubric(data)
+        return True, None
+    except ValueError as exc:
+        return False, str(exc)
 
 
 @router.get("")
@@ -62,14 +119,27 @@ async def list_rubrics(current_user: Optional[Dict[str, Any]] = Depends(get_opti
             stmt = select(RubricModel)
             db_rubrics = (await session.execute(stmt)).scalars().all()
             for r in db_rubrics:
-                if r.data:
-                    validated = Rubric.model_validate(r.data)
-                    meta = {
-                        "question": r.data.get("question", ""),
-                        "reference_answer": r.data.get("reference_answer", ""),
-                        "created_at": r.data.get("created_at", ""),
-                    }
-                    rubric_map[r.id] = _serialize_rubric_with_meta(validated, meta)
+                if r.data and isinstance(r.data, dict):
+                    valid, val_err = is_valid_rubric_data(r.data)
+                    meta = _extract_meta(r.data)
+                    try:
+                        validated = Rubric.model_validate(r.data)
+                        rubric_map[r.id] = _serialize_rubric_with_meta(
+                            validated,
+                            meta,
+                            is_valid=valid,
+                            validation_error=val_err,
+                        )
+                    except Exception:
+                        rubric_map[r.id] = {
+                            "id": r.id,
+                            "title": r.title or str(r.data.get("title") or "Invalid Rubric"),
+                            "criteria": r.data.get("criteria") if isinstance(r.data.get("criteria"), list) else [],
+                            "max_score": r.data.get("max_score", 0),
+                            "created_at": meta.get("created_at") or None,
+                            "is_valid": False,
+                            "validation_error": val_err or "Legacy rubric fails schema validation",
+                        }
     except Exception as e:
         logger.warning(f"Could not query DB for rubrics list: {e}")
 
@@ -87,48 +157,72 @@ async def list_rubrics(current_user: Optional[Dict[str, Any]] = Depends(get_opti
     return list(rubric_map.values())
 
 
+@router.post("/generate")
+async def generate_rubric(
+    payload: GenerateRubricInput,
+    current_user: dict = Depends(get_current_user),
+) -> Dict[str, Any]:
+    try:
+        return await generate_rubric_draft(payload)
+    except RubricGenerationError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except RubricGenerationValidationError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+
+
 @router.post("")
 async def create_rubric(
-    payload: Union[Rubric, Dict[str, Any]] = Body(...),
+    payload: Dict[str, Any] = Body(...),
     current_user: Optional[Dict[str, Any]] = Depends(get_optional_user)
 ) -> Dict[str, Any]:
     question = ""
     reference_answer = ""
-    if isinstance(payload, dict):
-        rubric_id = payload.get("id") or f"r_{uuid.uuid4().hex[:8]}"
-        title = payload.get("title", "Untitled Rubric")
-        question = str(payload.get("question") or "").strip()
-        reference_answer = str(payload.get("reference_answer") or "").strip()
-        raw_criteria = payload.get("criteria", [])
-        criteria = [Criterion.model_validate(c) for c in raw_criteria]
+    subject = ""
+    criterion_details: Dict[str, Any] = {}
+    rubric_id = payload.get("id") or f"r_{uuid.uuid4().hex[:8]}"
+    title = str(payload.get("title") or "").strip()
+    question = str(payload.get("question") or "").strip()
+    reference_answer = str(payload.get("reference_answer") or "").strip()
+    subject = str(payload.get("subject") or "").strip()
+    raw_criteria = payload.get("criteria", [])
+    if not isinstance(raw_criteria, list):
+        raise HTTPException(status_code=400, detail="'criteria' must be a list of objects")
 
-        if "credit_map" in payload and isinstance(payload["credit_map"], dict):
+    criterion_details = _extract_meta(payload).get("criterion_details", {})
+    if "credit_map" in payload and isinstance(payload["credit_map"], dict):
+        try:
             credit_map = CreditMap.model_validate(payload["credit_map"])
-        else:
-            credit_map = CreditMap()
-
-        total_weight = sum(c.weight for c in criteria)
-        max_score = float(payload.get("max_score") or total_weight)
-        if abs(total_weight - max_score) > 1e-4:
-            max_score = total_weight
-
-        raw_for_compile = {
-            "id": rubric_id,
-            "title": title,
-            "criteria": [c.model_dump() for c in criteria],
-            "credit_map": credit_map.model_dump(),
-            "max_score": max_score,
-        }
-        try:
-            rubric = compile_rubric(raw_for_compile)
-        except ValueError as exc:
-            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        except Exception as exc:
+            raise HTTPException(status_code=400, detail=f"Invalid credit_map: {exc}") from exc
     else:
-        rubric = payload
-        try:
-            compile_rubric(rubric.model_dump())
-        except ValueError as exc:
-            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        credit_map = CreditMap()
+
+    if payload.get("max_score") is None:
+        total_weight = sum(
+            float(c["weight"])
+            for c in raw_criteria
+            if isinstance(c, dict)
+            and not isinstance(c.get("weight"), bool)
+            and isinstance(c.get("weight"), (int, float))
+        )
+        max_score = total_weight
+    else:
+        raw_max = payload.get("max_score")
+        if isinstance(raw_max, bool) or not isinstance(raw_max, (int, float)):
+            raise HTTPException(status_code=400, detail="max_score must be a positive number")
+        max_score = float(raw_max)
+
+    raw_for_compile = {
+        "id": rubric_id,
+        "title": title,
+        "criteria": raw_criteria,
+        "credit_map": credit_map.model_dump(),
+        "max_score": max_score,
+    }
+    try:
+        rubric = compile_rubric(raw_for_compile)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     _rubrics[rubric.id] = rubric
     existing_created_at = _rubric_metadata.get(rubric.id, {}).get("created_at")
@@ -140,7 +234,9 @@ async def create_rubric(
     _rubric_metadata[rubric.id] = {
         "question": question,
         "reference_answer": reference_answer,
+        "subject": subject,
         "created_at": created_at,
+        "criterion_details": criterion_details,
     }
     stored_data = _serialize_rubric_with_meta(rubric, _rubric_metadata[rubric.id])
     try:
@@ -165,14 +261,13 @@ async def get_rubric(
             row = res.scalar_one_or_none()
             if row and row.data:
                 rubric = Rubric.model_validate(row.data)
-                meta = {
-                    "question": row.data.get("question", ""),
-                    "reference_answer": row.data.get("reference_answer", ""),
-                    "created_at": row.data.get("created_at", ""),
-                }
+                meta = _extract_meta(row.data)
                 _rubrics[rubric_id] = rubric
                 _rubric_metadata[rubric_id] = meta
-                return _serialize_rubric_with_meta(rubric, meta)
+                valid, val_err = is_valid_rubric_data(row.data)
+                return _serialize_rubric_with_meta(
+                    rubric, meta, is_valid=valid, validation_error=val_err
+                )
     except Exception as e:
         logger.warning(f"Could not query DB for rubric {rubric_id}: {e}")
 

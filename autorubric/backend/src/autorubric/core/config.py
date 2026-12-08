@@ -61,11 +61,14 @@ class Config:
     STAGE_AUDIT_MODE = os.environ.get("STAGE_AUDIT_MODE", "real")
     STAGE_ANNOTATION_MODE = os.environ.get("STAGE_ANNOTATION_MODE", "real")
     
-    EVALUATOR_BACKEND = os.environ.get("EVALUATOR_BACKEND", "cpu").lower() # cpu, gpu, groq, mock
+    EVALUATOR_BACKEND = os.environ.get("EVALUATOR_BACKEND", "cpu").lower() # cpu, gpu, groq, remote, mock
     GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "")
     EVALUATOR_ALLOW_MOCK_FALLBACK = os.environ.get("EVALUATOR_ALLOW_MOCK_FALLBACK", "false").lower() == "true"
     ALLOW_MOCK_EVALUATOR = os.environ.get("ALLOW_MOCK_EVALUATOR", "false").lower() == "true"
     EVALUATOR_MODEL_PATH = os.environ.get("EVALUATOR_MODEL_PATH", "")
+    REMOTE_EVALUATOR_URL = os.environ.get("REMOTE_EVALUATOR_URL", "").strip()
+    REMOTE_EVALUATOR_TOKEN = os.environ.get("REMOTE_EVALUATOR_TOKEN", "").strip()
+    REMOTE_EVALUATOR_TIMEOUT = float(os.environ.get("REMOTE_EVALUATOR_TIMEOUT", "60.0"))
     _default_uploads_dir = (
         str(_current_file.parents[3] / "uploads")
         if os.name == "nt" or not Path("/app").exists()
@@ -82,10 +85,10 @@ if config.APP_ENV == "prod" and (not config.JWT_SECRET or config.JWT_SECRET == "
     logging.getLogger(__name__).warning("JWT_SECRET unset or default in prod; auto-generating a secure random secret.")
     config.JWT_SECRET = secrets.token_urlsafe(48)
 
-if config.EVALUATOR_BACKEND not in {"mock", "cpu", "gpu", "groq"}:
+if config.EVALUATOR_BACKEND not in {"mock", "cpu", "gpu", "groq", "remote"}:
     raise ValueError(
         f"Unsupported EVALUATOR_BACKEND={config.EVALUATOR_BACKEND!r}; "
-        "choose mock, cpu, gpu, or groq."
+        "choose mock, cpu, gpu, groq, or remote."
     )
 
 if config.APP_ENV == "prod" and config.EVALUATOR_BACKEND == "mock" and not config.ALLOW_MOCK_EVALUATOR:

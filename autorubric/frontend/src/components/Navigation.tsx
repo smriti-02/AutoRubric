@@ -155,7 +155,7 @@ export function Navigation({ children }: { children?: React.ReactNode }) {
   );
 
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row bg-[#f8f9fb]">
+    <div className="min-h-screen w-full flex flex-col lg:flex-row bg-[#f8f9fb] overflow-x-clip">
       {/* Mobile Top Header */}
       <header className="lg:hidden sticky top-0 z-40 h-14 px-4 bg-white/90 backdrop-blur border-b border-zinc-200 flex items-center justify-between">
         <Link href="/dashboard" className="flex items-center gap-2 font-semibold text-sm text-zinc-900">
@@ -181,20 +181,20 @@ export function Navigation({ children }: { children?: React.ReactNode }) {
             className="fixed inset-0 bg-zinc-900/35 backdrop-blur-[1px]"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative w-68 max-w-[82vw] bg-white border-r border-zinc-200 shadow-xl z-10">
+          <aside className="relative w-72 max-w-[82vw] bg-white border-r border-zinc-200 shadow-xl z-10">
             {navContent}
           </aside>
         </div>
       )}
 
       {/* Desktop Left Sidebar */}
-      <aside className="hidden lg:block w-64 shrink-0 bg-white border-r border-zinc-200/80 sticky top-0 h-screen">
+      <aside className="hidden lg:block w-60 xl:w-64 shrink-0 bg-white border-r border-zinc-200/80 sticky top-0 h-screen">
         {navContent}
       </aside>
 
       {/* Main Content Area */}
-      <main className="flex-1 min-w-0 px-4 sm:px-8 py-6 lg:py-8">
-        <div className="max-w-6xl mx-auto">
+      <main className="flex-1 min-w-0 w-full px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+        <div className="w-full max-w-6xl mx-auto min-w-0">
           {children}
         </div>
       </main>

@@ -16,8 +16,18 @@ export default function AnalyticsPage() {
     queryFn: getAnalyticsSummary,
   });
 
+  const dist = summary?.grade_distribution || {
+    FULL_CREDIT: 0,
+    PARTIAL_CREDIT: 0,
+    MISCONCEPTION: 0,
+    NO_CREDIT: 0,
+  };
+  const totalClassifications =
+    summary?.total_classifications ??
+    dist.FULL_CREDIT + dist.PARTIAL_CREDIT + dist.MISCONCEPTION + dist.NO_CREDIT;
+
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 min-w-0 w-full">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-zinc-200/80">
         <div>
           <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900">
@@ -43,8 +53,8 @@ export default function AnalyticsPage() {
       )}
 
       {/* Top Metrics */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white rounded-2xl border border-zinc-200/80 p-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 min-w-0">
+        <div className="bg-white rounded-2xl border border-zinc-200/80 p-5 min-w-0">
           <div className="flex items-center justify-between text-xs font-medium text-zinc-500">
             <span>Papers Evaluated</span>
             <CheckCircle2 className="w-4 h-4 text-zinc-400" />
@@ -54,9 +64,9 @@ export default function AnalyticsPage() {
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl border border-zinc-200/80 p-5">
+        <div className="bg-white rounded-2xl border border-zinc-200/80 p-5 min-w-0">
           <div className="flex items-center justify-between text-xs font-medium text-zinc-500">
-            <span>Mean Score</span>
+            <span>Average Score</span>
             <Percent className="w-4 h-4 text-zinc-400" />
           </div>
           <div className="mt-2.5 text-2xl font-semibold text-zinc-900 tabular-nums">
@@ -66,9 +76,14 @@ export default function AnalyticsPage() {
                 ? `${summary.average_score}%`
                 : '—'}
           </div>
+          {!isLoading && summary?.total_max_marks ? (
+            <p className="mt-1 text-[11px] text-zinc-500">
+              {summary.total_awarded_marks} / {summary.total_max_marks} marks total
+            </p>
+          ) : null}
         </div>
 
-        <div className="bg-white rounded-2xl border border-zinc-200/80 p-5">
+        <div className="bg-white rounded-2xl border border-zinc-200/80 p-5 min-w-0">
           <div className="flex items-center justify-between text-xs font-medium text-zinc-500">
             <span>Active Rubrics</span>
             <BarChart3 className="w-4 h-4 text-zinc-400" />
@@ -78,7 +93,7 @@ export default function AnalyticsPage() {
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl border border-zinc-200/80 p-5">
+        <div className="bg-white rounded-2xl border border-zinc-200/80 p-5 min-w-0">
           <div className="flex items-center justify-between text-xs font-medium text-zinc-500">
             <span>Flagged for Review</span>
             <AlertTriangle className="w-4 h-4 text-amber-500" />
@@ -90,29 +105,22 @@ export default function AnalyticsPage() {
       </div>
 
       {/* Three Core Charts */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <div className="bg-white rounded-2xl border border-zinc-200/80 p-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 min-w-0">
+        <div className="bg-white rounded-2xl border border-zinc-200/80 p-5 min-w-0 overflow-hidden">
           <h2 className="text-sm font-semibold text-zinc-900">Papers Evaluated Over Time</h2>
           <p className="text-xs text-zinc-500 mb-4">Count of completed assessments by date</p>
           <EvaluationsOverTimeChart data={summary?.evaluations_over_time || []} />
         </div>
 
-        <div className="bg-white rounded-2xl border border-zinc-200/80 p-5">
+        <div className="bg-white rounded-2xl border border-zinc-200/80 p-5 min-w-0 overflow-hidden">
           <h2 className="text-sm font-semibold text-zinc-900">Grade Distribution</h2>
-          <p className="text-xs text-zinc-500 mb-4">Breakdown of criterion-level classifications</p>
-          <GradeDistributionChart
-            distribution={
-              summary?.grade_distribution || {
-                FULL_CREDIT: 0,
-                PARTIAL_CREDIT: 0,
-                MISCONCEPTION: 0,
-                NO_CREDIT: 0,
-              }
-            }
-          />
+          <p className="text-xs text-zinc-500 mb-4">
+            Criterion classifications ({totalClassifications} total across evaluated papers)
+          </p>
+          <GradeDistributionChart distribution={dist} />
         </div>
 
-        <div className="bg-white rounded-2xl border border-zinc-200/80 p-5">
+        <div className="bg-white rounded-2xl border border-zinc-200/80 p-5 min-w-0 overflow-hidden md:col-span-2 xl:col-span-1">
           <h2 className="text-sm font-semibold text-zinc-900">Average Score Trend</h2>
           <p className="text-xs text-zinc-500 mb-4">Recent evaluated submission scores (%)</p>
           <AverageScoreTrendChart points={summary?.average_score_trend || []} />
@@ -120,7 +128,7 @@ export default function AnalyticsPage() {
       </div>
 
       {/* Per-Rubric Breakdown Table */}
-      <section className="bg-white rounded-2xl border border-zinc-200/80 overflow-hidden">
+      <section className="bg-white rounded-2xl border border-zinc-200/80 overflow-hidden min-w-0">
         <div className="px-6 py-4 border-b border-zinc-200/80">
           <h2 className="text-sm font-semibold text-zinc-900">Rubric Assessment Breakdown</h2>
           <p className="text-xs text-zinc-500 mt-0.5">

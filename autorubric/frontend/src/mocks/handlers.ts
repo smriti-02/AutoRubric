@@ -45,7 +45,16 @@ export const handlers = [
 
   http.get(`${API_URL}/rubrics`, async () => {
     return HttpResponse.json([
-      { id: "r1", title: "Biology Basics", max_score: 4, criteria: [] }
+      {
+        id: "r1",
+        title: "Biology Basics",
+        max_score: 4,
+        is_valid: true,
+        criteria: [
+          { id: "c1", description: "Mentions chloroplasts", weight: 2, depends_on: [] },
+          { id: "c2", description: "Mentions glucose and oxygen", weight: 2, depends_on: ["c1"] },
+        ],
+      }
     ])
   }),
 

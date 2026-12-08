@@ -17,7 +17,9 @@ export type LoginResponse = z.infer<typeof LoginResponseSchema>;
 
 export const CriterionSchema = z.object({
   id: z.string().min(1, "ID is required"),
+  name: z.string().optional(),
   description: z.string().min(1, "Description is required"),
+  expected_concepts: z.array(z.string()).optional(),
   weight: z.number().positive("Weight must be positive"),
   depends_on: z.array(z.string()),
 });
@@ -26,21 +28,54 @@ export type Criterion = z.infer<typeof CriterionSchema>;
 export const RubricSchema = z.object({
   id: z.string(),
   title: z.string().min(1, "Title is required"),
+  subject: z.string().optional(),
   question: z.string().optional(),
   reference_answer: z.string().optional(),
   max_score: z.number().optional(),
   created_at: z.string().optional(),
+  is_valid: z.boolean().optional(),
+  validation_error: z.string().optional(),
   criteria: z.array(CriterionSchema),
 });
 export type Rubric = z.infer<typeof RubricSchema>;
 
 export const CreateRubricRequestSchema = z.object({
   title: z.string().min(1, "Title is required"),
+  subject: z.string().optional(),
   question: z.string().optional(),
   reference_answer: z.string().optional(),
-  criteria: z.array(CriterionSchema),
+  max_score: z.number().positive().optional(),
+  criteria: z.array(CriterionSchema).min(1, "At least one criterion is required"),
 });
 export type CreateRubricRequest = z.infer<typeof CreateRubricRequestSchema>;
+
+export interface GenerateRubricRequest {
+  title: string;
+  subject: string;
+  question: string;
+  reference_answer: string;
+  total_marks: number;
+}
+
+export interface GeneratedCriterion {
+  id: string;
+  name?: string;
+  description: string;
+  expected_concepts?: string[];
+  weight: number;
+  depends_on: string[];
+}
+
+export interface GenerateRubricResponse {
+  title: string;
+  subject: string;
+  question: string;
+  reference_answer: string;
+  max_score: number;
+  provider: string;
+  model: string;
+  criteria: GeneratedCriterion[];
+}
 
 export const JobSchema = z.object({
   job_id: z.string(),
@@ -98,6 +133,7 @@ export interface RecentRubricItem {
   criteria_count: number;
   max_score: number;
   created_at: string | null;
+  is_valid?: boolean;
 }
 
 export interface RubricBreakdownItem {
@@ -115,8 +151,13 @@ export interface AnalyticsSummary {
   total_submissions: number;
   average_score: number | null;
   average_marks: number | null;
+  average_max_marks?: number | null;
+  total_awarded_marks?: number;
+  total_max_marks?: number;
   total_rubrics: number;
+  invalid_rubrics_count?: number;
   needs_review: number;
+  total_classifications?: number;
   grade_distribution: GradeDistribution;
   evaluations_over_time: EvaluationTimePoint[];
   average_score_trend: ScoreTrendPoint[];

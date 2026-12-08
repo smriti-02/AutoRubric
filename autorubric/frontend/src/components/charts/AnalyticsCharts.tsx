@@ -51,10 +51,10 @@ export function EvaluationsOverTimeChart({ data }: { data: EvaluationTimePoint[]
   const barW = Math.min(36, Math.max(12, step * 0.55));
 
   return (
-    <div className="w-full">
+    <div className="w-full min-w-0">
       <svg
         viewBox={`0 0 ${width} ${height}`}
-        className="w-full h-52 overflow-visible"
+        className="w-full h-52 block"
         role="img"
         aria-label="Papers evaluated over time bar chart"
       >
@@ -244,10 +244,10 @@ export function AverageScoreTrendChart({ points }: { points: ScoreTrendPoint[] }
       : '';
 
   return (
-    <div className="w-full">
+    <div className="w-full min-w-0">
       <svg
         viewBox={`0 0 ${width} ${height}`}
-        className="w-full h-52 overflow-visible"
+        className="w-full h-52 block"
         role="img"
         aria-label="Average score trend chart"
       >

@@ -160,9 +160,11 @@ export default function UploadPage() {
               disabled={isLoadingRubrics}
             >
               <option value="">-- Select Rubric --</option>
-              {rubrics?.map(r => (
-                <option key={r.id} value={r.id}>{r.title}</option>
-              ))}
+              {rubrics
+                ?.filter((r) => r.is_valid !== false && (r.criteria?.length ?? 0) > 0)
+                .map(r => (
+                  <option key={r.id} value={r.id}>{r.title}</option>
+                ))}
             </select>
           </div>
 

@@ -42,6 +42,16 @@ def compile_rubric(json_data: dict) -> Rubric:
         if key not in json_data:
             errors.append(f"Missing required field: {key!r}")
 
+    if "title" in json_data:
+        title_val = json_data.get("title")
+        if not isinstance(title_val, str) or not title_val.strip():
+            errors.append("Rubric 'title' cannot be empty")
+
+    if "max_score" in json_data:
+        max_val = json_data.get("max_score")
+        if isinstance(max_val, bool) or not isinstance(max_val, (int, float)) or max_val <= 0:
+            errors.append(f"Rubric 'max_score' must be a positive number, got {max_val!r}")
+
     raw_criteria = json_data.get("criteria", [])
     if not isinstance(raw_criteria, list):
         errors.append("'criteria' must be a list of objects")

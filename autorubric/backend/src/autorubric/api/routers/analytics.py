@@ -9,6 +9,7 @@ from sqlalchemy import select
 
 from ..deps import get_current_user
 from autorubric.core.db import AsyncSessionLocal, Job, Result, RubricModel, Submission
+from autorubric.nlp.compiler import compile_rubric
 
 router = APIRouter()
 
@@ -52,12 +53,20 @@ def _rubric_summary_entry(r_model: RubricModel) -> Dict[str, Any]:
             if isinstance(c, dict) and isinstance(c.get("weight"), (int, float))
         )
     created_at = data.get("created_at") if isinstance(data.get("created_at"), str) else None
+    is_valid = False
+    try:
+        compile_rubric(data)
+        is_valid = True
+    except ValueError:
+        is_valid = False
+
     return {
         "id": r_model.id,
         "title": r_model.title,
         "criteria_count": len(criteria),
         "max_score": round(float(max_score), 2),
         "created_at": created_at,
+        "is_valid": is_valid,
     }
 
 
@@ -87,15 +96,17 @@ async def get_analytics_summary(
         "NO_CREDIT": 0,
     }
 
-    percentages: List[float] = []
-    raw_totals: List[float] = []
+    total_awarded_marks = 0.0
+    total_max_marks = 0.0
+    evaluated_with_max = 0
     needs_review_docs = set()
 
     for res in results:
-        raw_totals.append(float(res.total_score))
         max_total = _resolve_max_total(res, rubric_by_id)
         if max_total and max_total > 0:
-            percentages.append((float(res.total_score) / max_total) * 100.0)
+            total_awarded_marks += float(res.total_score)
+            total_max_marks += max_total
+            evaluated_with_max += 1
         if res.needs_review:
             needs_review_docs.add(res.doc_id)
 
@@ -112,11 +123,13 @@ async def get_analytics_summary(
         if status_val == "NEEDS_REVIEW":
             needs_review_docs.add(job.submission_id)
 
-    daily_buckets: Dict[str, Dict[str, Any]] = defaultdict(lambda: {"count": 0, "pcts": []})
+    daily_buckets: Dict[str, Dict[str, float]] = defaultdict(
+        lambda: {"count": 0, "awarded": 0.0, "max_marks": 0.0}
+    )
     trend_points: List[Dict[str, Any]] = []
     recent_evaluations: List[Dict[str, Any]] = []
     per_rubric_stats: Dict[str, Dict[str, Any]] = defaultdict(
-        lambda: {"evaluation_count": 0, "pcts": [], "needs_review_count": 0}
+        lambda: {"evaluation_count": 0, "awarded": 0.0, "max_marks": 0.0, "needs_review_count": 0}
     )
 
     for sub in submissions:
@@ -144,8 +157,9 @@ async def get_analytics_summary(
             if sub.created_at:
                 day_key = sub.created_at.strftime("%Y-%m-%d")
                 daily_buckets[day_key]["count"] += 1
-                if pct is not None:
-                    daily_buckets[day_key]["pcts"].append(pct)
+                if max_marks and max_marks > 0:
+                    daily_buckets[day_key]["awarded"] += float(res.total_score)
+                    daily_buckets[day_key]["max_marks"] += max_marks
 
             trend_points.append({
                 "doc_id": sub.id,
@@ -159,8 +173,9 @@ async def get_analytics_summary(
 
             r_stat = per_rubric_stats[sub.rubric_id]
             r_stat["evaluation_count"] += 1
-            if pct is not None:
-                r_stat["pcts"].append(pct)
+            if max_marks and max_marks > 0:
+                r_stat["awarded"] += float(res.total_score)
+                r_stat["max_marks"] += max_marks
             if res.needs_review or status_val == "NEEDS_REVIEW":
                 r_stat["needs_review_count"] += 1
 
@@ -182,45 +197,65 @@ async def get_analytics_summary(
     evaluations_over_time = []
     for day_key in sorted(daily_buckets.keys()):
         bucket = daily_buckets[day_key]
-        pcts = bucket["pcts"]
+        day_avg = (
+            round((bucket["awarded"] / bucket["max_marks"]) * 100.0, 1)
+            if bucket["max_marks"] > 0
+            else None
+        )
         evaluations_over_time.append({
             "date": day_key,
-            "count": bucket["count"],
-            "average_score": round(sum(pcts) / len(pcts), 1) if pcts else None,
+            "count": int(bucket["count"]),
+            "average_score": day_avg,
         })
 
     # Reverse trend points into chronological order (up to latest 15)
     average_score_trend = list(reversed(trend_points[:15]))
 
-    rubric_summaries = [_rubric_summary_entry(r) for r in rubrics]
-    rubric_summaries.sort(key=lambda item: item["created_at"] or "", reverse=True)
+    all_rubric_summaries = [_rubric_summary_entry(r) for r in rubrics]
+    valid_rubric_summaries = [item for item in all_rubric_summaries if item["is_valid"]]
+    valid_rubric_summaries.sort(key=lambda item: item["created_at"] or "", reverse=True)
 
     rubric_breakdown = []
-    for item in rubric_summaries:
+    for item in valid_rubric_summaries:
         stat = per_rubric_stats.get(item["id"])
         eval_count = stat["evaluation_count"] if stat else 0
-        pcts = stat["pcts"] if stat else []
+        avg_pct = (
+            round((stat["awarded"] / stat["max_marks"]) * 100.0, 1)
+            if (stat and stat["max_marks"] > 0)
+            else None
+        )
         rubric_breakdown.append({
             "rubric_id": item["id"],
             "rubric_title": item["title"],
             "criteria_count": item["criteria_count"],
             "max_score": item["max_score"],
             "evaluation_count": eval_count,
-            "average_score": round(sum(pcts) / len(pcts), 1) if pcts else None,
+            "average_score": avg_pct,
             "needs_review_count": stat["needs_review_count"] if stat else 0,
         })
+
+    overall_avg_pct = (
+        round((total_awarded_marks / total_max_marks) * 100.0, 1)
+        if total_max_marks > 0
+        else None
+    )
 
     return {
         "total_evaluated": len(results),
         "total_submissions": len(submissions),
-        "average_score": round(sum(percentages) / len(percentages), 1) if percentages else None,
-        "average_marks": round(sum(raw_totals) / len(raw_totals), 2) if raw_totals else None,
-        "total_rubrics": len(rubrics),
+        "average_score": overall_avg_pct,
+        "average_marks": round(total_awarded_marks / evaluated_with_max, 2) if evaluated_with_max > 0 else None,
+        "average_max_marks": round(total_max_marks / evaluated_with_max, 2) if evaluated_with_max > 0 else None,
+        "total_awarded_marks": round(total_awarded_marks, 2),
+        "total_max_marks": round(total_max_marks, 2),
+        "total_rubrics": len(valid_rubric_summaries),
+        "invalid_rubrics_count": len(all_rubric_summaries) - len(valid_rubric_summaries),
         "needs_review": len(needs_review_docs),
+        "total_classifications": sum(grade_distribution.values()),
         "grade_distribution": grade_distribution,
         "evaluations_over_time": evaluations_over_time,
         "average_score_trend": average_score_trend,
         "recent_evaluations": recent_evaluations,
-        "recent_rubrics": rubric_summaries[:5],
+        "recent_rubrics": valid_rubric_summaries[:5],
         "rubric_breakdown": rubric_breakdown,
     }

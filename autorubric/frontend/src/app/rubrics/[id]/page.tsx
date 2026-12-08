@@ -88,14 +88,21 @@ export default function RubricDetailPage() {
     <div className="max-w-4xl mx-auto p-6 bg-white shadow rounded border">
       <Link href="/rubrics" className="text-blue-600 hover:underline mb-4 inline-block">&larr; Back to Manage Rubrics</Link>
       <div className="flex items-center justify-between mb-6 pb-4 border-b gap-3 flex-wrap">
-        <h1 className="text-3xl font-bold">{rubric.title}</h1>
+        <div>
+          <h1 className="text-3xl font-bold">{rubric.title}</h1>
+          {rubric.subject && (
+            <p className="text-xs font-medium text-gray-500 mt-1">Subject: {rubric.subject}</p>
+          )}
+        </div>
         <div className="flex items-center gap-2">
-          <Link
-            href={`/upload?rubric_id=${encodeURIComponent(rubric.id)}`}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium text-white bg-zinc-900 hover:bg-black transition-colors"
-          >
-            Upload Student PDF
-          </Link>
+          {rubric.is_valid !== false && (rubric.criteria?.length ?? 0) > 0 && (
+            <Link
+              href={`/upload?rubric_id=${encodeURIComponent(rubric.id)}`}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium text-white bg-zinc-900 hover:bg-black transition-colors"
+            >
+              Upload Student PDF
+            </Link>
+          )}
           <button
             onClick={handleDelete}
             disabled={isDeleting}
@@ -106,6 +113,12 @@ export default function RubricDetailPage() {
           </button>
         </div>
       </div>
+
+      {rubric.is_valid === false && (
+        <div className="mb-6 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs">
+          <strong>Legacy Invalid Rubric:</strong> {rubric.validation_error || 'This rubric has missing criteria or invalid weights and cannot be used for new evaluations.'}
+        </div>
+      )}
 
       {(rubric.question || rubric.reference_answer) && (
         <div className="mb-6 space-y-3 p-4 rounded-xl bg-gray-50 border">
@@ -130,11 +143,18 @@ export default function RubricDetailPage() {
           <div className="space-y-4">
             {rubric.criteria?.map(c => (
               <div key={c.id} className="border p-4 rounded bg-gray-50">
-                <div className="flex justify-between items-start mb-2">
-                  <span className="font-bold text-lg">{c.id}</span>
-                  <span className="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">Weight: {c.weight}</span>
+                <div className="flex justify-between items-start mb-2 gap-2">
+                  <span className="font-bold text-base">
+                    {c.id}{c.name && c.name !== c.id ? ` — ${c.name}` : ''}
+                  </span>
+                  <span className="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded shrink-0">Weight: {c.weight}</span>
                 </div>
                 <p className="text-sm text-gray-700 mb-2">{c.description}</p>
+                {c.expected_concepts && c.expected_concepts.length > 0 && (
+                  <p className="text-xs text-gray-600 mb-1.5">
+                    Expected concepts: {c.expected_concepts.join(', ')}
+                  </p>
+                )}
                 {c.depends_on && c.depends_on.length > 0 && (
                   <p className="text-xs text-gray-500">Depends on: {c.depends_on.join(', ')}</p>
                 )}

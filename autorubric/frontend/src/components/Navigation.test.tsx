@@ -12,7 +12,7 @@ describe('Navigation', () => {
     vi.clearAllMocks();
     vi.mocked(useAuth).mockReturnValue({
       token: 'tok',
-      user: { full_name: 'Prof. Turing', email: 'turing@example.com', role: 'teacher' },
+      user: { id: 'u1', full_name: 'Prof. Turing', email: 'turing@example.com', role: 'teacher' },
       doLogin: vi.fn(),
       doRegister: vi.fn(),
       doLogout: vi.fn(),

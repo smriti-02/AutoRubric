@@ -3,6 +3,8 @@ import {
   AnalyticsSummary,
   CreateRubricRequest,
   EvaluationHistoryItem,
+  GenerateRubricRequest,
+  GenerateRubricResponse,
   Job,
   LoginResponse,
   Rubric,
@@ -42,6 +44,7 @@ export async function createRubric(data: CreateRubricRequest): Promise<Rubric> {
   const fullPayload = {
     id: `r-${Date.now().toString(36)}`,
     title: data.title,
+    ...(data.subject?.trim() ? { subject: data.subject.trim() } : {}),
     ...(data.question?.trim() ? { question: data.question.trim() } : {}),
     ...(data.reference_answer?.trim() ? { reference_answer: data.reference_answer.trim() } : {}),
     criteria: data.criteria,
@@ -51,11 +54,20 @@ export async function createRubric(data: CreateRubricRequest): Promise<Rubric> {
       NO_CREDIT: 0.0,
       MISCONCEPTION: 0.0,
     },
-    max_score: totalWeight,
+    max_score: data.max_score ?? totalWeight,
   };
   return apiClient<Rubric>("/rubrics", {
     method: "POST",
     body: JSON.stringify(fullPayload),
+  });
+}
+
+export async function generateRubricWithAI(
+  data: GenerateRubricRequest
+): Promise<GenerateRubricResponse> {
+  return apiClient<GenerateRubricResponse>("/rubrics/generate", {
+    method: "POST",
+    body: JSON.stringify(data),
   });
 }
 

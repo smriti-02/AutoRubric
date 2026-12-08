@@ -20,21 +20,26 @@ describe('DashboardPage', () => {
     });
   });
 
-  it('renders statistics, charts, and recent evaluations from backend analytics', async () => {
+  it('renders weighted statistics, criterion classification counts, charts, and responsive grid containers', async () => {
     vi.spyOn(api, 'getAnalyticsSummary').mockResolvedValueOnce({
-      total_evaluated: 2,
-      total_submissions: 2,
-      average_score: 85.0,
-      average_marks: 8.5,
+      total_evaluated: 10,
+      total_submissions: 12,
+      average_score: 40.9,
+      average_marks: 2.25,
+      average_max_marks: 5.5,
+      total_awarded_marks: 22.5,
+      total_max_marks: 55.0,
       total_rubrics: 3,
-      needs_review: 1,
+      invalid_rubrics_count: 1,
+      needs_review: 2,
+      total_classifications: 44,
       grade_distribution: {
-        FULL_CREDIT: 3,
-        PARTIAL_CREDIT: 1,
-        MISCONCEPTION: 0,
-        NO_CREDIT: 0,
+        FULL_CREDIT: 16,
+        PARTIAL_CREDIT: 10,
+        MISCONCEPTION: 4,
+        NO_CREDIT: 14,
       },
-      evaluations_over_time: [{ date: '2026-12-08', count: 2, average_score: 85.0 }],
+      evaluations_over_time: [{ date: '2026-12-08', count: 10, average_score: 40.9 }],
       average_score_trend: [
         {
           doc_id: 'doc-1',
@@ -62,12 +67,12 @@ describe('DashboardPage', () => {
         },
       ],
       recent_rubrics: [
-        { id: 'r1', title: 'Cellular Biology', criteria_count: 2, max_score: 10, created_at: null },
+        { id: 'r1', title: 'Cellular Biology', criteria_count: 2, max_score: 10, created_at: null, is_valid: true },
       ],
       rubric_breakdown: [],
     });
 
-    render(
+    const { container } = render(
       <QueryProvider>
         <DashboardPage />
       </QueryProvider>
@@ -76,10 +81,19 @@ describe('DashboardPage', () => {
     expect(screen.getByText('Welcome back, Dr. Ada Lovelace')).toBeInTheDocument();
 
     await waitFor(() => {
-      expect(screen.getAllByText('85%').length).toBeGreaterThan(0);
+      expect(screen.getByText('40.9%')).toBeInTheDocument();
+      expect(screen.getByText('22.5 / 55 marks total')).toBeInTheDocument();
+      expect(screen.getByText('12 uploaded (2 queued/pending)')).toBeInTheDocument();
+      expect(screen.getByText('1 legacy invalid excluded')).toBeInTheDocument();
+      expect(screen.getByText(/Criterion classifications \(44 total across evaluated papers\)/i)).toBeInTheDocument();
       expect(screen.getByText('midterm_jordan.pdf')).toBeInTheDocument();
       expect(screen.getAllByText('Cellular Biology').length).toBeGreaterThan(0);
     });
+
+    const metricsGrid = screen.getByLabelText('Key Metrics');
+    expect(metricsGrid.className).toContain('sm:grid-cols-2');
+    expect(metricsGrid.className).toContain('xl:grid-cols-4');
+    expect(container.firstElementChild?.className).toContain('min-w-0');
   });
 
   it('renders clean empty states when no papers are evaluated', async () => {

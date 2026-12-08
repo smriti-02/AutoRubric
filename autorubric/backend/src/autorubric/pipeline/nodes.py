@@ -376,6 +376,34 @@ def node_evaluate(state: PipelineState):
     else:
         classifications, provenance = classify_with_provenance(eval_pairs)
 
+    state["primary_classifications"] = list(classifications)
+
+    if backend in ("remote", "cpu", "gpu"):
+        from autorubric.evaluator.verifier import is_groq_verification_enabled, verify_grading_with_secondary_ai
+
+        if is_groq_verification_enabled():
+            ver_result = _run_sync(
+                verify_grading_with_secondary_ai(
+                    rubric=state["rubric"],
+                    question=question_text,
+                    reference_answer=reference_answer,
+                    propositions=props,
+                    tokens=state.get("tokens", []),
+                    primary_classifications=classifications,
+                    primary_probabilities=provenance.get("probabilities"),
+                    candidates=candidates,
+                )
+            )
+            classifications = ver_result["classifications"]
+            state["verification_records"] = ver_result.get("records") or {}
+            state["verification_status"] = ver_result.get("status", "unknown")
+            if ver_result.get("criterion_feedback"):
+                existing_fb = dict(state.get("criterion_feedback") or {})
+                existing_fb.update(ver_result["criterion_feedback"])
+                state["criterion_feedback"] = existing_fb
+        else:
+            state["verification_status"] = "disabled"
+
     state["classifications"] = classifications
     state["evaluator_provenance"] = provenance
     return state
@@ -404,9 +432,14 @@ def node_score(state: PipelineState):
 
     state["audit_bundle"] = {
         "rubric": rubric.model_dump(),
+        "primary_classifications": [
+            c.model_dump() for c in (state.get("primary_classifications") or classifications)
+        ],
         "classifications": [c.model_dump() for c in classifications],
         "verdicts": [v.model_dump() for v in verdicts],
-        "scorer_version": SCORER_VERSION
+        "verification_status": state.get("verification_status"),
+        "verification_records": state.get("verification_records") or {},
+        "scorer_version": SCORER_VERSION,
     }
 
     score_res = score(classifications, rubric, verdicts, propositions=propositions)
@@ -516,18 +549,20 @@ def node_score(state: PipelineState):
         )
 
         ev_text = (groq_quotes.get(cid) or (matched_p.text if matched_p else "") or "").strip()
-        fb_text = criterion_feedback.get(cid, "").strip()
-        if not fb_text:
-            lbl = crit_entry["label"]
-            desc = crit_def.description if crit_def else cid
-            if not crit_entry["trusted"]:
-                fb_text = "Flagged for manual review by security audit; marks withheld pending verification."
-            elif is_capped:
-                fb_text = (
-                    f"Matched evidence \"{ev_text[:180]}\", but marks were capped at PARTIAL_CREDIT "
-                    f"because prerequisite criterion ({', '.join(crit_def.depends_on if crit_def else [])}) was not satisfied."
-                )
-            elif lbl == Label.FULL_CREDIT.value:
+        lbl = crit_entry["label"]
+        desc = crit_def.description if crit_def else cid
+        raw_sec_fb = criterion_feedback.get(cid, "").strip()
+        if not crit_entry["trusted"]:
+            fb_text = "Flagged for manual review by security audit; marks withheld pending verification."
+        elif is_capped:
+            fb_text = (
+                f"Matched evidence \"{ev_text[:180]}\", but marks were capped at PARTIAL_CREDIT "
+                f"because prerequisite criterion ({', '.join(crit_def.depends_on if crit_def else [])}) was not satisfied."
+            )
+        elif raw_sec_fb:
+            fb_text = raw_sec_fb
+        else:
+            if lbl == Label.FULL_CREDIT.value:
                 fb_text = f"Full credit awarded. Evidence: \"{ev_text[:180]}\"" if ev_text else "Full credit awarded."
             elif lbl == Label.PARTIAL_CREDIT.value:
                 fb_text = (

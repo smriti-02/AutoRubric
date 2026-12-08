@@ -63,6 +63,8 @@ class Config:
     
     EVALUATOR_BACKEND = os.environ.get("EVALUATOR_BACKEND", "cpu").lower() # cpu, gpu, groq, remote, mock
     GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "")
+    ENABLE_GROQ_VERIFICATION = os.environ.get("ENABLE_GROQ_VERIFICATION", "true").lower() == "true"
+    GROQ_VERIFICATION_TIMEOUT = float(os.environ.get("GROQ_VERIFICATION_TIMEOUT", "30.0"))
     EVALUATOR_ALLOW_MOCK_FALLBACK = os.environ.get("EVALUATOR_ALLOW_MOCK_FALLBACK", "false").lower() == "true"
     ALLOW_MOCK_EVALUATOR = os.environ.get("ALLOW_MOCK_EVALUATOR", "false").lower() == "true"
     EVALUATOR_MODEL_PATH = os.environ.get("EVALUATOR_MODEL_PATH", "")

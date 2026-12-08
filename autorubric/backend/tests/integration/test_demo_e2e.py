@@ -1,3 +1,4 @@
+import json
 import time
 from pathlib import Path
 import pytest
@@ -147,7 +148,10 @@ def test_real_single_professor_demo_flow_with_explicit_mock_evaluator(isolated_a
         assert payload["max_total"] == 10.0
         assert payload["annotated_pdf_available"] is True
         assert payload["question"] == rubric_payload["question"]
-        assert payload["provenance"]["evaluator"]["actual_evaluator"] == "heuristic_mock"
+        assert payload["provenance"]["evaluation_status"] == "Evaluation completed by AutoRubric."
+        payload_str = json.dumps(payload).lower()
+        for forbidden in ("deberta", "groq", "grok", "remote_url", "heuristic_mock", "actual_evaluator", "probabilities"):
+            assert forbidden not in payload_str
         assert len(payload["per_criterion"]) == 2
         for crit in payload["per_criterion"]:
             assert crit["criterion_description"]

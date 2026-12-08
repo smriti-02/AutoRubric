@@ -13,6 +13,7 @@ class PipelineState(TypedDict, total=False):
     tokens: list[Token]
     propositions: list[Proposition]
     candidates: list[Candidate]
+    primary_classifications: Optional[list[Classification]]
     classifications: list[Classification]
     verdicts: list[CriticVerdict]
     score: Optional[ScoreResult]
@@ -20,6 +21,8 @@ class PipelineState(TypedDict, total=False):
     criterion_feedback: Optional[dict[str, str]]
     groq_evidence_quotes: Optional[dict[str, str]]
     evaluator_provenance: Optional[dict[str, Any]]
+    verification_records: Optional[dict[str, Any]]
+    verification_status: Optional[str]
     annotated_pdf: Optional[bytes]
     status: JobStatus
     error: Optional[str]

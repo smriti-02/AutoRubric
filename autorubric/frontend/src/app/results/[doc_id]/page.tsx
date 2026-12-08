@@ -38,14 +38,10 @@ interface ResultPayload {
   needs_review: boolean;
   review_reasons?: string[];
   provenance?: {
+    evaluation_status?: string;
     evaluator?: {
       display_name?: string;
-      backend?: string;
-      actual_evaluator?: string;
-      fallback_used?: boolean;
-      weights_present?: boolean;
     };
-    fixture_data_used?: boolean;
   };
   per_criterion?: CriterionEntry[];
 }
@@ -66,13 +62,7 @@ export default function ResultPage() {
   if (isLoading) return <div className="max-w-5xl mx-auto py-12 text-center text-xs text-zinc-400">Loading grading result...</div>;
   if (error || !result) return <div className="max-w-5xl mx-auto py-12 text-center text-xs text-rose-500">Failed to load result</div>;
 
-  const evalInfo = result.provenance?.evaluator;
-  const isMockOrFallback = Boolean(
-    result.provenance?.fixture_data_used ||
-    evalInfo?.backend === 'mock' ||
-    evalInfo?.actual_evaluator === 'heuristic_mock' ||
-    evalInfo?.fallback_used
-  );
+  const evaluationStatus = result.provenance?.evaluation_status || 'Evaluation completed by AutoRubric.';
 
   return (
     <div className="max-w-5xl mx-auto py-6">
@@ -97,7 +87,7 @@ export default function ResultPage() {
       <div className="glass-card rounded-3xl p-8 sm:p-10 mb-8 transition-all duration-300">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-8 border-b border-black/[0.05]">
           <div>
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Evaluation Result</span>
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">AutoRubric — Evaluation Report</span>
             <h1 className="text-3xl font-semibold tracking-tight text-zinc-900 mt-1">
               {result.rubric_title ? `${result.rubric_title}` : `Result for ${docId}`}
             </h1>
@@ -115,14 +105,10 @@ export default function ResultPage() {
             <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mt-1">Total Score</div>
           </div>
         </div>
-        {result.provenance && (
-          <div className={`mt-5 rounded-xl px-4 py-3 text-xs ${isMockOrFallback ? 'bg-amber-500/10 text-amber-900 border border-amber-500/20' : 'bg-emerald-500/10 text-emerald-900 border border-emerald-500/20'}`}>
-            <span className="font-semibold">Evaluator Used:</span>{' '}
-            {evalInfo?.display_name || evalInfo?.backend || 'unknown'}
-            {evalInfo?.actual_evaluator ? ` (${evalInfo.actual_evaluator})` : ''}
-            {isMockOrFallback && ' — Test/heuristic mode active: marks are NOT produced by the trained DeBERTa model.'}
-          </div>
-        )}
+        <div className="mt-5 rounded-xl px-4 py-3 text-xs bg-emerald-500/10 text-emerald-900 border border-emerald-500/20 flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
+          <span>{evaluationStatus}</span>
+        </div>
 
         {result.needs_review && (
           <div className="my-6 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-800 text-xs flex gap-3">

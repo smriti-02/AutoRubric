@@ -61,7 +61,20 @@ async def get_result(doc_id: str, current_user: dict = Depends(get_current_user)
         data["review_reasons"] = list(dict.fromkeys(review_reasons))
         if not data.get("rubric_title") and rubric_data.get("title"):
             data["rubric_title"] = rubric_data["title"]
-        
+
+        # Sanitize teacher-facing payload: never expose internal model names, providers,
+        # raw probabilities, remote URLs, or internal verifier disagreements to teachers.
+        if "provenance" in data and isinstance(data["provenance"], dict):
+            data["provenance"] = {
+                "evaluation_status": "Evaluation completed by AutoRubric.",
+                "evaluator": {
+                    "display_name": "AutoRubric",
+                },
+            }
+        data.pop("verification_records", None)
+        data.pop("primary_classifications", None)
+        data.pop("secondary_evaluations", None)
+
         return data
 
 @router.get("/{doc_id}/pdf")

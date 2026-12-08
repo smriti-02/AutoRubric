@@ -101,8 +101,10 @@ def annotate(pdf_bytes: bytes, score: ScoreResult) -> bytes:
     # Append summary page
     summary_page = doc.new_page()
     y = 50
-    summary_page.insert_text((50, y), "Grading Summary", fontsize=18, fontname="hebo")
-    y += 30
+    summary_page.insert_text((50, y), "AutoRubric - Evaluation Report", fontsize=18, fontname="hebo")
+    y += 22
+    summary_page.insert_text((50, y), "Evaluation completed by AutoRubric.", fontsize=10, color=(0.35, 0.35, 0.35))
+    y += 24
     summary_page.insert_text((50, y), f"Document ID: {score.doc_id}", fontsize=12)
     y += 20
     summary_page.insert_text((50, y), f"Rubric ID: {score.rubric_id}", fontsize=12)

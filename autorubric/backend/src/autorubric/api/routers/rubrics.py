@@ -163,7 +163,10 @@ async def generate_rubric(
     current_user: dict = Depends(get_current_user),
 ) -> Dict[str, Any]:
     try:
-        return await generate_rubric_draft(payload)
+        draft = await generate_rubric_draft(payload)
+        draft["provider"] = "autorubric"
+        draft["model"] = "autorubric"
+        return draft
     except RubricGenerationError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     except RubricGenerationValidationError as exc:

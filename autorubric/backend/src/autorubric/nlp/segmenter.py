@@ -191,10 +191,10 @@ def _split_into_atomic_claims(text: str) -> List[Tuple[int, int, str]]:
         if tail_text:
             clause_spans.append((s_start + last_pos, s_start + len(raw_sentence), tail_text))
 
-        # Merge tiny fragments (< 3 words) with adjacent clause
+        # Merge tiny fragments (< 3 non-conjunction words) with adjacent clause
         merged_clauses: List[Tuple[int, int, str]] = []
         for c_start, c_end, c_str in clause_spans:
-            words = c_str.split()
+            words = re.sub(r"^(?:,\s*)?(?:and|but|whereas)\s+", "", c_str, flags=re.IGNORECASE).split()
             if len(words) < 3 and merged_clauses:
                 prev_start, _, prev_str = merged_clauses[-1]
                 merged_clauses[-1] = (prev_start, c_end, f"{prev_str} {c_str}".strip())

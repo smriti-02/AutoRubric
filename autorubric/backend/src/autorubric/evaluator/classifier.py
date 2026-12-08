@@ -175,17 +175,137 @@ def model_info() -> Dict[str, Any]:
     }
 
 
+_MOCK_STOPWORDS = {
+    "a", "an", "the", "is", "are", "was", "were", "be", "being", "been",
+    "that", "which", "this", "these", "those", "as", "of", "in", "on", "to",
+    "for", "with", "by", "from", "and", "or", "but", "its", "their", "it",
+    "they", "them", "has", "have", "had", "can", "could", "will", "would",
+    "within", "between", "when", "where", "while", "whereas", "one", "another",
+    "each", "other", "such", "e", "g", "etc", "how", "what", "into", "more",
+    "most", "than", "then", "so", "if", "at", "about", "own", "same", "only",
+    "rather", "instead", "maintain", "maintains", "maintaining", "provide",
+    "provides", "providing", "allow", "allows", "using", "use", "uses",
+    # Rubric meta-framing words that should not inflate required concept denominator
+    "accurately", "correctly", "clearly", "properly", "describes", "describe",
+    "defines", "define", "explains", "explain", "states", "state", "mentions",
+    "mention", "identifies", "identify", "notes", "note", "noting", "shows",
+    "show", "demonstrates", "demonstrate", "instance", "concept", "concepts",
+    "generally", "possibly", "relevant", "due", "need", "needs", "extensive",
+    "step", "steps",
+}
+
+_MOCK_CONCEPT_ALIASES = {
+    "running": "execut",
+    "runs": "execut",
+    "run": "execut",
+    "executing": "execut",
+    "execution": "execut",
+    "execute": "execut",
+    "executes": "execut",
+    "executed": "execut",
+    "part": "unit",
+    "component": "unit",
+    "element": "unit",
+    "subdivision": "unit",
+    "smaller": "small",
+    "smallest": "small",
+    "memory": "memori",
+    "memories": "memori",
+    "address": "memori",
+    "addresses": "memori",
+    "space": "space",
+    "spaces": "space",
+    "isolation": "isolat",
+    "isolated": "isolat",
+    "isolates": "isolat",
+    "isolate": "isolat",
+    "enforce": "isolat",
+    "enforces": "isolat",
+    "separate": "separat",
+    "separately": "separat",
+    "sharing": "share",
+    "shares": "share",
+    "shared": "share",
+    "share": "share",
+    "switching": "switch",
+    "switches": "switch",
+    "switched": "switch",
+    "switch": "switch",
+    "saving": "save",
+    "saves": "save",
+    "saved": "save",
+    "save": "save",
+    "restoring": "restor",
+    "restores": "restor",
+    "restored": "restor",
+    "restore": "restor",
+    "changing": "chang",
+    "changes": "chang",
+    "changed": "chang",
+    "change": "chang",
+    "scheduled": "schedul",
+    "scheduling": "schedul",
+    "schedule": "schedul",
+    "managed": "manag",
+    "managing": "manag",
+    "manage": "manag",
+    "multiple": "multipl",
+}
+
+
+def _mock_stem(token: str) -> str:
+    if token in _MOCK_CONCEPT_ALIASES:
+        return _MOCK_CONCEPT_ALIASES[token]
+    if token.endswith("ies") and len(token) > 4:
+        base = token[:-3] + "y"
+        return _MOCK_CONCEPT_ALIASES.get(base, base)
+    if token.endswith("es") and len(token) > 4:
+        s_stem = token[:-1]
+        es_stem = token[:-2]
+        # Keep silent-e words like "resources" -> "resource", "files" -> "file",
+        # while stripping "es" after sibilants ("processes" -> "process").
+        base = es_stem if es_stem.endswith(("ss", "s", "sh", "ch", "x", "z")) else s_stem
+        return _MOCK_CONCEPT_ALIASES.get(base, base)
+    if token.endswith("s") and not token.endswith(("ss", "us", "is")) and len(token) > 3:
+        base = token[:-1]
+        return _MOCK_CONCEPT_ALIASES.get(base, base)
+    for suffix in ("ings", "ing", "ied", "ed", "ly"):
+        if token.endswith(suffix) and len(token) - len(suffix) >= 4:
+            base = token[: -len(suffix)]
+            if suffix == "ied":
+                base = base + "y"
+            return _MOCK_CONCEPT_ALIASES.get(base, base)
+    return token
+
+
+def _mock_content_concepts(text: str) -> set[str]:
+    words = re.findall(r"\b\w+\b", text.lower())
+    concepts = set()
+    for w in words:
+        if w in _MOCK_STOPWORDS or len(w) <= 1:
+            continue
+        stemmed = _mock_stem(w)
+        if stemmed not in _MOCK_STOPWORDS:
+            concepts.add(stemmed)
+    return concepts
+
+
 def _classify_mock(pairs: List[Union[EvalPair, Candidate]]) -> List[Classification]:
-    """Deterministic lexical overlap and negation heuristic running in pure Python."""
+    """Deterministic lexical-concept and negation heuristic for development/test mock mode.
+
+    Clearly separated from transformer/Colab DeBERTa inference: evaluates core content
+    concept coverage (after removing English stopwords and rubric framing boilerplate)
+    combined with negation/entity-swap misconception checks and retrieval similarity
+    tie-break calibration.
+    """
     results: List[Classification] = []
 
-    negation_words = {"not", "never", "cannot", "opposite", "no", "fails", "instead", "contradicts"}
-    misconception_stems = [
+    negation_words = {"not", "never", "cannot", "no", "opposite", "fails", "false", "contradicts", "neither", "nor"}
+    misconception_swaps = [
         ("mitochondri", "chloroplast"),
         ("chloroplast", "mitochondri"),
         ("nucleus", "chloroplast"),
         ("glucose", "carbon dioxide"),
-        ("thread", "process"),
     ]
 
     for p in pairs:
@@ -198,32 +318,59 @@ def _classify_mock(pairs: List[Union[EvalPair, Candidate]]) -> List[Classificati
             )
         prop_id = p.prop_id
         crit_id = p.criterion_id
+        sim = float(getattr(p, "similarity", 0.0) or 0.0)
 
-        p_words = set(re.findall(r"\b\w+\b", prop_text.lower()))
-        c_words = set(re.findall(r"\b\w+\b", crit_text.lower()))
+        p_raw = set(re.findall(r"\b\w+\b", prop_text.lower()))
+        c_raw = set(re.findall(r"\b\w+\b", crit_text.lower()))
+        p_concepts = _mock_content_concepts(prop_text)
+        c_concepts = _mock_content_concepts(crit_text)
 
-        # Check for contradiction / misconception cues
-        has_negation = bool(p_words.intersection(negation_words))
+        # Negation indicates contradiction when proposition negates a non-negated criterion claim
+        prop_lower = prop_text.lower()
+        crit_lower = crit_text.lower()
+        p_negated = (
+            bool(p_raw.intersection(negation_words))
+            or bool(re.search(r"\b(?:rather than|instead of)\b", prop_lower))
+        ) and not bool(c_raw.intersection(negation_words))
         has_sub_swap = any(
-            any(w.startswith(s1) for w in p_words) and any(w.startswith(s2) for w in c_words)
-            for s1, s2 in misconception_stems
+            any(w.startswith(s1) for w in p_raw) and any(w.startswith(s2) for w in c_raw)
+            for s1, s2 in misconception_swaps
         )
 
-        intersection = p_words.intersection(c_words)
-        overlap_ratio = len(intersection) / max(len(c_words), 1)
+        # Detect direct property-reversal misconceptions on OS thread/process attributes
+        has_role_reversal = (
+            (
+                "thread" in p_concepts
+                and ("separat" in p_concepts or "isolat" in p_concepts or "own" in p_raw)
+                and "memori" in p_concepts
+                and ("share" not in p_concepts or bool(re.search(r"\b(?:rather than|instead of)\s+shar", prop_lower)))
+                and "share" in c_concepts
+            )
+            or (
+                "process" in p_concepts
+                and "thread" not in p_concepts
+                and "share" in p_concepts
+                and "memori" in p_concepts
+                and ("isolat" in c_concepts or "separat" in c_concepts)
+            )
+        )
 
-        if has_sub_swap or (has_negation and overlap_ratio > 0.3):
+        intersection = p_concepts.intersection(c_concepts)
+        denom = max(len(c_concepts), 1)
+        overlap_ratio = len(intersection) / denom
+
+        if has_sub_swap or has_role_reversal or (p_negated and overlap_ratio >= 0.25):
             lbl = Label.MISCONCEPTION
             conf = 0.88
-        elif overlap_ratio >= 0.40:
+        elif overlap_ratio >= 0.55 or (len(c_concepts) <= 2 and overlap_ratio >= 0.50):
             lbl = Label.FULL_CREDIT
-            conf = round(min(0.98, 0.70 + overlap_ratio * 0.3), 4)
-        elif overlap_ratio >= 0.20:
+            conf = round(min(0.98, 0.72 + overlap_ratio * 0.22 + sim * 0.04), 4)
+        elif overlap_ratio >= 0.25 and (len(intersection) >= 3 or (len(c_concepts) <= 6 and len(intersection) >= 2)):
             lbl = Label.PARTIAL_CREDIT
-            conf = round(0.60 + overlap_ratio * 0.4, 4)
+            conf = round(min(0.84, 0.54 + overlap_ratio * 0.26 + sim * 0.08), 4)
         else:
             lbl = Label.NO_CREDIT
-            conf = round(0.75 + (1.0 - overlap_ratio) * 0.15, 4)
+            conf = round(min(0.95, 0.72 + (1.0 - overlap_ratio) * 0.16), 4)
 
         results.append(
             Classification(

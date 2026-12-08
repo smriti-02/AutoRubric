@@ -314,11 +314,28 @@ def node_evaluate(state: PipelineState):
     crit_dict = {c.id: c for c in state["rubric"].criteria}
     candidates = state.get("candidates", [])
 
+    # Filter out weak visible spillover edges (< 0.50) when a criterion already has
+    # stronger visible candidates (>= 0.50), while always preserving hidden-text
+    # candidates so the security critic can inspect and flag them.
+    crit_has_strong_visible = set()
+    for cand in candidates:
+        prop_obj = prop_dict.get(cand.prop_id)
+        if cand.similarity >= 0.50 and prop_obj and not prop_obj.from_hidden_text:
+            crit_has_strong_visible.add(cand.criterion_id)
+
     # Preserve retrieved candidate pairs; also ensure each criterion has an anchor pair if visible answer exists
     eval_pairs = []
     seen_crit_ids = set()
     for cand in candidates:
-        p_text = prop_dict[cand.prop_id].text if cand.prop_id in prop_dict else ""
+        prop_obj = prop_dict.get(cand.prop_id)
+        if (
+            cand.criterion_id in crit_has_strong_visible
+            and cand.similarity < 0.50
+            and prop_obj
+            and not prop_obj.from_hidden_text
+        ):
+            continue
+        p_text = prop_obj.text if prop_obj else ""
         c_text = crit_dict[cand.criterion_id].description if cand.criterion_id in crit_dict else ""
         seen_crit_ids.add(cand.criterion_id)
         eval_pairs.append(EvalPair(
@@ -404,15 +421,24 @@ def node_score(state: PipelineState):
     verdict_by_cls = {v.classification_id: v for v in verdicts}
 
     # Determine best classification per criterion for evidence/confidence/feedback attachment
+    # Prefer higher awarded credit first, then higher retrieval similarity to the criterion,
+    # then higher model confidence (preventing unrelated low-similarity NO_CREDIT pairs from
+    # displacing the most relevant retrieved evidence).
+    sim_by_pair = {
+        (cand.prop_id, cand.criterion_id): float(cand.similarity)
+        for cand in (state.get("candidates") or [])
+    }
     best_cls_by_crit = {}
     for c in classifications:
         credit_val = float(getattr(rubric.credit_map, c.label.name))
+        c_sim = sim_by_pair.get((c.prop_id, c.criterion_id), 0.0)
         prev = best_cls_by_crit.get(c.criterion_id)
         if prev is None:
             best_cls_by_crit[c.criterion_id] = c
         else:
             prev_credit = float(getattr(rubric.credit_map, prev.label.name))
-            if (credit_val, c.confidence) > (prev_credit, prev.confidence):
+            prev_sim = sim_by_pair.get((prev.prop_id, prev.criterion_id), 0.0)
+            if (credit_val, c_sim, c.confidence) > (prev_credit, prev_sim, prev.confidence):
                 best_cls_by_crit[c.criterion_id] = c
 
     if state.get("pdf_bytes"):

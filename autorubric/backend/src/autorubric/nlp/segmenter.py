@@ -279,6 +279,11 @@ def segment(tokens: List[Token], doc_id: str = "") -> List[Proposition]:
                 char_to_token.append(None)
 
             word = t.text
+            # Strip benign trailing zero-width spaces on standalone Google Docs/Word list markers
+            # (e.g. "●\u200b" or "1.\u200b") while leaving any intra-word/sentence ZWSP intact
+            # so genuine obfuscated-text attacks are still detected.
+            if re.fullmatch(r"(?:[●•◦▪▫■□‣⁃\-*]|\d{1,3}[.)])\u200b", word):
+                word = word[:-1]
             chunk_text_parts.append(word)
             for _ in range(len(word)):
                 char_to_token.append(t)
@@ -295,8 +300,12 @@ def segment(tokens: List[Token], doc_id: str = "") -> List[Proposition]:
             if not clean_text:
                 continue
 
-            # Strip leading question/enumeration prefixes like "Q1.", "Ans:", "1."
-            clean_text = re.sub(r"^(?:Q\d+[\.:]?\s*|Ans[\.:]?\s*|\d+[\.:]\s*|[-•*]\s*)", "", clean_text).strip()
+            # Strip leading question/enumeration prefixes like "Q1.", "Ans:", "1.", or bullet symbols
+            clean_text = re.sub(
+                r"^(?:Q\d+[\.:]?\s*|Ans[\.:]?\s*|\d+[\.:]\s*|[-•*●◦▪▫■□‣⁃]\s*)",
+                "",
+                clean_text,
+            ).strip()
             # Also clean leading coordination like ", and " or "and " for cleaner proposition proposition text
             clean_text = re.sub(r"^(?:,\s*)?(?:and|but|whereas)\s+", "", clean_text, flags=re.IGNORECASE).strip()
             if not clean_text:

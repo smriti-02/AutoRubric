@@ -340,7 +340,7 @@ def node_evaluate(state: PipelineState):
                 eval_pairs.append(EvalPair(
                     prop_id=anchor_prop.id,
                     criterion_id=crit.id,
-                    proposition_text=full_visible_passage if backend in ("cpu", "gpu") else anchor_prop.text,
+                    proposition_text=full_visible_passage if backend in ("cpu", "gpu", "remote") else anchor_prop.text,
                     criterion_text=crit.description,
                     question_text=question_text,
                     reference_answer=reference_answer,

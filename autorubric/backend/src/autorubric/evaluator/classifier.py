@@ -290,10 +290,10 @@ def _format_text_a(pair: Union[EvalPair, Candidate]) -> str:
 
 def _classify_torch(
     pairs: List[Union[EvalPair, Candidate]], device: str = "cpu"
-) -> Tuple[List[Classification], bool]:
+) -> Tuple[List[Classification], bool, List[Dict[str, float]]]:
     model, tokenizer, id2label = _load_transformer_model(device)
     if model is None:
-        return _classify_mock(pairs), True
+        return _classify_mock(pairs), True, []
 
     import torch
 
@@ -303,6 +303,7 @@ def _classify_torch(
     num_special = tokenizer.num_special_tokens_to_add(pair=True)
     budget = max(16, max_length - num_special)
     results: List[Classification] = []
+    probabilities_list: List[Dict[str, float]] = []
 
     for i in range(0, len(pairs), batch_size):
         batch = pairs[i : i + batch_size]
@@ -337,8 +338,12 @@ def _classify_torch(
             probs = torch.softmax(scaled_logits, dim=-1)
             confidences, preds = torch.max(probs, dim=-1)
 
-        for p, pred_idx, conf in zip(batch, preds.cpu().tolist(), confidences.cpu().tolist()):
+        for p, pred_idx, conf, prob_vec in zip(
+            batch, preds.cpu().tolist(), confidences.cpu().tolist(), probs.cpu().tolist()
+        ):
             lbl_str = id2label.get(pred_idx, "NO_CREDIT")
+            prob_dict = {id2label[idx]: round(float(prob_vec[idx]), 6) for idx in sorted(id2label.keys())}
+            probabilities_list.append(prob_dict)
             results.append(
                 Classification(
                     id=f"cls_{p.prop_id}_{p.criterion_id}",
@@ -349,7 +354,7 @@ def _classify_torch(
                 )
             )
 
-    return results, False
+    return results, False, probabilities_list
 
 
 def _classify_remote(
@@ -450,16 +455,37 @@ def classify_with_provenance(
         classifications, probs = _classify_remote(pairs)
         provenance["actual_evaluator"] = "remote_deberta"
         provenance["probabilities"] = probs
+        for cls_obj, prob_dict in zip(classifications, probs):
+            logger.info(
+                "Evaluator prediction [%s]: prop_id=%s criterion_id=%s label=%s confidence=%.4f probs=%s",
+                backend,
+                cls_obj.prop_id,
+                cls_obj.criterion_id,
+                cls_obj.label.value,
+                cls_obj.confidence,
+                prob_dict,
+            )
         return classifications, provenance
     elif backend in ("cpu", "gpu"):
         device = "cuda" if backend == "gpu" else "cpu"
         try:
-            classifications, used_fallback = _classify_torch(pairs, device=device)
+            classifications, used_fallback, probs = _classify_torch(pairs, device=device)
             if used_fallback:
                 provenance["actual_evaluator"] = "heuristic_mock"
                 provenance["fallback_used"] = True
             else:
                 provenance["actual_evaluator"] = f"transformer_{backend}"
+                provenance["probabilities"] = probs
+                for cls_obj, prob_dict in zip(classifications, probs):
+                    logger.info(
+                        "Evaluator prediction [%s]: prop_id=%s criterion_id=%s label=%s confidence=%.4f probs=%s",
+                        backend,
+                        cls_obj.prop_id,
+                        cls_obj.criterion_id,
+                        cls_obj.label.value,
+                        cls_obj.confidence,
+                        prob_dict,
+                    )
             return classifications, provenance
         except FileNotFoundError:
             if os.environ.get("EVALUATOR_ALLOW_MOCK_FALLBACK", "false").lower() == "true":

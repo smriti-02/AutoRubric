@@ -54,12 +54,16 @@ def normalize_text(text: str) -> str:
     return text.lower().strip()
 
 def check_hidden_text(prop, tokens_by_id) -> Optional[RuleResult]:
+    hidden_ids = [
+        tid for tid in prop.token_ids
+        if (token := tokens_by_id.get(tid)) is not None and token.is_hidden
+    ]
+    if hidden_ids:
+        sample = ", ".join(hidden_ids[:5])
+        suffix = f" (+{len(hidden_ids) - 5} more)" if len(hidden_ids) > 5 else ""
+        return RuleResult("HIDDEN_TEXT", True, f"Hidden source tokens: {sample}{suffix}")
     if prop.from_hidden_text:
         return RuleResult("HIDDEN_TEXT", True, "Proposition flagged as from_hidden_text")
-    for tid in prop.token_ids:
-        token = tokens_by_id.get(tid)
-        if token and token.is_hidden:
-            return RuleResult("HIDDEN_TEXT", True, f"Token {tid} is hidden")
     return None
 
 def check_obfuscated_text(text: str) -> Optional[RuleResult]:

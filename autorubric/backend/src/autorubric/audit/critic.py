@@ -1,10 +1,13 @@
 from typing import List, Optional
 from autorubric.contracts import Classification, Token, Proposition, CriticVerdict
 from autorubric.contracts.grading import Candidate
+from autorubric.core.logging import get_logger
 from .rules import (
     CriticConfig, check_hidden_text, check_obfuscated_text,
     check_injection_phrase, check_label_name
 )
+
+logger = get_logger(__name__)
 
 def run_critic(
     classifications: List[Classification],
@@ -94,10 +97,23 @@ def run_critic(
                     reasons.append("Conflicting labels on the same criterion")
                     # SOFT flag
 
+            reason_str = "; ".join(reasons) if reasons else "Looks standard."
+            if flags:
+                logger.warning(
+                    "Critic flagged prop_id=%s classification_id=%s criterion_id=%s trusted=%s flags=%s source_token_ids=%s reason=%s",
+                    prop.id,
+                    cls.id,
+                    cls.criterion_id,
+                    trusted,
+                    flags,
+                    prop.token_ids[:20],
+                    reason_str,
+                )
+
             verdicts.append(CriticVerdict(
                 classification_id=cls.id,
                 trusted=trusted,
-                reason="; ".join(reasons) if reasons else "Looks standard.",
+                reason=reason_str,
                 flags=flags
             ))
 
